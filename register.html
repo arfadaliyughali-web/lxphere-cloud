@@ -1,1 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Create your LXPHERE Cloud account and enter a connected world of cloud technology.">
+
+<title>Create Account | LXPHERE Cloud</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8ff;
+    color: #101827;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid #e9edf5;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #101827;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #1769ff;
+}
+
+main {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 540px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e9edf5;
+    border-radius: 15px;
+    padding: 38px;
+    box-shadow: 0 12px 40px rgba(20,50,100,.05);
+}
+
+.icon {
+    width: 55px;
+    height: 55px;
+    background: #edf3ff;
+    color: #1769ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    height: 49px;
+    border: 1px solid #dce3ef;
+    border-radius: 7px;
+    padding: 0 13px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #1769ff;
+    box-shadow: 0 0 0 3px rgba(23,105,255,.08);
+}
+
+.account-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.account-option {
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    padding: 15px 7px;
+    text-align: center;
+    cursor: pointer;
+    background: white;
+    transition: .2s;
+}
+
+.account-option:hover {
+    border-color: #1769ff;
+}
+
+.account-option.selected {
+    border: 2px solid #1769ff;
+    background: #f2f6ff;
+}
+
+.account-option input {
+    display: none;
+}
+
+.account-option .symbol {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.account-option strong {
+    display: block;
+    font-size: 12px;
+}
+
+.account-option small {
+    display: block;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.password-note {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.terms input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.terms a {
+    color: #1769ff;
+    font-weight: 600;
+}
+
+.create-btn {
+    width: 100%;
+    height: 50px;
+    background: #1769ff;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.create-btn:hover {
+    background: #0647c5;
+}
+
+.signin {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.signin a {
+    color: #1769ff;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width: 500px) {
+
+    .card {
+        padding: 25px 19px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .account-types {
+        gap: 6px;
+    }
+
+    .account-option {
+        padding: 13px 4px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a href="index.html" class="logo">
+LXPHERE<span>.</span>
+</a>
+
+</header>
+
+<main>
+
+<div class="container">
+
+<div class="card">
+
+<div class="icon">☁</div>
+
+<h1>Create your account.</h1>
+
+<p class="subtitle">
+Join LXPHERE Cloud and discover a connected world
+of storage, productivity and cloud infrastructure.
+</p>
+
+<form id="registerForm">
+
+<label>Choose your account type</label>
+
+<div class="account-types">
+
+<label class="account-option selected">
+
+<input type="radio" name="accountType"
+value="personal" checked>
+
+<div class="symbol">◉</div>
+
+<strong>Personal</strong>
+
+<small>Individuals</small>
+
+</label>
+
+<label class="account-option">
+
+<input type="radio" name="accountType"
+value="developer">
+
+<div class="symbol">⌘</div>
+
+<strong>Developer</strong>
+
+<small>Developers</small>
+
+</label>
+
+<label class="account-option">
+
+<input type="radio" name="accountType"
+value="business">
+
+<div class="symbol">▣</div>
+
+<strong>Business</strong>
+
+<small>Organisations</small>
+
+</label>
+
+</div>
+
+<div class="field">
+
+<label for="fullname">Full name</label>
+
+<input
+type="text"
+id="fullname"
+placeholder="Enter your full name"
+autocomplete="name"
+required
+>
+
+</div>
+
+<div class="field">
+
+<label for="email">Email address</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email address"
+autocomplete="email"
+required
+>
+
+</div>
+
+<div class="field">
+
+<label for="username">Username</label>
+
+<input
+type="text"
+id="username"
+placeholder="Choose a username"
+autocomplete="username"
+minlength="3"
+maxlength="30"
+pattern="[A-Za-z0-9_]+"
+title="Use letters, numbers and underscores only."
+required
+>
+
+</div>
+
+<div class="field">
+
+<label for="password">Create password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Create a strong password"
+autocomplete="new-password"
+minlength="8"
+required
+>
+
+<p class="password-note">
+Use at least 8 characters.
+</p>
+
+</div>
+
+<div class="field">
+
+<label for="confirmPassword">Confirm password</label>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Enter your password again"
+autocomplete="new-password"
+required
+>
+
+</div>
+
+<label class="terms">
+
+<input type="checkbox" id="terms" required>
+
+<span>
+I agree to the
+<a href="terms.html">Terms of Service</a>
+and
+<a href="privacy.html">Privacy Policy</a>
+of LXPHERE Cloud.
+</span>
+
+</label>
+
+<button type="submit" class="create-btn">
+Create Account
+</button>
+
+</form>
+
+</div>
+
+<div class="signin">
+
+Already have an account?
+
+<a href="login.html">Sign in</a>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+
+© 2026 LXPHERE Technology. All rights reserved.
+
+</footer>
+
+<script>
+
+const options = document.querySelectorAll(".account-option");
+
+options.forEach(option => {
+
+    option.addEventListener("click", () => {
+
+        options.forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        option.classList.add("selected");
+
+        option.querySelector("input").checked = true;
+
+    });
+
+});
+
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const password =
+    document.getElementById("password").value;
+
+    const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("Your passwords do not match.");
+        return;
+    }
+
+    alert(
+        "Registration interface ready. Supabase authentication will be connected in the backend integration stage."
+    );
+
+});
+
+</script>
+
+</body>
+</html>
