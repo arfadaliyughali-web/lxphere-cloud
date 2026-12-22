@@ -4,14 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Create your LXPHERE Cloud account and enter a connected world of cloud technology.">
+<meta name="description" content="Create your LXPHERE Cloud account.">
 
 <title>Create Account | LXPHERE Cloud</title>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -212,6 +210,34 @@ input:focus, select:focus {
     background: #0647c5;
 }
 
+.create-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 13px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.success {
+    display: block;
+    background: #eafaf0;
+    color: #16743b;
+    border: 1px solid #bce8ca;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #ffd0d0;
+}
+
 .signin {
     text-align: center;
     margin-top: 25px;
@@ -232,7 +258,6 @@ footer {
 }
 
 @media(max-width: 500px) {
-
     .card {
         padding: 25px 19px;
     }
@@ -248,20 +273,16 @@ footer {
     .account-option {
         padding: 13px 4px;
     }
-
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
 <a href="index.html" class="logo">
 LXPHERE<span>.</span>
 </a>
-
 </header>
 
 <main>
@@ -279,6 +300,8 @@ Join LXPHERE Cloud and discover a connected world
 of storage, productivity and cloud infrastructure.
 </p>
 
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
 <form id="registerForm">
 
 <label>Choose your account type</label>
@@ -286,129 +309,71 @@ of storage, productivity and cloud infrastructure.
 <div class="account-types">
 
 <label class="account-option selected">
-
-<input type="radio" name="accountType"
-value="personal" checked>
-
+<input type="radio" name="accountType" value="personal" checked>
 <div class="symbol">◉</div>
-
 <strong>Personal</strong>
-
 <small>Individuals</small>
-
 </label>
 
 <label class="account-option">
-
-<input type="radio" name="accountType"
-value="developer">
-
+<input type="radio" name="accountType" value="developer">
 <div class="symbol">⌘</div>
-
 <strong>Developer</strong>
-
 <small>Developers</small>
-
 </label>
 
 <label class="account-option">
-
-<input type="radio" name="accountType"
-value="business">
-
+<input type="radio" name="accountType" value="business">
 <div class="symbol">▣</div>
-
 <strong>Business</strong>
-
 <small>Organisations</small>
-
 </label>
 
 </div>
 
 <div class="field">
-
 <label for="fullname">Full name</label>
-
-<input
-type="text"
-id="fullname"
+<input type="text" id="fullname"
 placeholder="Enter your full name"
-autocomplete="name"
-required
->
-
+autocomplete="name" required>
 </div>
 
 <div class="field">
-
 <label for="email">Email address</label>
-
-<input
-type="email"
-id="email"
+<input type="email" id="email"
 placeholder="Enter your email address"
-autocomplete="email"
-required
->
-
+autocomplete="email" required>
 </div>
 
 <div class="field">
-
 <label for="username">Username</label>
-
-<input
-type="text"
-id="username"
+<input type="text" id="username"
 placeholder="Choose a username"
 autocomplete="username"
-minlength="3"
-maxlength="30"
+minlength="3" maxlength="30"
 pattern="[A-Za-z0-9_]+"
 title="Use letters, numbers and underscores only."
-required
->
-
+required>
 </div>
 
 <div class="field">
-
 <label for="password">Create password</label>
-
-<input
-type="password"
-id="password"
+<input type="password" id="password"
 placeholder="Create a strong password"
 autocomplete="new-password"
-minlength="8"
-required
->
-
-<p class="password-note">
-Use at least 8 characters.
-</p>
-
+minlength="8" required>
+<p class="password-note">Use at least 8 characters.</p>
 </div>
 
 <div class="field">
-
 <label for="confirmPassword">Confirm password</label>
-
-<input
-type="password"
-id="confirmPassword"
+<input type="password" id="confirmPassword"
 placeholder="Enter your password again"
-autocomplete="new-password"
-required
->
-
+autocomplete="new-password" required>
 </div>
 
 <label class="terms">
-
 <input type="checkbox" id="terms" required>
-
 <span>
 I agree to the
 <a href="terms.html">Terms of Service</a>
@@ -416,10 +381,9 @@ and
 <a href="privacy.html">Privacy Policy</a>
 of LXPHERE Cloud.
 </span>
-
 </label>
 
-<button type="submit" class="create-btn">
+<button type="submit" class="create-btn" id="createBtn">
 Create Account
 </button>
 
@@ -428,24 +392,34 @@ Create Account
 </div>
 
 <div class="signin">
-
 Already have an account?
-
 <a href="login.html">Sign in</a>
-
 </div>
 
 </div>
-
 </main>
 
 <footer>
-
 © 2026 LXPHERE Technology. All rights reserved.
-
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+// LXPHERE CLOUD SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://biidnhrdkyetgpdcohfd.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
+
+const client = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// ACCOUNT TYPE SELECTION
 
 const options = document.querySelectorAll(".account-option");
 
@@ -466,25 +440,148 @@ options.forEach(option => {
 });
 
 
+// MESSAGE DISPLAY
+
+function showMessage(message, type) {
+
+    const box = document.getElementById("message");
+
+    box.textContent = message;
+
+    box.className = "message " + type;
+
+}
+
+
+// REGISTRATION
+
 document.getElementById("registerForm")
-.addEventListener("submit", function(event) {
+.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const password =
-    document.getElementById("password").value;
+    const button = document.getElementById("createBtn");
 
-    const confirmPassword =
-    document.getElementById("confirmPassword").value;
+    const fullname = document.getElementById("fullname").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const username = document.getElementById("username").value.trim();
+
+    const password = document.getElementById("password").value;
+
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const accountType = document.querySelector(
+        'input[name="accountType"]:checked'
+    ).value;
+
+
+    // CHECK PASSWORD
 
     if (password !== confirmPassword) {
-        alert("Your passwords do not match.");
+
+        showMessage("Your passwords do not match.", "error");
+
         return;
+
     }
 
-    alert(
-        "Registration interface ready. Supabase authentication will be connected in the backend integration stage."
-    );
+
+    if (!/^[A-Za-z0-9_]{3,30}$/.test(username)) {
+
+        showMessage(
+            "Username must contain 3–30 letters, numbers or underscores.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+
+    button.textContent = "Creating account...";
+
+
+    try {
+
+        const redirectURL = new URL(
+            "login.html",
+            window.location.href
+        ).href;
+
+
+        const { data, error } = await client.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+
+                emailRedirectTo: redirectURL,
+
+                data: {
+
+                    full_name: fullname,
+
+                    username: username,
+
+                    account_type: accountType
+
+                }
+
+            }
+
+        });
+
+
+        if (error) {
+
+            throw error;
+
+        }
+
+
+        if (data.session) {
+
+            showMessage(
+                "Your LXPHERE Cloud account has been created successfully! Redirecting...",
+                "success"
+            );
+
+            setTimeout(() => {
+
+                window.location.href = "drive.html";
+
+            }, 2000);
+
+        } else {
+
+            showMessage(
+                "Your registration was received! Please check your email and click the verification link to activate your account. Then sign in.",
+                "success"
+            );
+
+            button.textContent = "Account Created";
+
+        }
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message || "Registration failed. Please try again.",
+            "error"
+        );
+
+        button.disabled = false;
+
+        button.textContent = "Create Account";
+
+    }
 
 });
 
