@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | LXPHERE Cloud</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8fc;
+    color: #101827;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 15px;
+    border-right: 1px solid #e8edf5;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #1769ff;
+    margin: 5px 10px 35px;
+}
+
+.logo span {
+    color: #101827;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 25px 10px 10px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin: 5px 0;
+    text-decoration: none;
+    color: #526174;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #edf4ff;
+    color: #1769ff;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.profile {
+    width: 40px;
+    height: 40px;
+    background: #1769ff;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e8edf5;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+}
+
+button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: #1769ff;
+    color: white;
+}
+
+.secondary {
+    background: #edf4ff;
+    color: #1769ff;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filter {
+    background: #f1f5f9;
+    color: #526174;
+}
+
+.filter.active {
+    background: #1769ff;
+    color: white;
+}
+
+.notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 5px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.notification:last-child {
+    border-bottom: none;
+}
+
+.icon {
+    min-width: 42px;
+    height: 42px;
+    background: #edf4ff;
+    color: #1769ff;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.notification-content p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.time {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 7px;
+}
+
+.unread {
+    background: #f7faff;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    background: #1769ff;
+    border-radius: 50%;
+    margin-top: 7px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #64748b;
+    display: none;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        display: none;
+        z-index: 10;
+    }
+
+    .sidebar.show {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .mobile-menu {
+        display: block;
+        background: #edf4ff;
+        color: #1769ff;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">LXPHERE<span> Cloud.</span></div>
+
+    <div class="nav-title">MAIN MENU</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="drive.html">Cloud Drive</a>
+    <a href="workspace.html">Workspace</a>
+
+    <div class="nav-title">DEVELOPMENT</div>
+    <a href="developers.html">Developer Centre</a>
+    <a href="projects.html">Projects</a>
+    <a href="databases.html">Databases</a>
+
+    <div class="nav-title">ACCOUNT</div>
+    <a href="shared.html">Sharing Centre</a>
+    <a href="notifications.html" class="active">Notifications</a>
+    <a href="security.html">Security</a>
+    <a href="settings.html">Settings</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        <h2>Notification Centre</h2>
+        <div class="profile">U</div>
+    </header>
+
+    <section class="heading">
+        <h1>Notifications</h1>
+        <p>Stay updated with everything happening across LXPHERE Cloud.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3 id="totalCount">0</h3>
+            <p>Total notifications</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="unreadCount">0</h3>
+            <p>Unread notifications</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="readCount">0</h3>
+            <p>Read notifications</p>
+        </div>
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h2>Your Activity</h2>
+            <button class="primary" onclick="markAllRead()">
+                Mark all as read
+            </button>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" onclick="filterNotifications('all', this)">All</button>
+            <button class="filter" onclick="filterNotifications('unread', this)">Unread</button>
+            <button class="filter" onclick="filterNotifications('security', this)">Security</button>
+            <button class="filter" onclick="filterNotifications('projects', this)">Projects</button>
+            <button class="filter" onclick="filterNotifications('system', this)">System</button>
+        </div>
+
+        <div id="notificationList">
+
+            <div class="notification unread" data-category="security" data-read="false">
+                <div class="icon">🔐</div>
+                <div class="notification-content">
+                    <h3>Security Centre</h3>
+                    <p>Your LXPHERE Cloud security centre is ready to use.</p>
+                    <span class="time">System notification</span>
+                </div>
+                <div class="unread-dot"></div>
+            </div>
+
+            <div class="notification unread" data-category="projects" data-read="false">
+                <div class="icon">🚀</div>
+                <div class="notification-content">
+                    <h3>Project Centre</h3>
+                    <p>Your project management area is available.</p>
+                    <span class="time">System notification</span>
+                </div>
+                <div class="unread-dot"></div>
+            </div>
+
+            <div class="notification unread" data-category="system" data-read="false">
+                <div class="icon">☁️</div>
+                <div class="notification-content">
+                    <h3>Welcome to LXPHERE Cloud</h3>
+                    <p>Your cloud workspace is being prepared for future services.</p>
+                    <span class="time">System notification</span>
+                </div>
+                <div class="unread-dot"></div>
+            </div>
+
+        </div>
+
+        <div class="empty" id="empty">
+            No notifications found.
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+function updateStats() {
+    const items = document.querySelectorAll(".notification");
+
+    let unread = 0;
+    let read = 0;
+
+    items.forEach(item => {
+        if (item.dataset.read === "false") {
+            unread++;
+        } else {
+            read++;
+        }
+    });
+
+    document.getElementById("totalCount").textContent = items.length;
+    document.getElementById("unreadCount").textContent = unread;
+    document.getElementById("readCount").textContent = read;
+}
+
+function markAllRead() {
+    document.querySelectorAll(".notification").forEach(item => {
+        item.dataset.read = "true";
+        item.classList.remove("unread");
+
+        const dot = item.querySelector(".unread-dot");
+        if (dot) dot.remove();
+    });
+
+    updateStats();
+}
+
+function filterNotifications(category, button) {
+    document.querySelectorAll(".filter").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    let visible = 0;
+
+    document.querySelectorAll(".notification").forEach(item => {
+        let show = false;
+
+        if (category === "all") {
+            show = true;
+        } else if (category === "unread") {
+            show = item.dataset.read === "false";
+        } else {
+            show = item.dataset.category === category;
+        }
+
+        item.style.display = show ? "flex" : "none";
+
+        if (show) visible++;
+    });
+
+    document.getElementById("empty").style.display =
+        visible === 0 ? "block" : "none";
+}
+
+updateStats();
+</script>
+
+</body>
+</html>
