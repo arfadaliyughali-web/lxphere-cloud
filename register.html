@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
@@ -175,21 +176,37 @@ input:focus {
     font-weight: 600;
 }
 
-.create-btn {
+.create-btn,
+.resend-btn {
     width: 100%;
     height: 50px;
-    background: #1769ff;
-    border: none;
     border-radius: 7px;
-    color: white;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
 
+.create-btn {
+    background: #1769ff;
+    border: none;
+    color: white;
+}
+
 .create-btn:hover { background: #0647c5; }
 
-.create-btn:disabled {
+.resend-btn {
+    margin-top: 12px;
+    background: white;
+    border: 1px solid #1769ff;
+    color: #1769ff;
+}
+
+.resend-btn:hover {
+    background: #f2f6ff;
+}
+
+.create-btn:disabled,
+.resend-btn:disabled {
     opacity: .65;
     cursor: not-allowed;
 }
@@ -298,7 +315,9 @@ of LXPHERE Cloud.
 </span>
 </label><button type="submit" class="create-btn" id="createBtn">
 Create Account
-</button></form></div><div class="signin">
+</button></form><button type="button" class="resend-btn" id="resendBtn">
+Resend Confirmation Email
+</button></div><div class="signin">
 Already have an account?
 <a href="login.html">Sign in</a>
 </div></div>
@@ -331,14 +350,17 @@ const client = supabase.createClient(
 const options = document.querySelectorAll(".account-option");
 
 options.forEach(option => {
+
     option.addEventListener("click", () => {
 
         options.forEach(item => item.classList.remove("selected"));
 
         option.classList.add("selected");
+
         option.querySelector("input").checked = true;
 
     });
+
 });
 
 // ===================================
@@ -381,7 +403,10 @@ document.getElementById("registerForm")
     }
 
     if (!/^[A-Za-z0-9_]{3,30}$/.test(username)) {
-        showMessage("Username must contain 3–30 letters, numbers or underscores.", "error");
+        showMessage(
+            "Username must contain 3–30 letters, numbers or underscores.",
+            "error"
+        );
         return;
     }
 
@@ -390,7 +415,6 @@ document.getElementById("registerForm")
 
     try {
 
-        // Always redirect to the published website.
         const redirectURL = SITE_URL + "login.html?verified=1";
 
         const { data, error } = await client.auth.signUp({
@@ -399,6 +423,7 @@ document.getElementById("registerForm")
             password: password,
 
             options: {
+
                 emailRedirectTo: redirectURL,
 
                 data: {
@@ -406,6 +431,7 @@ document.getElementById("registerForm")
                     username: username,
                     account_type: accountType
                 }
+
             }
 
         });
@@ -426,11 +452,12 @@ document.getElementById("registerForm")
         } else {
 
             showMessage(
-                "Registration successful! Please check your email and click the confirmation link to activate your LXPHERE Cloud account. After confirmation, return here and sign in.",
+                "Registration submitted. Check your email for the confirmation link. If you miss it, use the Resend Confirmation Email button below.",
                 "success"
             );
 
-            button.textContent = "Confirmation Email Sent";
+            button.textContent = "Registration Submitted";
+            button.disabled = false;
 
         }
 
@@ -445,6 +472,82 @@ document.getElementById("registerForm")
         button.textContent = "Create Account";
 
     }
+
+});
+
+// ===================================
+// RESEND CONFIRMATION EMAIL
+// ===================================
+
+document.getElementById("resendBtn")
+.addEventListener("click", async function() {
+
+    const button = this;
+
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+
+        showMessage(
+            "Enter your email address above before requesting another confirmation email.",
+            "error"
+        );
+
+        document.getElementById("email").focus();
+
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        showMessage("Enter a valid email address.", "error");
+
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+
+        const { error } = await client.auth.resend({
+
+            type: "signup",
+
+            email: email,
+
+            options: {
+                emailRedirectTo: SITE_URL + "login.html?verified=1"
+            }
+
+        });
+
+        if (error) throw error;
+
+        showMessage(
+            "If this email needs confirmation, Supabase will send a new confirmation link. Please check your inbox and spam folder.",
+            "success"
+        );
+
+        button.textContent = "Request Submitted";
+
+    } catch (error) {
+
+        showMessage(
+            error.message || "Unable to request another email. Please try again later.",
+            "error"
+        );
+
+        button.textContent = "Resend Confirmation Email";
+
+    }
+
+    setTimeout(() => {
+
+        button.disabled = false;
+        button.textContent = "Resend Confirmation Email";
+
+    }, 5000);
 
 });
 
