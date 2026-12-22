@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Create your LXPHERE Cloud account.">
-
-<title>Create Account | LXPHERE Cloud</title>
-
-<style>
+<meta name="description" content="Create your LXPHERE Cloud account."><title>Create Account | LXPHERE Cloud</title><style>
 * {
     margin: 0;
     padding: 0;
@@ -23,9 +16,7 @@ body {
     min-height: 100vh;
 }
 
-a {
-    text-decoration: none;
-}
+a { text-decoration: none; }
 
 header {
     height: 75px;
@@ -43,9 +34,7 @@ header {
     letter-spacing: -1px;
 }
 
-.logo span {
-    color: #1769ff;
-}
+.logo span { color: #1769ff; }
 
 main {
     padding: 50px 20px;
@@ -99,11 +88,9 @@ label {
     margin-bottom: 9px;
 }
 
-.field {
-    margin-bottom: 20px;
-}
+.field { margin-bottom: 20px; }
 
-input, select {
+input {
     width: 100%;
     height: 49px;
     border: 1px solid #dce3ef;
@@ -114,7 +101,7 @@ input, select {
     outline: none;
 }
 
-input:focus, select:focus {
+input:focus {
     border-color: #1769ff;
     box-shadow: 0 0 0 3px rgba(23,105,255,.08);
 }
@@ -136,18 +123,12 @@ input:focus, select:focus {
     transition: .2s;
 }
 
-.account-option:hover {
-    border-color: #1769ff;
-}
-
 .account-option.selected {
     border: 2px solid #1769ff;
     background: #f2f6ff;
 }
 
-.account-option input {
-    display: none;
-}
+.account-option input { display: none; }
 
 .account-option .symbol {
     font-size: 23px;
@@ -206,9 +187,7 @@ input:focus, select:focus {
     cursor: pointer;
 }
 
-.create-btn:hover {
-    background: #0647c5;
-}
+.create-btn:hover { background: #0647c5; }
 
 .create-btn:disabled {
     opacity: .65;
@@ -228,14 +207,12 @@ input:focus, select:focus {
     display: block;
     background: #eafaf0;
     color: #16743b;
-    border: 1px solid #bce8ca;
 }
 
 .message.error {
     display: block;
     background: #fff0f0;
     color: #b42318;
-    border: 1px solid #ffd0d0;
 }
 
 .signin {
@@ -257,122 +234,60 @@ footer {
     font-size: 12px;
 }
 
-@media(max-width: 500px) {
-    .card {
-        padding: 25px 19px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
-
-    .account-types {
-        gap: 6px;
-    }
-
-    .account-option {
-        padding: 13px 4px;
-    }
+@media(max-width:500px) {
+    .card { padding: 25px 19px; }
+    h1 { font-size: 25px; }
+    .account-types { gap: 6px; }
+    .account-option { padding: 13px 4px; }
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style></head><body><header>
 <a href="index.html" class="logo">
 LXPHERE<span>.</span>
 </a>
-</header>
-
-<main>
-
-<div class="container">
-
-<div class="card">
-
-<div class="icon">☁</div>
-
-<h1>Create your account.</h1>
-
-<p class="subtitle">
+</header><main>
+<div class="container"><div class="card"><div class="icon">☁</div><h1>Create your account.</h1><p class="subtitle">
 Join LXPHERE Cloud and discover a connected world
 of storage, productivity and cloud infrastructure.
-</p>
+</p><div id="message" class="message" role="status"></div><form id="registerForm"><label>Choose your account type</label>
 
-<div id="message" class="message" role="status" aria-live="polite"></div>
-
-<form id="registerForm">
-
-<label>Choose your account type</label>
-
-<div class="account-types">
-
-<label class="account-option selected">
+<div class="account-types"><label class="account-option selected">
 <input type="radio" name="accountType" value="personal" checked>
 <div class="symbol">◉</div>
 <strong>Personal</strong>
 <small>Individuals</small>
-</label>
-
-<label class="account-option">
+</label><label class="account-option">
 <input type="radio" name="accountType" value="developer">
 <div class="symbol">⌘</div>
 <strong>Developer</strong>
 <small>Developers</small>
-</label>
-
-<label class="account-option">
+</label><label class="account-option">
 <input type="radio" name="accountType" value="business">
 <div class="symbol">▣</div>
 <strong>Business</strong>
 <small>Organisations</small>
-</label>
-
-</div>
-
-<div class="field">
+</label></div><div class="field">
 <label for="fullname">Full name</label>
-<input type="text" id="fullname"
-placeholder="Enter your full name"
-autocomplete="name" required>
-</div>
-
-<div class="field">
+<input type="text" id="fullname" placeholder="Enter your full name" required>
+</div><div class="field">
 <label for="email">Email address</label>
-<input type="email" id="email"
-placeholder="Enter your email address"
-autocomplete="email" required>
-</div>
-
-<div class="field">
+<input type="email" id="email" placeholder="Enter your email address" required>
+</div><div class="field">
 <label for="username">Username</label>
 <input type="text" id="username"
 placeholder="Choose a username"
-autocomplete="username"
 minlength="3" maxlength="30"
-pattern="[A-Za-z0-9_]+"
-title="Use letters, numbers and underscores only."
-required>
-</div>
-
-<div class="field">
+pattern="[A-Za-z0-9_]+" required>
+</div><div class="field">
 <label for="password">Create password</label>
 <input type="password" id="password"
 placeholder="Create a strong password"
-autocomplete="new-password"
 minlength="8" required>
 <p class="password-note">Use at least 8 characters.</p>
-</div>
-
-<div class="field">
+</div><div class="field">
 <label for="confirmPassword">Confirm password</label>
 <input type="password" id="confirmPassword"
-placeholder="Enter your password again"
-autocomplete="new-password" required>
-</div>
-
-<label class="terms">
+placeholder="Enter your password again" required>
+</div><label class="terms">
 <input type="checkbox" id="terms" required>
 <span>
 I agree to the
@@ -381,79 +296,67 @@ and
 <a href="privacy.html">Privacy Policy</a>
 of LXPHERE Cloud.
 </span>
-</label>
-
-<button type="submit" class="create-btn" id="createBtn">
+</label><button type="submit" class="create-btn" id="createBtn">
 Create Account
-</button>
-
-</form>
-
-</div>
-
-<div class="signin">
+</button></form></div><div class="signin">
 Already have an account?
 <a href="login.html">Sign in</a>
-</div>
-
-</div>
-</main>
-
-<footer>
+</div></div>
+</main><footer>
 © 2026 LXPHERE Technology. All rights reserved.
-</footer>
+</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+// ===================================
+// LXPHERE CLOUD AUTHENTICATION
+// ===================================
 
-<script>
+const SUPABASE_URL =
+"https://biidnhrdkyetgpdcohfd.supabase.co";
 
-// LXPHERE CLOUD SUPABASE CONNECTION
+const SUPABASE_KEY =
+"sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
 
-const SUPABASE_URL = "https://biidnhrdkyetgpdcohfd.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
+const SITE_URL =
+"https://arfadaliyughali-web.github.io/lxphere-cloud/";
 
 const client = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-
-// ACCOUNT TYPE SELECTION
+// ===================================
+// ACCOUNT TYPE
+// ===================================
 
 const options = document.querySelectorAll(".account-option");
 
 options.forEach(option => {
-
     option.addEventListener("click", () => {
 
-        options.forEach(item => {
-            item.classList.remove("selected");
-        });
+        options.forEach(item => item.classList.remove("selected"));
 
         option.classList.add("selected");
-
         option.querySelector("input").checked = true;
 
     });
-
 });
 
-
-// MESSAGE DISPLAY
+// ===================================
+// MESSAGE
+// ===================================
 
 function showMessage(message, type) {
 
     const box = document.getElementById("message");
 
     box.textContent = message;
-
     box.className = "message " + type;
 
 }
 
-
+// ===================================
 // REGISTRATION
+// ===================================
 
 document.getElementById("registerForm")
 .addEventListener("submit", async function(event) {
@@ -463,112 +366,73 @@ document.getElementById("registerForm")
     const button = document.getElementById("createBtn");
 
     const fullname = document.getElementById("fullname").value.trim();
-
     const email = document.getElementById("email").value.trim();
-
     const username = document.getElementById("username").value.trim();
-
     const password = document.getElementById("password").value;
-
     const confirmPassword = document.getElementById("confirmPassword").value;
 
     const accountType = document.querySelector(
         'input[name="accountType"]:checked'
     ).value;
 
-
-    // CHECK PASSWORD
-
     if (password !== confirmPassword) {
-
         showMessage("Your passwords do not match.", "error");
-
         return;
-
     }
-
 
     if (!/^[A-Za-z0-9_]{3,30}$/.test(username)) {
-
-        showMessage(
-            "Username must contain 3–30 letters, numbers or underscores.",
-            "error"
-        );
-
+        showMessage("Username must contain 3–30 letters, numbers or underscores.", "error");
         return;
-
     }
 
-
     button.disabled = true;
-
     button.textContent = "Creating account...";
-
 
     try {
 
-        const redirectURL = new URL(
-            "login.html",
-            window.location.href
-        ).href;
-
+        // Always redirect to the published website.
+        const redirectURL = SITE_URL + "login.html?verified=1";
 
         const { data, error } = await client.auth.signUp({
 
             email: email,
-
             password: password,
 
             options: {
-
                 emailRedirectTo: redirectURL,
 
                 data: {
-
                     full_name: fullname,
-
                     username: username,
-
                     account_type: accountType
-
                 }
-
             }
 
         });
 
-
-        if (error) {
-
-            throw error;
-
-        }
-
+        if (error) throw error;
 
         if (data.session) {
 
             showMessage(
-                "Your LXPHERE Cloud account has been created successfully! Redirecting...",
+                "Your account has been created successfully! Redirecting to your Drive...",
                 "success"
             );
 
             setTimeout(() => {
-
-                window.location.href = "drive.html";
-
+                window.location.href = SITE_URL + "drive.html";
             }, 2000);
 
         } else {
 
             showMessage(
-                "Your registration was received! Please check your email and click the verification link to activate your account. Then sign in.",
+                "Registration successful! Please check your email and click the confirmation link to activate your LXPHERE Cloud account. After confirmation, return here and sign in.",
                 "success"
             );
 
-            button.textContent = "Account Created";
+            button.textContent = "Confirmation Email Sent";
 
         }
-
 
     } catch (error) {
 
@@ -578,14 +442,11 @@ document.getElementById("registerForm")
         );
 
         button.disabled = false;
-
         button.textContent = "Create Account";
 
     }
 
 });
 
-</script>
-
-</body>
+</script></body>
 </html>
