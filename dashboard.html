@@ -10,6 +10,8 @@
 
 <title>Dashboard | LXPHERE Cloud</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 
 * {
@@ -57,6 +59,7 @@ button {
     padding: 25px 17px;
     z-index: 100;
     transition: .3s;
+    overflow-y: auto;
 }
 
 .logo {
@@ -105,10 +108,8 @@ button {
 }
 
 .sidebar-bottom {
-    position: absolute;
-    bottom: 25px;
-    left: 17px;
-    right: 17px;
+    margin-top: 30px;
+    padding-bottom: 15px;
 }
 
 .sidebar-bottom a {
@@ -171,7 +172,7 @@ button {
 .top-actions {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 18px;
 }
 
 .notification {
@@ -207,6 +208,42 @@ button {
     font-size: 10px;
 }
 
+.signout-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: #64748b;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.signout-btn:hover {
+    color: #e03131;
+    border-color: #e03131;
+}
+
+/* CONNECTION STATUS */
+
+.connection-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    background: #f0fdf4;
+    color: #15803d;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
 /* CONTENT */
 
 .content {
@@ -219,7 +256,7 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     gap: 15px;
 }
 
@@ -238,6 +275,22 @@ button {
 .date {
     font-size: 12px;
     color: var(--muted);
+}
+
+/* ACCOUNT STATUS */
+
+.account-status {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 14px 17px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.account-status strong {
+    color: var(--dark);
 }
 
 /* QUICK ACTIONS */
@@ -357,6 +410,7 @@ button {
     justify-content: space-between;
     font-size: 11px;
     color: var(--muted);
+    gap: 10px;
 }
 
 .storage-categories {
@@ -460,11 +514,6 @@ button {
     color: var(--muted);
 }
 
-.file-size {
-    font-size: 11px;
-    color: var(--muted);
-}
-
 /* SERVICES */
 
 .services-grid {
@@ -511,6 +560,14 @@ button {
     font-weight: 700;
 }
 
+/* EMPTY STATE */
+
+.empty-message {
+    padding: 18px 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
 /* FOOTER */
 
 footer {
@@ -522,15 +579,12 @@ footer {
 /* MOBILE */
 
 @media(max-width: 1100px) {
-
     .quick-actions {
         grid-template-columns: repeat(2,1fr);
     }
-
 }
 
 @media(max-width: 850px) {
-
     .sidebar {
         transform: translateX(-100%);
     }
@@ -550,11 +604,9 @@ footer {
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
-
 }
 
 @media(max-width: 600px) {
-
     .content {
         padding: 22px 16px;
     }
@@ -564,7 +616,7 @@ footer {
     }
 
     .search {
-        width: 150px;
+        width: 130px;
     }
 
     .profile-info {
@@ -602,14 +654,19 @@ footer {
         display: none;
     }
 
+    .connection-status {
+        display: none;
+    }
+
+    .signout-btn {
+        padding: 8px;
+    }
 }
 
 </style>
 </head>
 
 <body>
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
@@ -673,15 +730,11 @@ Security
 </nav>
 
 <div class="sidebar-bottom">
-
 <a href="index.html">← Back to LXPHERE Cloud</a>
-
 </div>
 
 </aside>
 
-
-<!-- MAIN -->
 
 <div class="main">
 
@@ -694,12 +747,18 @@ Security
 <input
 type="search"
 class="search"
+id="cloudSearch"
 placeholder="Search your cloud..."
 >
 
 </div>
 
 <div class="top-actions">
+
+<span class="connection-status" id="connectionStatus">
+<span class="connection-dot"></span>
+Connecting...
+</span>
 
 <span class="notification" title="Notifications">♧</span>
 
@@ -709,13 +768,17 @@ placeholder="Search your cloud..."
 
 <div class="profile-info">
 
-<strong id="userName">Cloud User</strong>
+<strong id="userName">Loading account...</strong>
 
-<small>Personal Account</small>
+<small id="userEmail">Checking account</small>
+
+</div>
 
 </div>
 
-</div>
+<button class="signout-btn" id="signOutBtn">
+Sign out
+</button>
 
 </div>
 
@@ -728,7 +791,7 @@ placeholder="Search your cloud..."
 
 <div>
 
-<h1>Welcome to your cloud.</h1>
+<h1 id="welcomeTitle">Welcome to your cloud.</h1>
 
 <p>Your digital world, organised in one place.</p>
 
@@ -739,104 +802,85 @@ placeholder="Search your cloud..."
 </section>
 
 
-<!-- QUICK ACTIONS -->
+<div class="account-status" id="accountStatus">
+<strong>Account:</strong> Checking your LXPHERE Cloud account...
+</div>
+
 
 <section class="quick-actions">
 
 <a href="drive.html" class="action">
-
 <div class="action-icon">↑</div>
-
 <div>
 <strong>Upload Files</strong>
 <small>Store your files</small>
 </div>
-
 </a>
 
 <a href="workspace.html" class="action">
-
 <div class="action-icon">▤</div>
-
 <div>
 <strong>New Document</strong>
 <small>Create documents</small>
 </div>
-
 </a>
 
 <a href="projects.html" class="action">
-
 <div class="action-icon">＋</div>
-
 <div>
 <strong>New Project</strong>
 <small>Start building</small>
 </div>
-
 </a>
 
 <a href="developers.html" class="action">
-
 <div class="action-icon">⌘</div>
-
 <div>
 <strong>Developer Tools</strong>
 <small>Build applications</small>
 </div>
-
 </a>
 
 </section>
 
-
-<!-- STORAGE AND ACCOUNT -->
 
 <section class="dashboard-grid">
 
 <div class="panel">
 
 <div class="panel-header">
-
 <h2>Storage Overview</h2>
-
 <a href="drive.html">Manage Storage →</a>
-
 </div>
 
 <div class="storage-number">
-0 GB <span>used</span>
+Not configured <span>storage</span>
 </div>
 
 <div class="progress">
-
 <div class="progress-fill"></div>
-
 </div>
 
 <div class="storage-details">
-
-<span>0 GB used</span>
-
-<span>Storage allocation pending</span>
-
+<span>Usage unavailable</span>
+<span>Storage setup pending</span>
 </div>
 
 <div class="storage-categories">
 
 <div class="storage-category">
 <strong>Files</strong>
-<small>0 items</small>
+<small>Awaiting storage setup</small>
 </div>
 
 <div class="storage-category">
 <strong>Photos</strong>
-<small>0 items</small>
+<small>Awaiting storage setup</small>
 </div>
 
 <div class="storage-category">
 <strong>Documents</strong>
-<small>0 items</small>
+<small>Awaiting storage setup</small>
 </div>
 
 </div>
@@ -862,16 +906,11 @@ and connect your digital projects.
 </section>
 
 
-<!-- RECENT FILES -->
-
 <section class="panel" style="margin-bottom:25px;">
 
 <div class="panel-header">
-
 <h2>Recent Files</h2>
-
 <a href="drive.html">View All →</a>
-
 </div>
 
 <div class="file-row">
@@ -881,8 +920,8 @@ and connect your digital projects.
 <div class="file-icon">▤</div>
 
 <div>
-<strong>Your files will appear here</strong>
-<small>Upload your first file to get started.</small>
+<strong>No files loaded yet</strong>
+<small>Your files will appear here after cloud storage is configured.</small>
 </div>
 
 </div>
@@ -892,102 +931,55 @@ and connect your digital projects.
 </section>
 
 
-<!-- CLOUD SERVICES -->
-
 <section>
 
 <div class="panel-header">
-
 <h2>Explore Cloud Services</h2>
-
 <a href="developers.html">Explore All →</a>
-
 </div>
 
 <div class="services-grid">
 
 <div class="service">
-
 <div class="service-icon">☁</div>
-
 <h3>LX Storage</h3>
-
-<p>
-Store and manage your digital files.
-</p>
-
+<p>Store and manage your digital files.</p>
 <a href="drive.html">Open Drive →</a>
-
 </div>
 
 <div class="service">
-
 <div class="service-icon">▤</div>
-
 <h3>LX Workspace</h3>
-
-<p>
-Organise your documents and work.
-</p>
-
+<p>Organise your documents and work.</p>
 <a href="workspace.html">Open Workspace →</a>
-
 </div>
 
 <div class="service">
-
 <div class="service-icon">⌘</div>
-
 <h3>LX Developer</h3>
-
-<p>
-Build and connect your applications.
-</p>
-
+<p>Build and connect your applications.</p>
 <a href="developers.html">Developer Centre →</a>
-
 </div>
 
 <div class="service">
-
 <div class="service-icon">◫</div>
-
 <h3>LX Database</h3>
-
-<p>
-Manage application databases.
-</p>
-
+<p>Manage application databases.</p>
 <a href="databases.html">Explore Databases →</a>
-
 </div>
 
 <div class="service">
-
 <div class="service-icon">⚙</div>
-
 <h3>LX Compute</h3>
-
-<p>
-Explore cloud computing resources.
-</p>
-
+<p>Explore cloud computing resources.</p>
 <a href="developers.html">Explore Compute →</a>
-
 </div>
 
 <div class="service">
-
 <div class="service-icon">◇</div>
-
 <h3>LX Security</h3>
-
-<p>
-Manage account and security settings.
-</p>
-
+<p>Manage account and security settings.</p>
 <a href="security.html">Security Centre →</a>
-
 </div>
 
 </div>
@@ -998,9 +990,7 @@ Manage account and security settings.
 
 
 <footer>
-
 © 2026 LXPHERE Technology. LXPHERE Cloud.
-
 </footer>
 
 </div>
@@ -1008,7 +998,27 @@ Manage account and security settings.
 
 <script>
 
+// =====================================
+// LXPHERE CLOUD - SUPABASE CONNECTION
+// =====================================
+
+// Your LXPHERE Cloud Supabase project
+
+const SUPABASE_URL =
+"https://biidnhrdkyetgpdcohfd.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+// =====================================
 // MOBILE SIDEBAR
+// =====================================
 
 const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
@@ -1018,7 +1028,9 @@ menuBtn.addEventListener("click", () => {
 });
 
 
+// =====================================
 // DATE
+// =====================================
 
 document.getElementById("currentDate").textContent =
 new Date().toLocaleDateString("en-US", {
@@ -1029,11 +1041,197 @@ new Date().toLocaleDateString("en-US", {
 });
 
 
-// PLACEHOLDER USER PROFILE
+// =====================================
+// USER PROFILE
+// =====================================
 
-document.getElementById("userName").textContent = "Cloud User";
+function getInitials(name) {
 
-document.getElementById("avatar").textContent = "U";
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0).toUpperCase())
+        .join("") || "U";
+
+}
+
+
+function showUser(user) {
+
+    const metadata = user.user_metadata || {};
+
+    const name =
+        metadata.full_name ||
+        metadata.name ||
+        metadata.display_name ||
+        (user.email ? user.email.split("@")[0] : "Cloud User");
+
+    document.getElementById("userName").textContent = name;
+
+    document.getElementById("userEmail").textContent =
+        user.email || "LXPHERE Cloud Account";
+
+    document.getElementById("avatar").textContent =
+        getInitials(name);
+
+    document.getElementById("welcomeTitle").textContent =
+        "Welcome, " + name.split(" ")[0] + ".";
+
+    document.getElementById("accountStatus").innerHTML =
+        "<strong>Account:</strong> You are signed in to LXPHERE Cloud.";
+
+}
+
+
+// =====================================
+// CHECK SUPABASE CONNECTION AND SESSION
+// =====================================
+
+async function loadDashboard() {
+
+    const status = document.getElementById("connectionStatus");
+    const accountStatus = document.getElementById("accountStatus");
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) {
+            throw error;
+        }
+
+        status.innerHTML =
+            '<span class="connection-dot"></span> Connected';
+
+        if (data.session && data.session.user) {
+
+            showUser(data.session.user);
+
+        } else {
+
+            document.getElementById("userName").textContent =
+                "Not signed in";
+
+            document.getElementById("userEmail").textContent =
+                "No active session";
+
+            document.getElementById("avatar").textContent = "?";
+
+            accountStatus.innerHTML =
+                "<strong>Account:</strong> No active login session. Sign in through your LXPHERE Cloud authentication page.";
+
+        }
+
+    } catch (error) {
+
+        console.error("LXPHERE Cloud connection error:", error);
+
+        status.innerHTML =
+            '<span class="connection-dot" style="background:#ef4444"></span> Connection error';
+
+        accountStatus.innerHTML =
+            "<strong>Connection problem:</strong> " +
+            "LXPHERE Cloud could not verify your account. Please check your internet connection.";
+
+    }
+
+}
+
+
+// =====================================
+// AUTOMATIC AUTHENTICATION UPDATES
+// =====================================
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (session && session.user) {
+
+        showUser(session.user);
+
+    } else if (event === "SIGNED_OUT") {
+
+        window.location.href = "login.html";
+
+    }
+
+});
+
+
+// =====================================
+// SIGN OUT
+// =====================================
+
+document.getElementById("signOutBtn").addEventListener(
+    "click",
+    async () => {
+
+        const button = document.getElementById("signOutBtn");
+
+        button.disabled = true;
+        button.textContent = "Signing out...";
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+
+            alert("Unable to sign out. Please try again.");
+
+            button.disabled = false;
+            button.textContent = "Sign out";
+
+            console.error(error);
+
+        } else {
+
+            window.location.href = "login.html";
+
+        }
+
+    }
+);
+
+
+// =====================================
+// CLOUD SEARCH
+// =====================================
+
+const cloudSearch = document.getElementById("cloudSearch");
+
+cloudSearch.addEventListener("input", function () {
+
+    const searchTerm = this.value.toLowerCase();
+
+    const services = document.querySelectorAll(".service");
+    const actions = document.querySelectorAll(".action");
+
+    services.forEach(service => {
+
+        service.style.display =
+            service.textContent.toLowerCase().includes(searchTerm)
+            ? ""
+            : "none";
+
+    });
+
+    actions.forEach(action => {
+
+        action.style.display =
+            action.textContent.toLowerCase().includes(searchTerm)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+
+// =====================================
+// START DASHBOARD
+// =====================================
+
+loadDashboard();
 
 </script>
 
