@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>API Management | LXPHERE Cloud</title>
+
+<style>
+:root {
+    --primary: #1769ff;
+    --dark: #101827;
+    --text: #263449;
+    --muted: #64748b;
+    --bg: #f3f7ff;
+    --white: #ffffff;
+    --border: #e5eaf2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: var(--dark);
+    color: white;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 0 12px 30px;
+}
+
+.logo span {
+    color: #4c91ff;
+}
+
+.sidebar h4 {
+    color: #8492a8;
+    font-size: 11px;
+    margin: 22px 12px 10px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #1c355a;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.badge {
+    background: #e8f1ff;
+    color: var(--primary);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.intro {
+    background: linear-gradient(120deg, #0d47a1, #1769ff);
+    color: white;
+    border-radius: 15px;
+    padding: 27px;
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    margin-bottom: 10px;
+}
+
+.intro p {
+    line-height: 1.6;
+    max-width: 650px;
+    color: #e5efff;
+}
+
+.section-title {
+    font-size: 19px;
+    margin: 28px 0 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.number {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.card small {
+    color: var(--muted);
+    display: block;
+    margin-top: 8px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+button.danger {
+    background: #dc3545;
+}
+
+button.secondary {
+    background: #eaf1ff;
+    color: var(--primary);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin: 9px 0 15px;
+    font-size: 14px;
+    background: white;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.key-item,
+.project-item {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.key-item strong,
+.project-item strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.key-item small,
+.project-item small {
+    color: var(--muted);
+}
+
+.key-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.endpoint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    flex-wrap: wrap;
+}
+
+.method {
+    background: #e8f8ee;
+    color: #168344;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.method.post {
+    background: #fff2df;
+    color: #bd7410;
+}
+
+.endpoint code {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    background: #fff8e6;
+    border: 1px solid #f3dfaa;
+    padding: 15px;
+    border-radius: 9px;
+    line-height: 1.6;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 30px 0 10px;
+}
+
+@media(max-width: 750px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .sidebar h4 {
+        display: none;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .logo {
+        padding-bottom: 15px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">LXPHERE<span>.</span></div>
+
+    <h4>CLOUD PLATFORM</h4>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="drive.html">Cloud Drive</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="projects.html">Projects</a>
+        <a href="databases.html">Databases</a>
+        <a href="developers.html">Developers</a>
+        <a href="api.html" class="active">API Management</a>
+        <a href="shared.html">Sharing</a>
+        <a href="team.html">Team</a>
+        <a href="security.html">Security</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="billing.html">Billing</a>
+        <a href="support.html">Support</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <h1>API Management</h1>
+    <span class="badge">DEMO ENVIRONMENT</span>
+</header>
+
+<section class="intro">
+    <h2>Connect Everything with LXPHERE Cloud</h2>
+    <p>
+        Manage application services, API projects and developer
+        integrations from one central environment.
+        Build connections between LXPHERE products and external
+        applications.
+    </p>
+</section>
+
+<h2 class="section-title">API Overview</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>API Projects</h3>
+        <div class="number" id="projectCount">0</div>
+        <small>Demo projects created</small>
+    </div>
+
+    <div class="card">
+        <h3>API Keys</h3>
+        <div class="number" id="keyCount">0</div>
+        <small>Demo key records</small>
+    </div>
+
+    <div class="card">
+        <h3>API Requests</h3>
+        <div class="number">--</div>
+        <small>Backend not connected</small>
+    </div>
+
+    <div class="card">
+        <h3>API Status</h3>
+        <div class="number" style="font-size:19px;color:#d18a13">
+            Demo
+        </div>
+        <small>Not a live API service</small>
+    </div>
+
+</div>
+
+<h2 class="section-title">Create API Project</h2>
+
+<div class="panel">
+
+    <p style="font-size:14px;color:#64748b">
+        Register an application that will eventually connect
+        to LXPHERE Cloud.
+    </p>
+
+    <label>Project name</label>
+    <input type="text" id="projectName"
+    placeholder="Example: LinkSphere">
+
+    <label>Application type</label>
+    <select id="projectType">
+        <option value="Social Platform">Social Platform</option>
+        <option value="Artificial Intelligence">Artificial Intelligence</option>
+        <option value="Gaming">Gaming</option>
+        <option value="External Application">External Application</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button onclick="createProject()">Create Project</button>
+
+    <div id="projectList"></div>
+
+</div>
+
+<h2 class="section-title">API Key Management</h2>
+
+<div class="panel">
+
+    <p style="font-size:14px;color:#64748b">
+        Create demo key records for your application projects.
+        These are not real authentication credentials.
+    </p>
+
+    <div class="form-row">
+
+        <div>
+            <label>Key name</label>
+            <input type="text" id="keyName"
+            placeholder="Example: LinkSphere Backend">
+        </div>
+
+        <div>
+            <label>Associated project</label>
+            <select id="keyProject">
+                <option value="">Select a project</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button onclick="createKey()">Create Demo Key</button>
+
+    <div id="keyList"></div>
+
+    <div class="notice">
+        <strong>Security warning:</strong>
+        Real API keys must be generated and managed by a secure
+        backend server. Never place secret keys inside HTML,
+        JavaScript, GitHub Pages or a public repository.
+        This page only creates fake demonstration records.
+    </div>
+
+</div>
+
+<h2 class="section-title">API Endpoints</h2>
+
+<div class="panel">
+
+    <p style="font-size:13px;color:#64748b;margin-bottom:10px">
+        Example endpoint designs. These routes are not currently live.
+    </p>
+
+    <div class="endpoint">
+        <span class="method">GET</span>
+        <code>/api/v1/projects</code>
+        <span style="font-size:12px;color:#64748b">List projects</span>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span>
+        <code>/api/v1/users</code>
+        <span style="font-size:12px;color:#64748b">User information</span>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <code>/api/v1/auth/login</code>
+        <span style="font-size:12px;color:#64748b">Authentication</span>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span>
+        <code>/api/v1/storage</code>
+        <span style="font-size:12px;color:#64748b">Cloud storage</span>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <code>/api/v1/ai</code>
+        <span style="font-size:12px;color:#64748b">AI services</span>
+    </div>
+
+</div>
+
+<h2 class="section-title">Developer Documentation</h2>
+
+<div class="panel">
+
+    <h3>Connect your application</h3>
+
+    <p style="font-size:14px;line-height:1.7;margin:12px 0">
+        Developers will eventually be able to register applications,
+        request API access, read documentation and connect their
+        software to approved LXPHERE Cloud services.
+    </p>
+
+    <button class="secondary"
+    onclick="alert('Developer documentation will be connected when the backend is ready.')">
+        Open API Documentation
+    </button>
+
+</div>
+
+<footer>
+    © 2026 LXPHERE Cloud. All rights reserved.
+    <br><br>
+    Building Technology. Connecting Possibilities.
+</footer>
+
+</main>
+</div>
+
+<script>
+const PROJECT_STORAGE = "lxphere_demo_api_projects";
+const KEY_STORAGE = "lxphere_demo_api_keys";
+
+function readData(storageKey) {
+    try {
+        const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+let projects = readData(PROJECT_STORAGE);
+let keys = readData(KEY_STORAGE);
+
+function saveData() {
+    localStorage.setItem(PROJECT_STORAGE, JSON.stringify(projects));
+    localStorage.setItem(KEY_STORAGE, JSON.stringify(keys));
+}
+
+function createProject() {
+    const nameInput = document.getElementById("projectName");
+    const typeInput = document.getElementById("projectType");
+
+    const name = nameInput.value.trim();
+
+    if (!name) {
+        alert("Enter a project name.");
+        return;
+    }
+
+    projects.push({
+        id: "PRJ-" + Date.now(),
+        name: name,
+        type: typeInput.value
+    });
+
+    saveData();
+    nameInput.value = "";
+
+    render();
+}
+
+function createKey() {
+    const nameInput = document.getElementById("keyName");
+    const projectInput = document.getElementById("keyProject");
+
+    const name = nameInput.value.trim();
+    const projectId = projectInput.value;
+
+    if (!name || !projectId) {
+        alert("Enter a key name and select a project.");
+        return;
+    }
+
+    const project = projects.find(item => item.id === projectId);
+
+    if (!project) {
+        alert("Project not found.");
+        return;
+    }
+
+    keys.push({
+        id: "DEMO-" + Date.now(),
+        name: name,
+        project: project.name,
+        masked: "lx_demo_••••••••••••",
+        status: "Active"
+    });
+
+    saveData();
+    nameInput.value = "";
+
+    render();
+}
+
+function revokeKey(id) {
+    const confirmed = confirm(
+        "Remove this demo key record?"
+    );
+
+    if (!confirmed) return;
+
+    keys = keys.filter(item => item.id !== id);
+
+    saveData();
+    render();
+}
+
+function render() {
+
+    document.getElementById("projectCount").textContent =
+        projects.length;
+
+    document.getElementById("keyCount").textContent =
+        keys.length;
+
+    const projectList = document.getElementById("projectList");
+    const keyList = document.getElementById("keyList");
+    const projectSelect = document.getElementById("keyProject");
+
+    projectList.replaceChildren();
+    keyList.replaceChildren();
+    projectSelect.replaceChildren();
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Select a project";
+    projectSelect.appendChild(defaultOption);
+
+    if (projects.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No projects created yet.";
+        projectList.appendChild(empty);
+    }
+
+    projects.forEach(project => {
+
+        const item = document.createElement("div");
+        item.className = "project-item";
+
+        const title = document.createElement("strong");
+        title.textContent = project.name;
+
+        const description = document.createElement("small");
+        description.textContent = project.type + " · " + project.id;
+
+        item.append(title, description);
+        projectList.appendChild(item);
+
+        const option = document.createElement("option");
+        option.value = project.id;
+        option.textContent = project.name;
+        projectSelect.appendChild(option);
+    });
+
+    if (keys.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No demo keys created yet.";
+        keyList.appendChild(empty);
+    }
+
+    keys.forEach(key => {
+
+        const item = document.createElement("div");
+        item.className = "key-item";
+
+        const title = document.createElement("strong");
+        title.textContent = key.name;
+
+        const project = document.createElement("small");
+        project.textContent = "Project: " + key.project;
+
+        const masked = document.createElement("p");
+        masked.style.marginTop = "12px";
+        masked.style.fontSize = "13px";
+        masked.textContent = key.masked;
+
+        const actions = document.createElement("div");
+        actions.className = "key-actions";
+
+        const status = document.createElement("small");
+        status.textContent = "● " + key.status;
+        status.style.color = "#168344";
+
+        const revoke = document.createElement("button");
+        revoke.className = "danger";
+        revoke.textContent = "Remove demo record";
+        revoke.addEventListener("click", () => revokeKey(key.id));
+
+        actions.append(status, revoke);
+        item.append(title, project, masked, actions);
+
+        keyList.appendChild(item);
+    });
+}
+
+render();
+</script>
+
+</body>
+</html>
