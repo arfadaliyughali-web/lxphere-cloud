@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff"><title>Billing Centre | LXPHERE Cloud</title><style>
+:root {
+    --blue:#1769ff;
+    --dark:#101827;
+    --text:#263449;
+    --muted:#718096;
+    --bg:#f5f8fc;
+    --border:#e8edf4;
+    --green:#16834b;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+.sidebar {
+    position:fixed;
+    width:245px;
+    height:100vh;
+    background:white;
+    border-right:1px solid var(--border);
+    padding:25px 17px;
+    z-index:20;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:800;
+    color:var(--dark);
+    margin:0 0 38px 8px;
+    display:block;
+}
+
+.logo span {
+    color:var(--blue);
+}
+
+.label {
+    font-size:10px;
+    font-weight:800;
+    color:#9aa6b5;
+    margin:25px 12px 12px;
+    letter-spacing:1px;
+}
+
+.nav-link {
+    display:block;
+    padding:12px;
+    margin-bottom:4px;
+    border-radius:8px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background:#edf3ff;
+    color:var(--blue);
+}
+
+.main {
+    margin-left:245px;
+    min-height:100vh;
+}
+
+header {
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+}
+
+header h2 {
+    font-size:19px;
+}
+
+.profile {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#eaf1ff;
+    color:var(--blue);
+    display:grid;
+    place-items:center;
+    font-weight:bold;
+}
+
+.content {
+    max-width:1400px;
+    margin:auto;
+    padding:35px;
+}
+
+.heading {
+    margin-bottom:27px;
+}
+
+.heading h1 {
+    font-size:28px;
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+.heading p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:25px;
+}
+
+.card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+}
+
+.card small {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.card h2 {
+    color:var(--dark);
+    font-size:25px;
+    margin:12px 0 7px;
+}
+
+.card p {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.hero {
+    background:linear-gradient(120deg,#102c65,#1769ff);
+    color:white;
+    padding:30px;
+    border-radius:13px;
+    margin-bottom:25px;
+}
+
+.hero h2 {
+    font-size:23px;
+    margin-bottom:10px;
+}
+
+.hero p {
+    color:#e0eaff;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.section-title {
+    font-size:17px;
+    margin-bottom:16px;
+}
+
+.plans {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:28px;
+}
+
+.plan {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+}
+
+.plan.featured {
+    border:2px solid var(--blue);
+}
+
+.plan h3 {
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.price {
+    font-size:27px;
+    font-weight:bold;
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.price span {
+    font-size:11px;
+    color:var(--muted);
+    font-weight:normal;
+}
+
+.plan ul {
+    padding-left:18px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:2.1;
+}
+
+.plan button {
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    background:#edf3ff;
+    color:var(--blue);
+    border:none;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.plan.featured button {
+    background:var(--blue);
+    color:white;
+}
+
+.table-box {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow-x:auto;
+    margin-bottom:25px;
+}
+
+.table-heading {
+    padding:20px;
+    font-size:15px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:550px;
+    text-align:left;
+}
+
+th,td {
+    padding:16px 20px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+
+th {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.badge {
+    background:#e7f8ef;
+    color:var(--green);
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.notice {
+    background:#fff8e9;
+    border:1px solid #f2dfb5;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:25px;
+}
+
+.notice h3 {
+    color:#805600;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.notice p {
+    color:#806b42;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.menu-btn {
+    display:none;
+    background:none;
+    border:none;
+    font-size:22px;
+}
+
+footer {
+    padding:25px 35px;
+    font-size:11px;
+    color:var(--muted);
+}
+
+@media(max-width:1000px) {
+    .grid,.plans {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        transform:translateX(-100%);
+        transition:.3s;
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .main {
+        margin-left:0;
+    }
+
+    .menu-btn {
+        display:block;
+    }
+
+    header {
+        padding:0 17px;
+    }
+
+    .content {
+        padding:23px 15px;
+    }
+
+    .grid,.plans {
+        grid-template-columns:1fr;
+    }
+
+    .heading h1 {
+        font-size:24px;
+    }
+}
+</style></head><body><aside class="sidebar" id="sidebar"><a href="index.html" class="logo">
+LXPHERE<span>.</span>
+</a><p class="label">WORKSPACE</p>
+<a href="dashboard.html" class="nav-link">⌂ Overview</a>
+<a href="drive.html" class="nav-link">☁ My Drive</a>
+<a href="workspace.html" class="nav-link">▤ Workspace</a><p class="label">DEVELOPMENT</p>
+<a href="developers.html" class="nav-link">⌘ Developer Centre</a>
+<a href="projects.html" class="nav-link">◇ Projects</a>
+<a href="databases.html" class="nav-link">▦ Databases</a><p class="label">ACCOUNT</p>
+<a href="shared.html" class="nav-link">⇧ Sharing Centre</a>
+<a href="notifications.html" class="nav-link">♧ Notifications</a>
+<a href="security.html" class="nav-link">◇ Security</a>
+<a href="settings.html" class="nav-link">⚙ Settings</a>
+<a href="billing.html" class="nav-link active">₦ Billing</a></aside><div class="main"><header><div style="display:flex;align-items:center;gap:13px;">
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<h2>Billing Centre</h2>
+</div><div class="profile">U</div></header><main class="content"><section class="heading">
+<h1>Billing & Subscriptions.</h1>
+<p>Manage your LXPHERE Cloud subscriptions, payments and usage.</p>
+</section><section class="hero">
+<h2>Manage your cloud expenses.</h2>
+<p>
+A unified billing environment for LXPHERE Cloud services,
+application infrastructure, developer resources and subscriptions.
+</p>
+</section><section class="grid"><div class="card">
+<small>Current Plan</small>
+<h2>Free</h2>
+<p>Prototype account — no subscription connected.</p>
+</div><div class="card">
+<small>Account Balance</small>
+<h2>₦0.00</h2>
+<p>Payment integration pending.</p>
+</div><div class="card">
+<small>Current Usage</small>
+<h2>—</h2>
+<p>Usage monitoring not connected.</p>
+</div></section><h2 class="section-title">Available Plans</h2><section class="plans"><div class="plan">
+<h3>Free</h3>
+<div class="price">₦0 <span>/ month</span></div>
+<ul>
+<li>Basic cloud dashboard</li>
+<li>Limited resources</li>
+<li>Basic project management</li>
+<li>Community support</li>
+</ul>
+<button onclick="selectPlan('Free')">Current Plan</button>
+</div><div class="plan featured">
+<h3>Pro</h3>
+<div class="price">Coming soon</div>
+<ul>
+<li>Expanded cloud resources</li>
+<li>Advanced developer tools</li>
+<li>More storage capacity</li>
+<li>Priority support</li>
+</ul>
+<button onclick="selectPlan('Pro')">Explore Pro</button>
+</div><div class="plan">
+<h3>Enterprise</h3>
+<div class="price">Custom</div>
+<ul>
+<li>Custom infrastructure</li>
+<li>Advanced access control</li>
+<li>Business integrations</li>
+<li>Dedicated support options</li>
+</ul>
+<button onclick="selectPlan('Enterprise')">Explore Enterprise</button>
+</div></section><h2 class="section-title">Billing History</h2><section class="table-box"><div class="table-heading">Recent Transactions</div><table>
+<thead>
+<tr>
+<th>Transaction</th>
+<th>Date</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>No transactions</td>
+<td>—</td>
+<td>₦0.00</td>
+<td><span class="badge">No activity</span></td>
+</tr>
+</tbody>
+</table></section><section class="notice">
+<h3>Payment Integration Notice</h3>
+<p>
+This is a frontend prototype. No payments are being processed,
+and no real subscriptions, invoices, balances or usage records
+are stored. A secure payment provider and server-side billing
+system will be required before accepting payments.
+</p>
+</section></main><footer>
+© 2026 LXPHERE Technology. All rights reserved.
+</footer></div><script>
+
+function toggleMenu() {
+    document.getElementById("sidebar")
+    .classList.toggle("open");
+}
+
+function selectPlan(plan) {
+    alert(
+        plan + " plan selected for exploration. " +
+        "Subscription activation will be available after billing integration."
+    );
+}
+
+</script></body>
+</html>
