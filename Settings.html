@@ -1,0 +1,653 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff"><title>Settings | LXPHERE Cloud</title><style>
+
+:root {
+    --blue:#1769ff;
+    --dark:#101827;
+    --text:#263449;
+    --muted:#718096;
+    --bg:#f5f8fc;
+    --border:#e8edf4;
+    --white:#ffffff;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+button, input, select {
+    font:inherit;
+}
+
+.sidebar {
+    position:fixed;
+    width:245px;
+    height:100vh;
+    background:white;
+    border-right:1px solid var(--border);
+    padding:25px 17px;
+    z-index:20;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:800;
+    color:var(--dark);
+    margin:0 0 38px 8px;
+    display:block;
+}
+
+.logo span {
+    color:var(--blue);
+}
+
+.label {
+    font-size:10px;
+    font-weight:800;
+    color:#9aa6b5;
+    margin:25px 12px 12px;
+    letter-spacing:1px;
+}
+
+.nav-link {
+    display:block;
+    padding:12px;
+    margin-bottom:4px;
+    border-radius:8px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background:#edf3ff;
+    color:var(--blue);
+}
+
+.main {
+    margin-left:245px;
+    min-height:100vh;
+}
+
+header {
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+}
+
+header h2 {
+    font-size:19px;
+}
+
+.profile {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#eaf1ff;
+    color:var(--blue);
+    display:grid;
+    place-items:center;
+    font-weight:bold;
+}
+
+.content {
+    max-width:1200px;
+    margin:auto;
+    padding:35px;
+}
+
+.heading {
+    margin-bottom:27px;
+}
+
+.heading h1 {
+    font-size:28px;
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+.heading p {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.settings-layout {
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:20px;
+}
+
+.settings-menu,
+.settings-panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.settings-menu {
+    padding:12px;
+    height:max-content;
+}
+
+.settings-menu button {
+    display:block;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    padding:13px;
+    color:var(--muted);
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:3px;
+}
+
+.settings-menu button:hover,
+.settings-menu button.active {
+    background:#edf3ff;
+    color:var(--blue);
+}
+
+.settings-panel {
+    padding:25px;
+    min-width:0;
+}
+
+.panel {
+    display:none;
+}
+
+.panel.active {
+    display:block;
+}
+
+.panel-heading {
+    border-bottom:1px solid var(--border);
+    padding-bottom:18px;
+    margin-bottom:22px;
+}
+
+.panel-heading h2 {
+    font-size:18px;
+    color:var(--dark);
+    margin-bottom:7px;
+}
+
+.panel-heading p {
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.field {
+    margin-bottom:20px;
+}
+
+.field label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:9px;
+}
+
+.field input,
+.field select {
+    width:100%;
+    max-width:500px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:white;
+    outline:none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color:var(--blue);
+}
+
+.save-btn {
+    background:var(--blue);
+    color:white;
+    border:none;
+    padding:12px 19px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.save-btn:hover {
+    background:#0750d4;
+}
+
+.setting-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:17px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.setting-row h4 {
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.setting-row p {
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.5;
+}
+
+.toggle {
+    width:43px;
+    height:23px;
+    appearance:none;
+    background:#dce3ed;
+    border-radius:30px;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:.2s;
+}
+
+.toggle:checked {
+    background:var(--blue);
+}
+
+.toggle:before {
+    content:"";
+    width:17px;
+    height:17px;
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    top:3px;
+    left:3px;
+    transition:.2s;
+}
+
+.toggle:checked:before {
+    left:23px;
+}
+
+.danger {
+    border:1px solid #ffd9d9;
+    background:#fff8f8;
+    border-radius:10px;
+    padding:18px;
+    margin-top:22px;
+}
+
+.danger h3 {
+    color:#d23a3a;
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.danger p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.danger button {
+    background:#d93e3e;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:7px;
+    margin-top:14px;
+    cursor:pointer;
+}
+
+.connected-app {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.app-icon {
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    background:#edf3ff;
+    color:var(--blue);
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.app-info {
+    flex:1;
+}
+
+.app-info h4 {
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.app-info p {
+    font-size:11px;
+    color:var(--muted);
+}
+
+.app-status {
+    font-size:10px;
+    color:#a66d00;
+    background:#fff3dc;
+    padding:6px 9px;
+    border-radius:20px;
+}
+
+.menu-btn {
+    display:none;
+    border:none;
+    background:none;
+    font-size:22px;
+}
+
+footer {
+    padding:25px 35px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+@media(max-width:850px) {
+    .settings-layout {
+        grid-template-columns:1fr;
+    }
+
+    .settings-menu {
+        display:flex;
+        overflow-x:auto;
+        gap:5px;
+    }
+
+    .settings-menu button {
+        white-space:nowrap;
+        width:auto;
+    }
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        transform:translateX(-100%);
+        transition:.3s;
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .main {
+        margin-left:0;
+    }
+
+    .menu-btn {
+        display:block;
+    }
+
+    header {
+        padding:0 17px;
+    }
+
+    .content {
+        padding:23px 15px;
+    }
+
+    .heading h1 {
+        font-size:24px;
+    }
+
+    .settings-panel {
+        padding:18px;
+    }
+}
+
+</style></head><body><aside class="sidebar" id="sidebar"><a href="index.html" class="logo">
+LXPHERE<span>.</span>
+</a><p class="label">WORKSPACE</p>
+<a href="dashboard.html" class="nav-link">⌂ Overview</a>
+<a href="drive.html" class="nav-link">☁ My Drive</a>
+<a href="workspace.html" class="nav-link">▤ Workspace</a><p class="label">DEVELOPMENT</p>
+<a href="developers.html" class="nav-link">⌘ Developer Centre</a>
+<a href="projects.html" class="nav-link">◇ Projects</a>
+<a href="databases.html" class="nav-link">▦ Databases</a><p class="label">ACCOUNT</p>
+<a href="settings.html" class="nav-link active">⚙ Settings</a>
+<a href="security.html" class="nav-link">◇ Security</a></aside><div class="main"><header><div style="display:flex;align-items:center;gap:13px;">
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<h2>Settings</h2>
+</div><div class="profile">U</div></header><main class="content"><section class="heading">
+<h1>Account Settings</h1>
+<p>Manage your LXPHERE Cloud account and preferences.</p>
+</section><div class="settings-layout"><nav class="settings-menu"><button class="active" onclick="showPanel('profile',this)">👤 Profile</button>
+
+<button onclick="showPanel('account',this)">◈ Account</button>
+
+<button onclick="showPanel('appearance',this)">◐ Appearance</button>
+
+<button onclick="showPanel('language',this)">🌐 Language</button>
+
+<button onclick="showPanel('notifications',this)">♧ Notifications</button>
+
+<button onclick="showPanel('privacy',this)">🔒 Privacy</button>
+
+<button onclick="showPanel('applications',this)">▦ Applications</button>
+
+</nav><section class="settings-panel"><!-- PROFILE --><div class="panel active" id="profile"><div class="panel-heading">
+<h2>Profile Information</h2>
+<p>Manage the information associated with your profile.</p>
+</div><div class="field">
+<label>Full name</label>
+<input type="text" placeholder="Your full name">
+</div><div class="field">
+<label>Username</label>
+<input type="text" placeholder="@username">
+</div><div class="field">
+<label>Profile description</label>
+<input type="text" placeholder="Tell people about yourself">
+</div><button class="save-btn" onclick="notify()">Save Changes</button>
+
+</div><!-- ACCOUNT --><div class="panel" id="account"><div class="panel-heading">
+<h2>Account Information</h2>
+<p>Manage your account information.</p>
+</div><div class="field">
+<label>Email address</label>
+<input type="email" placeholder="your@email.com">
+</div><div class="field">
+<label>Account type</label><select>
+<option>Personal Account</option>
+<option>Business Account</option>
+<option>Developer Account</option>
+</select></div><div class="field">
+<label>Account ID</label>
+<input type="text" value="Assigned after registration" disabled>
+</div><button class="save-btn" onclick="notify()">Save Changes</button>
+
+</div><!-- APPEARANCE --><div class="panel" id="appearance"><div class="panel-heading">
+<h2>Appearance</h2>
+<p>Customise the appearance of LXPHERE Cloud.</p>
+</div><div class="setting-row">
+<div>
+<h4>Dark mode</h4>
+<p>Use a darker appearance.</p>
+</div><input type="checkbox" class="toggle" id="darkMode">
+</div><div class="setting-row">
+<div>
+<h4>Compact layout</h4>
+<p>Reduce spacing in your workspace.</p>
+</div><input type="checkbox" class="toggle">
+</div><button class="save-btn" style="margin-top:22px;" onclick="notify()">Save Preferences</button>
+
+</div><!-- LANGUAGE --><div class="panel" id="language"><div class="panel-heading">
+<h2>Language and Region</h2>
+<p>Choose your preferred language.</p>
+</div><div class="field">
+<label>Language</label><select id="languageSelect">
+<option>English</option>
+<option>French</option>
+<option>Arabic</option>
+<option>Hausa</option>
+<option>Igbo</option>
+<option>Yoruba</option>
+</select></div><div class="field">
+<label>Time zone</label><select>
+<option>Africa/Lagos</option>
+<option>UTC</option>
+<option>Europe/London</option>
+<option>America/New_York</option>
+</select></div><button class="save-btn" onclick="notify()">Save Preferences</button>
+
+</div><!-- NOTIFICATIONS --><div class="panel" id="notifications"><div class="panel-heading">
+<h2>Notifications</h2>
+<p>Control the notifications you receive.</p>
+</div><div class="setting-row">
+<div>
+<h4>Email Notifications</h4>
+<p>Receive important account updates.</p>
+</div>
+<input type="checkbox" class="toggle" checked>
+</div><div class="setting-row">
+<div>
+<h4>Security Alerts</h4>
+<p>Receive security-related notifications.</p>
+</div>
+<input type="checkbox" class="toggle" checked>
+</div><div class="setting-row">
+<div>
+<h4>Product Updates</h4>
+<p>Receive news about LXPHERE products.</p>
+</div>
+<input type="checkbox" class="toggle">
+</div><div class="setting-row">
+<div>
+<h4>Project Activity</h4>
+<p>Receive project activity updates.</p>
+</div>
+<input type="checkbox" class="toggle" checked>
+</div><button class="save-btn" style="margin-top:22px;" onclick="notify()">Save Preferences</button>
+
+</div><!-- PRIVACY --><div class="panel" id="privacy"><div class="panel-heading">
+<h2>Privacy Controls</h2>
+<p>Manage your privacy preferences.</p>
+</div><div class="setting-row">
+<div>
+<h4>Profile Visibility</h4>
+<p>Allow your profile to be visible to other users.</p>
+</div>
+<input type="checkbox" class="toggle" checked>
+</div><div class="setting-row">
+<div>
+<h4>Activity Visibility</h4>
+<p>Allow authorised people to see your activity.</p>
+</div>
+<input type="checkbox" class="toggle">
+</div><div class="setting-row">
+<div>
+<h4>Personalised Experience</h4>
+<p>Allow preferences to improve your experience.</p>
+</div>
+<input type="checkbox" class="toggle" checked>
+</div><button class="save-btn" style="margin-top:22px;" onclick="notify()">Save Preferences</button>
+
+<div class="danger">
+<h3>Account Deletion</h3>
+<p>
+Account deletion will permanently remove account data
+once the real account system is connected.
+</p>
+<button onclick="alert('Account deletion is not available in this prototype.')">
+Delete Account
+</button>
+</div></div><!-- APPLICATIONS --><div class="panel" id="applications"><div class="panel-heading">
+<h2>Connected Applications</h2>
+<p>Manage applications within the LXPHERE ecosystem.</p>
+</div><div class="connected-app">
+<div class="app-icon">LS</div>
+<div class="app-info">
+<h4>LinkSphere</h4>
+<p>Social communication platform</p>
+</div>
+<span class="app-status">Not connected</span>
+</div><div class="connected-app">
+<div class="app-icon">LX</div>
+<div class="app-info">
+<h4>LXCT Game</h4>
+<p>Gaming ecosystem</p>
+</div>
+<span class="app-status">Not connected</span>
+</div><div class="connected-app">
+<div class="app-icon">AI</div>
+<div class="app-info">
+<h4>LXPHERE AI</h4>
+<p>Artificial intelligence services</p>
+</div>
+<span class="app-status">Not connected</span>
+</div></div></section></div></main><footer>
+© 2026 LXPHERE Technology. All rights reserved.
+</footer></div><script>
+
+function toggleMenu() {
+    document.getElementById("sidebar")
+    .classList.toggle("open");
+}
+
+function showPanel(id,button) {
+
+    document.querySelectorAll(".panel")
+    .forEach(panel => panel.classList.remove("active"));
+
+    document.querySelectorAll(".settings-menu button")
+    .forEach(btn => btn.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+
+    button.classList.add("active");
+
+}
+
+function notify() {
+    alert("Settings interface is ready. Backend saving will be connected during integration.");
+}
+
+const darkMode = document.getElementById("darkMode");
+
+darkMode.addEventListener("change",function() {
+
+    if(this.checked) {
+        document.body.style.background = "#101827";
+        document.body.style.color = "#ffffff";
+    } else {
+        document.body.style.background = "#f5f8fc";
+        document.body.style.color = "#263449";
+    }
+
+});
+
+</script></body>
+</html>
