@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="LXPHERE Cloud personal dashboard.">
 
@@ -13,656 +11,655 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 :root {
-    --blue: #1769ff;
-    --dark: #101827;
-    --text: #263449;
-    --muted: #718096;
-    --bg: #f6f8fc;
-    --border: #e9edf4;
-    --white: #fff;
+    --blue:#1769ff;
+    --dark:#101827;
+    --text:#263449;
+    --muted:#718096;
+    --bg:#f6f8fc;
+    --border:#e9edf4;
+    --white:#fff;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+    text-decoration:none;
+    color:inherit;
 }
 
 button {
-    cursor: pointer;
-    font-family: inherit;
+    cursor:pointer;
+    font-family:inherit;
 }
 
-/* SIDEBAR */
-
 .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 250px;
-    background: white;
-    border-right: 1px solid var(--border);
-    padding: 25px 17px;
-    z-index: 100;
-    transition: .3s;
-    overflow-y: auto;
+    position:fixed;
+    inset:0 auto 0 0;
+    width:250px;
+    background:white;
+    border-right:1px solid var(--border);
+    padding:25px 17px;
+    z-index:100;
+    transition:.3s;
+    overflow-y:auto;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: 800;
-    color: var(--dark);
-    letter-spacing: -1px;
-    padding: 0 12px;
+    font-size:23px;
+    font-weight:800;
+    color:var(--dark);
+    letter-spacing:-1px;
+    padding:0 12px;
 }
 
 .logo span {
-    color: var(--blue);
+    color:var(--blue);
 }
 
 .sidebar-label {
-    font-size: 10px;
-    font-weight: 800;
-    color: #9aa6b5;
-    letter-spacing: 1.2px;
-    margin: 38px 12px 13px;
+    font-size:10px;
+    font-weight:800;
+    color:#9aa6b5;
+    letter-spacing:1.2px;
+    margin:38px 12px 13px;
 }
 
 .sidebar nav a {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #64748b;
-    margin-bottom: 4px;
-    transition: .2s;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:600;
+    color:#64748b;
+    margin-bottom:4px;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-    background: #edf3ff;
-    color: var(--blue);
+    background:#edf3ff;
+    color:var(--blue);
 }
 
 .nav-icon {
-    font-size: 18px;
-    width: 21px;
-    text-align: center;
+    font-size:18px;
+    width:21px;
+    text-align:center;
 }
 
 .sidebar-bottom {
-    margin-top: 30px;
-    padding-bottom: 15px;
+    margin-top:30px;
+    padding-bottom:15px;
 }
 
 .sidebar-bottom a {
-    display: block;
-    padding: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
+    display:block;
+    padding:12px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
 }
-
-/* MAIN */
 
 .main {
-    margin-left: 250px;
-    min-height: 100vh;
+    margin-left:250px;
+    min-height:100vh;
 }
 
-/* HEADER */
-
 .topbar {
-    height: 75px;
-    background: white;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 35px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    gap:15px;
 }
 
 .top-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+    display:flex;
+    align-items:center;
+    gap:15px;
 }
 
 .menu-btn {
-    border: none;
-    background: transparent;
-    font-size: 23px;
-    display: none;
+    border:none;
+    background:transparent;
+    font-size:23px;
+    display:none;
 }
 
 .search {
-    width: 310px;
-    height: 40px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 0 13px;
-    outline: none;
-    font-size: 13px;
+    width:310px;
+    height:40px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:0 13px;
+    outline:none;
+    font-size:13px;
 }
 
 .search:focus {
-    border-color: var(--blue);
+    border-color:var(--blue);
 }
 
 .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
 }
-
-.notification {
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #e8f0ff;
-    color: var(--blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-}
-
-.profile-info strong {
-    display: block;
-    font-size: 12px;
-}
-
-.profile-info small {
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.signout-btn {
-    border: 1px solid var(--border);
-    background: white;
-    color: #64748b;
-    padding: 9px 12px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.signout-btn:hover {
-    color: #e03131;
-    border-color: #e03131;
-}
-
-/* CONNECTION STATUS */
 
 .connection-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 11px;
-    background: #f0fdf4;
-    color: #15803d;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 700;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 11px;
+    background:#f0fdf4;
+    color:#15803d;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
 }
 
 .connection-dot {
-    width: 7px;
-    height: 7px;
-    background: #22c55e;
-    border-radius: 50%;
+    width:7px;
+    height:7px;
+    background:#22c55e;
+    border-radius:50%;
 }
 
-/* CONTENT */
+.profile {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar {
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#e8f0ff;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+}
+
+.profile-info strong {
+    display:block;
+    font-size:12px;
+}
+
+.profile-info small {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.signout-btn {
+    border:1px solid var(--border);
+    background:white;
+    color:#64748b;
+    padding:9px 12px;
+    border-radius:6px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.signout-btn:hover {
+    color:#e03131;
+    border-color:#e03131;
+}
+
+.signout-btn:disabled {
+    opacity:.5;
+}
 
 .content {
-    padding: 35px;
-    max-width: 1500px;
-    margin: auto;
+    padding:35px;
+    max-width:1500px;
+    margin:auto;
 }
 
 .welcome {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    gap: 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:15px;
 }
 
 .welcome h1 {
-    font-size: 27px;
-    color: var(--dark);
-    letter-spacing: -1px;
+    font-size:27px;
+    color:var(--dark);
+    letter-spacing:-1px;
 }
 
 .welcome p {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 7px;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:7px;
 }
 
 .date {
-    font-size: 12px;
-    color: var(--muted);
+    font-size:12px;
+    color:var(--muted);
 }
 
-/* ACCOUNT STATUS */
-
 .account-status {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 14px 17px;
-    border-radius: 9px;
-    margin-bottom: 25px;
-    font-size: 12px;
-    color: var(--muted);
+    background:white;
+    border:1px solid var(--border);
+    padding:14px 17px;
+    border-radius:9px;
+    margin-bottom:25px;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
 }
 
 .account-status strong {
-    color: var(--dark);
+    color:var(--dark);
 }
 
-/* QUICK ACTIONS */
+.account-status.error {
+    background:#fff1f1;
+    color:#b42318;
+    border-color:#ffd0d0;
+}
+
+.account-status.success {
+    background:#f0fdf4;
+    color:#15803d;
+    border-color:#bbf7d0;
+}
 
 .quick-actions {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:30px;
 }
 
 .action {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 19px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    transition: .2s;
+    background:white;
+    border:1px solid var(--border);
+    padding:19px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    transition:.2s;
 }
 
 .action:hover {
-    border-color: #b7ceff;
-    transform: translateY(-2px);
+    border-color:#b7ceff;
+    transform:translateY(-2px);
 }
 
 .action-icon {
-    width: 42px;
-    height: 42px;
-    background: #edf3ff;
-    color: var(--blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9px;
-    font-size: 19px;
+    width:42px;
+    height:42px;
+    background:#edf3ff;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    font-size:19px;
 }
 
 .action strong {
-    display: block;
-    font-size: 12px;
-    color: var(--dark);
+    display:block;
+    font-size:12px;
+    color:var(--dark);
 }
 
 .action small {
-    font-size: 10px;
-    color: var(--muted);
+    font-size:10px;
+    color:var(--muted);
 }
 
-/* GRID */
-
 .dashboard-grid {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 20px;
-    margin-bottom: 25px;
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:20px;
+    margin-bottom:25px;
 }
 
 .panel {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 23px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:23px;
 }
 
 .panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+    gap:10px;
 }
 
 .panel-header h2 {
-    font-size: 15px;
-    color: var(--dark);
+    font-size:15px;
+    color:var(--dark);
 }
 
 .panel-header a {
-    font-size: 11px;
-    color: var(--blue);
-    font-weight: 700;
+    font-size:11px;
+    color:var(--blue);
+    font-weight:700;
 }
 
-/* STORAGE */
-
 .storage-number {
-    font-size: 31px;
-    font-weight: 800;
-    color: var(--dark);
+    font-size:31px;
+    font-weight:800;
+    color:var(--dark);
 }
 
 .storage-number span {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 400;
+    font-size:13px;
+    color:var(--muted);
+    font-weight:400;
 }
 
 .progress {
-    width: 100%;
-    height: 8px;
-    background: #edf0f5;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 17px 0 12px;
+    width:100%;
+    height:8px;
+    background:#edf0f5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:17px 0 12px;
 }
 
 .progress-fill {
-    width: 0%;
-    height: 100%;
-    background: var(--blue);
-    border-radius: 20px;
+    width:0%;
+    height:100%;
+    background:var(--blue);
+    border-radius:20px;
+    transition:.3s;
 }
 
 .storage-details {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted);
-    gap: 10px;
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--muted);
+    gap:10px;
 }
 
 .storage-categories {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 25px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:25px;
 }
 
 .storage-category {
-    padding: 13px;
-    background: #f8faff;
-    border-radius: 8px;
+    padding:13px;
+    background:#f8faff;
+    border-radius:8px;
 }
 
 .storage-category strong {
-    display: block;
-    font-size: 12px;
-    color: var(--dark);
+    display:block;
+    font-size:12px;
+    color:var(--dark);
 }
 
 .storage-category small {
-    color: var(--muted);
-    font-size: 10px;
+    color:var(--muted);
+    font-size:10px;
 }
 
-/* ACCOUNT */
-
 .account-card {
-    background: linear-gradient(135deg,#1769ff,#0647c5);
-    color: white;
-    border-radius: 11px;
-    padding: 24px;
-    height: 100%;
+    background:linear-gradient(135deg,#1769ff,#0647c5);
+    color:white;
+    border-radius:11px;
+    padding:24px;
+    height:100%;
 }
 
 .account-card small {
-    opacity: .8;
-    font-size: 11px;
+    opacity:.8;
+    font-size:11px;
 }
 
 .account-card h2 {
-    font-size: 23px;
-    margin: 10px 0;
+    font-size:23px;
+    margin:10px 0;
 }
 
 .account-card p {
-    font-size: 12px;
-    opacity: .85;
-    line-height: 1.6;
+    font-size:12px;
+    opacity:.85;
+    line-height:1.6;
 }
 
 .account-card a {
-    display: inline-block;
-    margin-top: 20px;
-    background: white;
-    color: var(--blue);
-    padding: 10px 15px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
+    display:inline-block;
+    margin-top:20px;
+    background:white;
+    color:var(--blue);
+    padding:10px 15px;
+    border-radius:6px;
+    font-size:11px;
+    font-weight:700;
 }
 
-/* FILES */
-
 .file-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px solid #f0f2f6;
-    gap: 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #f0f2f6;
+    gap:10px;
 }
 
 .file-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
 }
 
 .file-icon {
-    width: 38px;
-    height: 38px;
-    background: #edf3ff;
-    color: var(--blue);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
+    width:38px;
+    height:38px;
+    background:#edf3ff;
+    color:var(--blue);
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    flex-shrink:0;
 }
 
 .file-info strong {
-    display: block;
-    font-size: 12px;
-    color: var(--dark);
+    display:block;
+    font-size:12px;
+    color:var(--dark);
+    overflow-wrap:anywhere;
 }
 
 .file-info small {
-    font-size: 10px;
-    color: var(--muted);
+    font-size:10px;
+    color:var(--muted);
 }
 
-/* SERVICES */
+.download-btn {
+    border:1px solid var(--border);
+    color:var(--blue);
+    background:white;
+    border-radius:6px;
+    padding:8px 11px;
+    font-size:11px;
+    flex-shrink:0;
+}
+
+.download-btn:hover {
+    background:#edf3ff;
+}
+
+.empty-message {
+    padding:18px 0;
+    font-size:12px;
+    color:var(--muted);
+}
 
 .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
 }
 
 .service {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 21px;
-    transition: .2s;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:21px;
+    transition:.2s;
 }
 
 .service:hover {
-    border-color: #b7ceff;
+    border-color:#b7ceff;
 }
 
 .service-icon {
-    font-size: 22px;
-    color: var(--blue);
-    margin-bottom: 13px;
+    font-size:22px;
+    color:var(--blue);
+    margin-bottom:13px;
 }
 
 .service h3 {
-    font-size: 13px;
-    color: var(--dark);
-    margin-bottom: 7px;
+    font-size:13px;
+    color:var(--dark);
+    margin-bottom:7px;
 }
 
 .service p {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.6;
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.6;
 }
 
 .service a {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
+    display:inline-block;
+    margin-top:15px;
+    color:var(--blue);
+    font-size:11px;
+    font-weight:700;
 }
-
-/* EMPTY STATE */
-
-.empty-message {
-    padding: 18px 0;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* FOOTER */
 
 footer {
-    padding: 25px 35px;
-    color: var(--muted);
-    font-size: 11px;
+    padding:25px 35px;
+    color:var(--muted);
+    font-size:11px;
 }
 
-/* MOBILE */
-
-@media(max-width: 1100px) {
+@media(max-width:1100px) {
     .quick-actions {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns:repeat(2,1fr);
     }
 }
 
-@media(max-width: 850px) {
+@media(max-width:850px) {
     .sidebar {
-        transform: translateX(-100%);
+        transform:translateX(-100%);
     }
 
     .sidebar.open {
-        transform: translateX(0);
+        transform:translateX(0);
     }
 
     .main {
-        margin-left: 0;
+        margin-left:0;
     }
 
     .menu-btn {
-        display: block;
+        display:block;
     }
 
     .dashboard-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 }
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
     .content {
-        padding: 22px 16px;
+        padding:22px 16px;
     }
 
     .topbar {
-        padding: 0 16px;
+        padding:0 12px;
     }
 
     .search {
-        width: 130px;
+        width:120px;
+    }
+
+    .top-actions {
+        gap:8px;
     }
 
     .profile-info {
-        display: none;
+        display:none;
     }
 
     .welcome h1 {
-        font-size: 22px;
+        font-size:22px;
     }
 
     .quick-actions {
-        grid-template-columns: repeat(2,1fr);
-        gap: 9px;
+        grid-template-columns:repeat(2,1fr);
+        gap:9px;
     }
 
     .action {
-        padding: 12px 8px;
-        gap: 8px;
+        padding:12px 8px;
+        gap:8px;
     }
 
     .action-icon {
-        width: 34px;
-        height: 34px;
+        width:34px;
+        height:34px;
     }
 
-    .storage-categories {
-        grid-template-columns: 1fr;
-    }
-
+    .storage-categories,
     .services-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
-    .date {
-        display: none;
-    }
-
+    .date,
     .connection-status {
-        display: none;
+        display:none;
     }
 
     .signout-btn {
-        padding: 8px;
+        padding:8px;
+    }
+
+    .file-info strong {
+        max-width:180px;
     }
 }
-
 </style>
 </head>
 
@@ -679,52 +676,43 @@ LXPHERE<span>.</span>
 <nav>
 
 <a href="dashboard.html" class="active">
-<span class="nav-icon">⌂</span>
-Overview
+<span class="nav-icon">⌂</span> Overview
 </a>
 
 <a href="drive.html">
-<span class="nav-icon">☁</span>
-My Drive
+<span class="nav-icon">☁</span> My Drive
 </a>
 
 <a href="workspace.html">
-<span class="nav-icon">▤</span>
-Workspace
+<span class="nav-icon">▤</span> Workspace
 </a>
 
 <a href="shared.html">
-<span class="nav-icon">⇄</span>
-Shared Files
+<span class="nav-icon">⇄</span> Shared Files
 </a>
 
 <p class="sidebar-label">DEVELOPMENT</p>
 
 <a href="developers.html">
-<span class="nav-icon">⌘</span>
-Developer Centre
+<span class="nav-icon">⌘</span> Developer Centre
 </a>
 
 <a href="projects.html">
-<span class="nav-icon">▦</span>
-My Projects
+<span class="nav-icon">▦</span> My Projects
 </a>
 
 <a href="databases.html">
-<span class="nav-icon">◫</span>
-Databases
+<span class="nav-icon">◫</span> Databases
 </a>
 
 <p class="sidebar-label">ACCOUNT</p>
 
 <a href="settings.html">
-<span class="nav-icon">⚙</span>
-Settings
+<span class="nav-icon">⚙</span> Settings
 </a>
 
 <a href="security.html">
-<span class="nav-icon">◇</span>
-Security
+<span class="nav-icon">◇</span> Security
 </a>
 
 </nav>
@@ -734,7 +722,6 @@ Security
 </div>
 
 </aside>
-
 
 <div class="main">
 
@@ -760,18 +747,13 @@ placeholder="Search your cloud..."
 Connecting...
 </span>
 
-<span class="notification" title="Notifications">♧</span>
-
 <div class="profile">
 
 <div class="avatar" id="avatar">U</div>
 
 <div class="profile-info">
-
-<strong id="userName">Loading account...</strong>
-
+<strong id="userName">Loading...</strong>
 <small id="userEmail">Checking account</small>
-
 </div>
 
 </div>
@@ -784,28 +766,22 @@ Sign out
 
 </header>
 
-
 <main class="content">
 
 <section class="welcome">
 
 <div>
-
 <h1 id="welcomeTitle">Welcome to your cloud.</h1>
-
 <p>Your digital world, organised in one place.</p>
-
 </div>
 
 <div class="date" id="currentDate"></div>
 
 </section>
 
-
 <div class="account-status" id="accountStatus">
 <strong>Account:</strong> Checking your LXPHERE Cloud account...
 </div>
-
 
 <section class="quick-actions">
 
@@ -843,7 +819,6 @@ Sign out
 
 </section>
 
-
 <section class="dashboard-grid">
 
 <div class="panel">
@@ -853,40 +828,39 @@ Sign out
 <a href="drive.html">Manage Storage →</a>
 </div>
 
-<div class="storage-number">
-Not configured <span>storage</span>
+<div class="storage-number" id="storageNumber">
+0 MB <span>used</span>
 </div>
 
 <div class="progress">
-<div class="progress-fill"></div>
+<div class="progress-fill" id="storageProgress"></div>
 </div>
 
 <div class="storage-details">
-<span>Usage unavailable</span>
-<span>Storage setup pending</span>
+<span id="storageUsed">Calculating usage...</span>
+<span id="storageLimit">50 MB display reference</span>
 </div>
 
 <div class="storage-categories">
 
 <div class="storage-category">
-<strong>Files</strong>
-<small>Awaiting storage setup</small>
+<strong id="fileCount">0</strong>
+<small>Files</small>
 </div>
 
 <div class="storage-category">
-<strong>Photos</strong>
-<small>Awaiting storage setup</small>
+<strong id="photoCount">0</strong>
+<small>Photos</small>
 </div>
 
 <div class="storage-category">
-<strong>Documents</strong>
-<small>Awaiting storage setup</small>
+<strong id="documentCount">0</strong>
+<small>Documents</small>
 </div>
 
 </div>
 
 </div>
-
 
 <div class="account-card">
 
@@ -905,7 +879,6 @@ and connect your digital projects.
 
 </section>
 
-
 <section class="panel" style="margin-bottom:25px;">
 
 <div class="panel-header">
@@ -913,29 +886,16 @@ and connect your digital projects.
 <a href="drive.html">View All →</a>
 </div>
 
-<div class="file-row">
-
-<div class="file-info">
-
-<div class="file-icon">▤</div>
-
-<div>
-<strong>No files loaded yet</strong>
-<small>Your files will appear here after cloud storage is configured.</small>
-</div>
-
-</div>
-
+<div id="recentFiles">
+<div class="empty-message">Loading your files...</div>
 </div>
 
 </section>
-
 
 <section>
 
 <div class="panel-header">
 <h2>Explore Cloud Services</h2>
-<a href="developers.html">Explore All →</a>
 </div>
 
 <div class="services-grid">
@@ -988,74 +948,107 @@ and connect your digital projects.
 
 </main>
 
-
 <footer>
 © 2026 LXPHERE Technology. LXPHERE Cloud.
 </footer>
 
 </div>
 
-
 <script>
 
-// =====================================
-// LXPHERE CLOUD - SUPABASE CONNECTION
-// =====================================
-
-// Your LXPHERE Cloud Supabase project
+// ========================================
+// LXPHERE CLOUD CONFIGURATION
+// ========================================
 
 const SUPABASE_URL =
 "https://biidnhrdkyetgpdcohfd.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY =
+const SUPABASE_KEY =
 "sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
 
-const supabaseClient = window.supabase.createClient(
+const BUCKET = "lxphere-user-files";
+
+// This is a display reference only.
+// It is NOT a configured storage quota.
+
+const client = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
+    SUPABASE_KEY
 );
 
+let currentUser = null;
+let cloudFiles = [];
 
-// =====================================
-// MOBILE SIDEBAR
-// =====================================
-
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-
-menuBtn.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-});
-
-
-// =====================================
+// ========================================
 // DATE
-// =====================================
+// ========================================
 
 document.getElementById("currentDate").textContent =
 new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
 });
 
+// ========================================
+// MOBILE MENU
+// ========================================
 
-// =====================================
-// USER PROFILE
-// =====================================
+document.getElementById("menuBtn").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
 
-function getInitials(name) {
+// ========================================
+// MESSAGE
+// ========================================
 
-    return name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(part => part.charAt(0).toUpperCase())
-        .join("") || "U";
+function showAccountMessage(message, type="") {
 
+    const box = document.getElementById("accountStatus");
+
+    box.className = "account-status " + type;
+
+    box.textContent = message;
 }
 
+// ========================================
+// FILE UTILITIES
+// ========================================
+
+function formatSize(bytes) {
+
+    if(bytes < 1024) return bytes + " B";
+
+    if(bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function fileIcon(filename) {
+
+    const ext = filename.split(".").pop().toLowerCase();
+
+    if(["jpg","jpeg","png","gif","webp","svg"].includes(ext)) return "🖼️";
+
+    if(ext === "pdf") return "📕";
+
+    if(["doc","docx"].includes(ext)) return "📘";
+
+    if(["xls","xlsx"].includes(ext)) return "📗";
+
+    if(["zip","rar"].includes(ext)) return "📦";
+
+    if(["mp4","mov","avi"].includes(ext)) return "🎬";
+
+    return "📄";
+}
+
+// ========================================
+// USER PROFILE
+// ========================================
 
 function showUser(user) {
 
@@ -1064,172 +1057,344 @@ function showUser(user) {
     const name =
         metadata.full_name ||
         metadata.name ||
-        metadata.display_name ||
         (user.email ? user.email.split("@")[0] : "Cloud User");
+
+    const initials = name
+        .trim()
+        .split(/\s+/)
+        .slice(0,2)
+        .map(part => part.charAt(0).toUpperCase())
+        .join("");
 
     document.getElementById("userName").textContent = name;
 
     document.getElementById("userEmail").textContent =
         user.email || "LXPHERE Cloud Account";
 
-    document.getElementById("avatar").textContent =
-        getInitials(name);
+    document.getElementById("avatar").textContent = initials || "U";
 
     document.getElementById("welcomeTitle").textContent =
         "Welcome, " + name.split(" ")[0] + ".";
 
-    document.getElementById("accountStatus").innerHTML =
-        "<strong>Account:</strong> You are signed in to LXPHERE Cloud.";
+}
+
+// ========================================
+// STORAGE
+// ========================================
+
+async function loadStorage() {
+
+    const result = await client.storage
+        .from(BUCKET)
+        .list(currentUser.id, {
+            limit:1000,
+            sortBy:{
+                column:"created_at",
+                order:"desc"
+            }
+        });
+
+    if(result.error) {
+        throw result.error;
+    }
+
+    cloudFiles = (result.data || []).filter(file =>
+        file.name !== ".keep"
+    );
+
+    const totalBytes = cloudFiles.reduce((total,file) => {
+        return total + Number(file.metadata?.size || 0);
+    },0);
+
+    const MB = totalBytes / (1024 * 1024);
+
+    document.getElementById("storageNumber").innerHTML =
+        MB.toFixed(2) + ' MB <span>used</span>';
+
+    document.getElementById("storageUsed").textContent =
+        formatSize(totalBytes) + " used";
+
+    document.getElementById("storageProgress").style.width =
+        Math.min((totalBytes / (50 * 1024 * 1024)) * 100,100) + "%";
+
+    document.getElementById("fileCount").textContent =
+        cloudFiles.length;
+
+    const photos = cloudFiles.filter(file =>
+        /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(file.name)
+    );
+
+    const documents = cloudFiles.filter(file =>
+        /\.(pdf|doc|docx|txt|xls|xlsx|ppt|pptx)$/i.test(file.name)
+    );
+
+    document.getElementById("photoCount").textContent =
+        photos.length;
+
+    document.getElementById("documentCount").textContent =
+        documents.length;
+
+    renderRecentFiles();
 
 }
 
+// ========================================
+// RECENT FILES
+// ========================================
 
-// =====================================
-// CHECK SUPABASE CONNECTION AND SESSION
-// =====================================
+function renderRecentFiles(query="") {
 
-async function loadDashboard() {
+    const container = document.getElementById("recentFiles");
 
-    const status = document.getElementById("connectionStatus");
-    const accountStatus = document.getElementById("accountStatus");
+    const filtered = cloudFiles.filter(file =>
+        file.name.toLowerCase().includes(query.toLowerCase())
+    );
+
+    if(!filtered.length) {
+
+        container.innerHTML = `
+        <div class="empty-message">
+            ${query
+                ? "No files match your search."
+                : "Your Drive is empty. Upload your first file to get started."
+            }
+        </div>`;
+
+        return;
+    }
+
+    container.innerHTML = "";
+
+    filtered.slice(0,8).forEach(file => {
+
+        const row = document.createElement("div");
+        row.className = "file-row";
+
+        const info = document.createElement("div");
+        info.className = "file-info";
+
+        const icon = document.createElement("div");
+        icon.className = "file-icon";
+        icon.textContent = fileIcon(file.name);
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("strong");
+        name.textContent = file.name;
+
+        const size = document.createElement("small");
+        size.textContent = formatSize(
+            Number(file.metadata?.size || 0)
+        );
+
+        details.append(name,size);
+        info.append(icon,details);
+
+        const download = document.createElement("button");
+        download.className = "download-btn";
+        download.textContent = "Download";
+        download.addEventListener("click", () => {
+            downloadFile(file.name,download);
+        });
+
+        row.append(info,download);
+        container.appendChild(row);
+
+    });
+
+}
+
+// ========================================
+// DOWNLOAD FILE
+// ========================================
+
+async function downloadFile(filename,button) {
+
+    button.disabled = true;
+    button.textContent = "Loading...";
 
     try {
 
-        const { data, error } =
-            await supabaseClient.auth.getSession();
+        const path = currentUser.id + "/" + filename;
 
-        if (error) {
-            throw error;
-        }
+        const {data,error} = await client.storage
+            .from(BUCKET)
+            .createSignedUrl(path,60);
 
-        status.innerHTML =
-            '<span class="connection-dot"></span> Connected';
+        if(error) throw error;
 
-        if (data.session && data.session.user) {
+        const link = document.createElement("a");
 
-            showUser(data.session.user);
+        link.href = data.signedUrl;
+        link.download = filename;
+        link.target = "_blank";
 
-        } else {
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
 
-            document.getElementById("userName").textContent =
-                "Not signed in";
+    } catch(error) {
 
-            document.getElementById("userEmail").textContent =
-                "No active session";
+        alert("Download failed: " + error.message);
 
-            document.getElementById("avatar").textContent = "?";
+    } finally {
 
-            accountStatus.innerHTML =
-                "<strong>Account:</strong> No active login session. Sign in through your LXPHERE Cloud authentication page.";
-
-        }
-
-    } catch (error) {
-
-        console.error("LXPHERE Cloud connection error:", error);
-
-        status.innerHTML =
-            '<span class="connection-dot" style="background:#ef4444"></span> Connection error';
-
-        accountStatus.innerHTML =
-            "<strong>Connection problem:</strong> " +
-            "LXPHERE Cloud could not verify your account. Please check your internet connection.";
+        button.disabled = false;
+        button.textContent = "Download";
 
     }
 
 }
 
+// ========================================
+// SEARCH
+// ========================================
 
-// =====================================
-// AUTOMATIC AUTHENTICATION UPDATES
-// =====================================
+document.getElementById("cloudSearch").addEventListener(
+    "input",
+    function() {
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
+        const query = this.value.trim().toLowerCase();
 
-    if (session && session.user) {
+        document.querySelectorAll(".service").forEach(item => {
+            item.style.display =
+                item.textContent.toLowerCase().includes(query)
+                ? ""
+                : "none";
+        });
 
-        showUser(session.user);
+        document.querySelectorAll(".action").forEach(item => {
+            item.style.display =
+                item.textContent.toLowerCase().includes(query)
+                ? ""
+                : "none";
+        });
 
-    } else if (event === "SIGNED_OUT") {
+        renderRecentFiles(query);
 
-        window.location.href = "login.html";
+    }
+);
+
+// ========================================
+// AUTHENTICATION
+// ========================================
+
+async function loadDashboard() {
+
+    const status = document.getElementById("connectionStatus");
+
+    try {
+
+        status.textContent = "Connecting...";
+
+        const {data,error} = await client.auth.getUser();
+
+        if(error || !data.user) {
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        currentUser = data.user;
+
+        // Require email verification.
+
+        if(!currentUser.email_confirmed_at) {
+
+            await client.auth.signOut();
+
+            showAccountMessage(
+                "Please verify your email address before accessing LXPHERE Cloud.",
+                "error"
+            );
+
+            window.location.replace("login.html?verification=required");
+            return;
+
+        }
+
+        showUser(currentUser);
+
+        showAccountMessage(
+            "Your LXPHERE Cloud account is active and authenticated.",
+            "success"
+        );
+
+        status.innerHTML =
+            '<span class="connection-dot"></span> Connected';
+
+        await loadStorage();
+
+    } catch(error) {
+
+        console.error("LXPHERE Dashboard:",error);
+
+        status.innerHTML =
+            '<span class="connection-dot" style="background:#ef4444"></span> Error';
+
+        showAccountMessage(
+            "Unable to load your cloud data: " + error.message,
+            "error"
+        );
+
+        document.getElementById("recentFiles").innerHTML =
+            '<div class="empty-message">Unable to load your files. Check your Storage bucket and access policies.</div>';
+
+    }
+
+}
+
+// ========================================
+// AUTHENTICATION STATE
+// ========================================
+
+client.auth.onAuthStateChange((event,session) => {
+
+    if(event === "SIGNED_OUT") {
+
+        window.location.replace("login.html");
 
     }
 
 });
 
-
-// =====================================
+// ========================================
 // SIGN OUT
-// =====================================
+// ========================================
 
 document.getElementById("signOutBtn").addEventListener(
     "click",
-    async () => {
+    async function() {
 
-        const button = document.getElementById("signOutBtn");
+        const button = this;
 
         button.disabled = true;
         button.textContent = "Signing out...";
 
-        const { error } = await supabaseClient.auth.signOut();
+        try {
 
-        if (error) {
+            const {error} = await client.auth.signOut();
 
-            alert("Unable to sign out. Please try again.");
+            if(error) throw error;
+
+            window.location.replace("login.html");
+
+        } catch(error) {
+
+            alert("Sign out failed: " + error.message);
 
             button.disabled = false;
             button.textContent = "Sign out";
-
-            console.error(error);
-
-        } else {
-
-            window.location.href = "login.html";
 
         }
 
     }
 );
 
-
-// =====================================
-// CLOUD SEARCH
-// =====================================
-
-const cloudSearch = document.getElementById("cloudSearch");
-
-cloudSearch.addEventListener("input", function () {
-
-    const searchTerm = this.value.toLowerCase();
-
-    const services = document.querySelectorAll(".service");
-    const actions = document.querySelectorAll(".action");
-
-    services.forEach(service => {
-
-        service.style.display =
-            service.textContent.toLowerCase().includes(searchTerm)
-            ? ""
-            : "none";
-
-    });
-
-    actions.forEach(action => {
-
-        action.style.display =
-            action.textContent.toLowerCase().includes(searchTerm)
-            ? ""
-            : "none";
-
-    });
-
-});
-
-
-// =====================================
-// START DASHBOARD
-// =====================================
+// ========================================
+// START
+// ========================================
 
 loadDashboard();
 
