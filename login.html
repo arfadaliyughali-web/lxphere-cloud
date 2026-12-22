@@ -1,17 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Sign in to your LXPHERE Cloud account.">
-
-<title>Sign In | LXPHERE Cloud</title>
-
-<style>
-
+<meta name="description" content="Sign in to your LXPHERE Cloud account."><title>Sign In | LXPHERE Cloud</title><style>
 * {
     margin: 0;
     padding: 0;
@@ -44,9 +35,7 @@ header {
     letter-spacing: -1px;
 }
 
-.logo span {
-    color: #1769ff;
-}
+.logo span { color: #1769ff; }
 
 main {
     flex: 1;
@@ -66,7 +55,7 @@ main {
     border: 1px solid #e9edf5;
     border-radius: 15px;
     padding: 38px;
-    box-shadow: 0 12px 40px rgba(20, 50, 100, 0.05);
+    box-shadow: 0 12px 40px rgba(20,50,100,.05);
 }
 
 .cloud-icon {
@@ -102,9 +91,7 @@ label {
     margin-bottom: 9px;
 }
 
-.input-group {
-    margin-bottom: 21px;
-}
+.input-group { margin-bottom: 21px; }
 
 input {
     width: 100%;
@@ -148,8 +135,32 @@ input:focus {
     margin-top: 8px;
 }
 
-.signin-btn:hover {
-    background: #0647c5;
+.signin-btn:hover { background: #0647c5; }
+
+.signin-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.message.success {
+    display: block;
+    background: #eafaf0;
+    color: #16743b;
 }
 
 .register {
@@ -183,136 +194,121 @@ footer {
     color: #64748b;
 }
 
-@media(max-width: 500px) {
-
-    .login-card {
-        padding: 27px 21px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
-
+@media(max-width:500px) {
+    .login-card { padding: 27px 21px; }
+    h1 { font-size: 25px; }
 }
-
-</style>
-
-</head>
-
-<body>
-
-<header>
-
+</style></head><body><header>
 <a href="index.html" class="logo">
 LXPHERE<span>.</span>
 </a>
-
-</header>
-
-
-<main>
-
-<div class="login-container">
-
-<div class="login-card">
-
-<div class="cloud-icon">☁</div>
-
-<h1>Welcome back.</h1>
-
-<p class="subtitle">
+</header><main><div class="login-container"><div class="login-card"><div class="cloud-icon">☁</div><h1>Welcome back.</h1><p class="subtitle">
 Sign in to your LXPHERE Cloud account
 and continue where you left off.
-</p>
-
-
-<form id="loginForm">
-
-<div class="input-group">
-
+</p><div id="message" class="message" role="status" aria-live="polite"></div><form id="loginForm"><div class="input-group">
 <label for="email">Email address</label>
-
-<input
-type="email"
-id="email"
+<input type="email" id="email"
 placeholder="Enter your email address"
-autocomplete="email"
-required
->
-
-</div>
-
-
-<div class="input-group">
-
-<div class="password-row">
-
+autocomplete="email" required>
+</div><div class="input-group"><div class="password-row">
 <label for="password">Password</label>
-
 <a href="forgot-password.html" class="forgot">
 Forgot password?
 </a>
-
-</div>
-
-<input
-type="password"
-id="password"
+</div><input type="password" id="password"
 placeholder="Enter your password"
-autocomplete="current-password"
-required
->
+autocomplete="current-password" required>
 
-</div>
-
-
-<button type="submit" class="signin-btn">
+</div><button type="submit" class="signin-btn" id="loginBtn">
 Sign In
-</button>
-
-</form>
-
-
-<div class="divider"></div>
-
-<div class="security">
+</button></form><div class="divider"></div><div class="security">
 Your digital world. Connected securely.
-</div>
-
-</div>
-
-
-<div class="register">
-
+</div></div><div class="register">
 Don't have an account?
-
 <a href="register.html">Create an account</a>
-
-</div>
-
-</div>
-
-</main>
-
-
-<footer>
-
+</div></div></main><footer>
 © 2026 LXPHERE Technology. All rights reserved.
+</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 
-</footer>
+const SUPABASE_URL = "https://biidnhrdkyetgpdcohfd.supabase.co";
 
-<script>
+const SUPABASE_KEY = "sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
 
-// Authentication will be connected to Supabase
-// in the backend integration stage.
+const client = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+function showMessage(text, type) {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.className = "message " + type;
+}
+
+// Check whether the user already has a session.
+
+async function checkSession() {
+    const { data, error } = await client.auth.getSession();
+
+    if (!error && data.session) {
+        window.location.replace("dashboard.html");
+    }
+}
+
+checkSession();
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    alert("LXPHERE Cloud authentication is not connected yet. Please wait for the backend integration.");
+    const button = document.getElementById("loginBtn");
+
+    const email = document.getElementById("email").value.trim();
+
+    const password = document.getElementById("password").value;
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    try {
+
+        const { data, error } =
+        await client.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) throw error;
+
+        if (!data.session) {
+            throw new Error("Unable to create your login session.");
+        }
+
+        showMessage(
+            "Welcome to LXPHERE Cloud! Redirecting...",
+            "success"
+        );
+
+        setTimeout(() => {
+            window.location.replace("dashboard.html");
+        }, 1200);
+
+    } catch(error) {
+
+        showMessage(
+            error.message || "Login failed. Please try again.",
+            "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "Sign In";
+
+    }
+
 });
 
-</script>
-
-</body>
+</script></body>
 </html>
