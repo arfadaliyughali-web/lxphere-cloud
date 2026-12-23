@@ -393,16 +393,14 @@ footer {
 
     <div class="card">
         <h3>API Requests</h3>
-        <div class="number">--</div>
-        <small>Usage analytics coming next</small>
+        <div class="number" id="requestCount">0</div>
+        <small>Recorded API key validations</small>
     </div>
 
     <div class="card">
         <h3>API Status</h3>
-        <div class="number" style="font-size:19px;color:#d18a13">
-            Demo
-        </div>
-        <small>Authenticated Edge Function</small>
+        <div class="number" id="gatewayHealth" style="font-size:19px;color:#16834b">Checking…</div>
+        <small>Live LXPHERE API Gateway</small>
     </div>
 
 </div>
@@ -412,8 +410,7 @@ footer {
 <div class="panel">
 
     <p style="font-size:14px;color:#64748b">
-        Register an application that will eventually connect
-        to LXPHERE Cloud.
+        Register an application project in your LXPHERE Cloud account.
     </p>
 
     <label>Project name</label>
@@ -440,8 +437,7 @@ footer {
 <div class="panel">
 
     <p style="font-size:14px;color:#64748b">
-        Create demo key records for your application projects.
-        These are not real authentication credentials.
+        Generate live API credentials for your registered projects. The secret is displayed once; only its SHA-256 hash is stored.
     </p>
 
     <div class="form-row">
@@ -466,11 +462,7 @@ footer {
     <div id="keyList"></div>
 
     <div class="notice">
-        <strong>Security warning:</strong>
-        Real API keys must be generated and managed by a secure
-        backend server. Never place secret keys inside HTML,
-        JavaScript, GitHub Pages or a public repository.
-        This page only creates fake demonstration records.
+        <strong>Security:</strong> Never place an API secret in browser code, GitHub, or a public repository. Use the key from a trusted server and revoke it immediately if exposed.
     </div>
 
 </div>
@@ -546,7 +538,9 @@ async function loadAll(){
     const {data:{session}}=await client.auth.getSession();
     if(!session){$("apiStatus").textContent="Sign in required";message("Sign in to manage your API projects and credentials.",true);return;}
     $("apiStatus").textContent="Connected · Secure API";
-    const [p,k]=await Promise.all([callApi("list_projects"),callApi("list_keys")]);
+    const [health,p,k,usage]=await Promise.all([callApi("health"),callApi("list_projects"),callApi("list_keys"),callApi("list_usage")]);
+    $("gatewayHealth").textContent=health.status==="operational"?"Operational":"Unavailable";
+    $("requestCount").textContent=(usage.usage||[]).length;
     projects=p.projects||[];keys=k.keys||[];render();
   }catch(e){$("apiStatus").textContent="Connection issue";message(e.message,true);}
 }
@@ -594,7 +588,7 @@ function render(){
   keys.forEach(k=>{
     const item=document.createElement("div");item.className="key-item";
     const title=document.createElement("strong");title.textContent=k.name;
-    const desc=document.createElement("small");desc.textContent="Project: "+(projects.find(p=>p.id===k.project_id)?.name||"Project")+" · Created "+new Date(k.created_at).toLocaleDateString();
+    const desc=document.createElement("small");desc.textContent="Project: "+(projects.find(p=>p.id===k.project_id)?.name||"Project")+" · "+k.rate_limit_per_minute+" requests/min · Created "+new Date(k.created_at).toLocaleDateString();
     const masked=document.createElement("p");masked.style.marginTop="10px";masked.textContent=k.key_prefix+"••••••••••••";
     const actions=document.createElement("div");actions.className="key-actions";
     const status=document.createElement("small");status.textContent=k.revoked_at?"Revoked":"Active";status.style.color=k.revoked_at?"#b42318":"#168344";
