@@ -113,3 +113,18 @@ begin
 end; $$;
 revoke all on function public.consume_api_request(uuid) from public,anon,authenticated;
 grant execute on function public.consume_api_request(uuid) to service_role;
+
+-- Restrict API credential writes to trusted Edge Functions.
+create or replace function public.revoke_api_key(p_key_id uuid)
+returns boolean language plpgsql security definer set search_path=public
+as $$
+begin
+ update public.api_keys set revoked_at=now()
+ where id=p_key_id and user_id=auth.uid() and revoked_at is null;
+ return found;
+end; $$;
+revoke all on function public.revoke_api_key(uuid) from public,anon;
+grant execute on function public.revoke_api_key(uuid) to authenticated;
+drop policy if exists "Users can revoke own API keys" on public.api_keys;
+revoke insert,update on public.api_keys from anon,authenticated;
+grant select on public.api_keys to authenticated;
