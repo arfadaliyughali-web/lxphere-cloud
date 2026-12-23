@@ -434,6 +434,7 @@ transition:.3s;
 </style>
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace-suite.css">
 </head>
 
 <body>
@@ -483,47 +484,26 @@ transition:.3s;
 <h2>LX WORKSPACE</h2>
 </div>
 
-<div class="user" id="userEmail">Connecting...</div>
+<div style="display:flex;align-items:center;gap:12px"><a class="btn primary" href="lx-docs.html">＋ New document</a><div class="user" id="userEmail">Connecting...</div></div>
 
 </header>
 
 <div class="content">
 
-<section class="hero">
-<div class="eyebrow">PRODUCTIVITY CLOUD</div>
-<h1>Your workspace. Your ideas.</h1>
-<p>Create, write, organise and save your work with LXPHERE Cloud.</p>
-</section>
-
-<!-- CREATE -->
-
-<section class="create-grid">
-
-<button class="create-card" onclick="location.href='lx-docs.html'">
-<div class="create-icon blue">▤</div>
-<h3>LX Docs</h3>
-<p>Create and edit text documents.</p>
-</button>
-
-<button class="create-card" onclick="location.href='lx-notes.html'">
-<div class="create-icon green">✎</div>
-<h3>LX Notes</h3>
-<p>Write and save your personal notes.</p>
-</button>
-
-<button class="create-card" onclick="location.href='lx-sheets.html'">
-<div class="create-icon orange">▦</div>
-<h3>LX Sheets</h3>
-<p>Create CSV spreadsheet files.</p>
-</button>
-
-<button class="create-card" onclick="location.href='lx-slides.html'">
-<div class="create-icon purple">▣</div>
-<h3>LX Slides</h3>
-<p>Prepare presentation outlines.</p>
-</button>
-
-</section>
+<div class="workspace-home">
+<section class="workspace-welcome"><div><div class="eyebrow">LXPHERE PRODUCTIVITY CLOUD</div><h1>Make space for great work.</h1><p>One calm, connected place to create documents, analyse information and present ideas.</p></div><div class="workspace-date" id="workspaceDate">Your workspace</div></section>
+<section class="workspace-stats" aria-label="Workspace summary">
+<div class="workspace-stat"><i>▤</i><div><b id="totalFiles">—</b><span>Files in your workspace</span></div></div>
+<div class="workspace-stat"><i>☁</i><div><b>Private</b><span>Your account storage</span></div></div>
+<div class="workspace-stat"><i>⌘</i><div><b>4 tools</b><span>Productivity applications</span></div></div></section>
+<section class="workspace-tools" aria-label="Create new work">
+<button class="workspace-tool" style="--tool-bg:#eaf1ff;--tool-color:#1769ff;--tool-glow:#f0f4ff" onclick="location.href='lx-docs.html'"><span class="tool-icon">▤</span><strong>LX Docs</strong><small>Write reports, letters and rich documents.</small><span class="tool-arrow">↗</span></button>
+<button class="workspace-tool" style="--tool-bg:#eaf8ef;--tool-color:#168650;--tool-glow:#effaf3" onclick="location.href='lx-sheets.html'"><span class="tool-icon">▦</span><strong>LX Sheets</strong><small>Organise data, calculate and explore numbers.</small><span class="tool-arrow">↗</span></button>
+<button class="workspace-tool" style="--tool-bg:#fff3e6;--tool-color:#c87518;--tool-glow:#fff8ef" onclick="location.href='lx-slides.html'"><span class="tool-icon">▣</span><strong>LX Slides</strong><small>Build widescreen presentations and tell stories.</small><span class="tool-arrow">↗</span></button>
+<button class="workspace-tool" style="--tool-bg:#f1ebff;--tool-color:#8053c7;--tool-glow:#f8f4ff" onclick="location.href='lx-notes.html'"><span class="tool-icon">✎</span><strong>LX Notes</strong><small>Capture ideas, plans and quick thoughts.</small><span class="tool-arrow">↗</span></button></section>
+<section class="workspace-section"><div class="workspace-section-head"><div><h2>Pick up where you left off</h2><p>Your latest cloud files, in one place.</p></div><div class="workspace-quick"><a href="drive.html">Open My Drive ↗</a><a href="shared.html">Shared files ↗</a></div></div><div class="document-list" id="documentList"><div class="workspace-empty"><b>Your workspace is getting ready</b>Loading your private files…</div></div></section>
+<section class="workspace-section" id="allFilesSection"><div class="workspace-section-head"><div><h2>Search workspace files</h2><p>Find a saved document, workbook, presentation or note.</p></div><input id="searchInput" type="search" placeholder="Search files…" aria-label="Search workspace files"></div><div class="workspace-quick"><a href="lx-docs.html">＋ Document</a><a href="lx-sheets.html">＋ Workbook</a><a href="lx-slides.html">＋ Presentation</a><a href="lx-notes.html">＋ Note</a></div></section>
+</div>
 
 <!-- DOCUMENT EDITOR -->
 
@@ -628,7 +608,7 @@ $("sidebar").classList.toggle("open");
 /* AUTHENTICATION */
 
 async function start(){
-
+$("workspaceDate").textContent = new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date());
 const {data,error} = await db.auth.getUser();
 
 if(error || !data.user){
@@ -790,7 +770,7 @@ return;
 documents = (data || []).filter(file =>
 file.name && file.name !== ".keep"
 );
-
+$("totalFiles").textContent = String(documents.length);
 renderDocuments();
 
 }
@@ -827,15 +807,16 @@ const icon = document.createElement("div");
 
 icon.className = "document-icon";
 icon.textContent =
-file.name.endsWith(".csv") ? "▦" : "▤";
+/\.lxslides$/i.test(file.name) ? "▣" : /\.(csv|lxsheet)$/i.test(file.name) ? "▦" : /\.lxnote$/i.test(file.name) ? "✎" : "▤";
 
 const title = document.createElement("h3");
 title.textContent = file.name;
 
 const info = document.createElement("small");
 
-info.textContent =
-(Number(file.metadata?.size || 0) / 1024).toFixed(1) + " KB";
+const ext = (file.name.split(".").pop() || "FILE").toUpperCase();
+const size = (Number(file.metadata?.size || 0) / 1024).toFixed(1);
+info.textContent = ext + " · " + size + " KB";
 
 const actions = document.createElement("div");
 
@@ -868,7 +849,13 @@ $("documentList").append(card);
 /* OPEN DOCUMENT */
 
 async function openDocument(filename){
-
+const appRoutes = {".lxdoc":"lx-docs.html",".lxnote":"lx-notes.html",".lxsheet":"lx-sheets.html",".lxslides":"lx-slides.html"};
+const extension = Object.keys(appRoutes).find(ext => filename.toLowerCase().endsWith(ext));
+if(extension){
+sessionStorage.setItem("lxphere_open_file", filename);
+location.href = appRoutes[extension];
+return;
+}
 const path =
 currentUser.id + "/workspace/" + filename;
 
