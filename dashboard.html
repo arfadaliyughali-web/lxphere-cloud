@@ -1115,10 +1115,23 @@ $("userEmail").textContent=
 user.email||"LXPHERE Account";
 
 $("avatar").textContent=initials||"LX";
+loadCustomerAvatar(user.id);
 
 $("welcomeTitle").textContent=
 "Welcome, "+name.split(" ")[0]+".";
 
+}
+
+async function loadCustomerAvatar(userId){
+ try{
+  const {data,error}=await client.from("profiles").select("avatar_url").eq("user_id",userId).maybeSingle();
+  if(error||!data?.avatar_url)return;
+  const {data:signed}=await client.storage.from(STORAGE_BUCKET).createSignedUrl(data.avatar_url,3600);
+  if(signed?.signedUrl){
+   const img=document.createElement("img");img.src=signed.signedUrl;img.alt="Profile";
+   const avatar=$("avatar");avatar.replaceChildren(img);
+  }
+ }catch(error){console.warn("Could not load profile image:",error.message);}
 }
 
 /* LOAD STORAGE */
