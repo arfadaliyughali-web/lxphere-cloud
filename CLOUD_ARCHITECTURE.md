@@ -70,3 +70,7 @@ Build LXPHERE identity, dashboard, unified resource model, developer experience,
 
 ## Launch gates
 The current GitHub Pages plus Supabase setup is a useful early-stage foundation, not a production hyperscaler. Before commercial launch, confirm email delivery, leaked-password protection, data retention, backups, incident response, payment handling, support ownership, service terms and provider contracts. Pricing must reflect measured infrastructure costs and must not promise unbuilt services.
+
+
+## Implemented control-plane foundation (December 2026)
+The first resource registry is now implemented in Supabase: `cloud_resources` stores owner, optional API project, resource type, requested name, region preference, configuration, lifecycle status and provider reference fields. `cloud_resource_events` stores request/cancellation history. RLS allows authenticated users to read only their own rows; writes are mediated by the authenticated API gateway. The resource dashboard can create, list and cancel requests while they remain in the requested state. This is a request registry only: no provider is connected, no resource is provisioned, and no billing meter is activated. The next phase is a server-side provider adapter with explicit provider credentials, quota/cost gates, idempotency, reconciliation and test-environment validation.
