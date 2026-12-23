@@ -10,7 +10,7 @@ LXPHERE Cloud is an early-stage cloud platform by LXPHERE Technology. The reposi
 - settings.html: customer profile editing and private profile-picture upload.
 - drive.html: private user-folder file upload, listing, download and deletion.
 - workspace.html: text and CSV workspace files stored in the private Storage bucket.
-- developers.html / projects.html.: real account-owned API project management.
+- developers.html / projects.html: real account-owned API project management.
 - api.html: API key creation, listing and revocation through the Edge Function.
 - integrations.html: live view of registered API projects and active credentials.
 - monitoring.html: recorded API-key validation activity.
@@ -32,7 +32,7 @@ API secrets are generated server-side. Only SHA-256 hashes are stored. The raw k
 
 ## Important service boundaries
 
-GitHub Pages is static hosting. It cannot run trusted server processes or protect server-side secrets. The current Developer Cloud supports API projects and API credentials; it does not yet provide customer database provisioning, virtual machines, container hosting, build/deploy pipelines, or a general-purpose application API proxy.
+GitHub Pages is static hosting. It cannot run trusted server processes or protect server-side secrets. The current Developer Cloud supports API projects and API credentials. LX Compute early-access requests can be submitted through compute.html, but this does not provision infrastructure. The platform does not yet provide customer database provisioning, virtual machines, container hosting, build/deploy pipelines, or a general-purpose application API proxy.
 
 The Database page checks the shared LXPHERE core database. It does not provision a separate database for each customer. Integrations lists registered API projects; third-party OAuth connections and webhooks are not enabled. Billing is not connected to a payment processor. Do not represent these unimplemented services as active.
 
