@@ -1,0 +1,78 @@
+/* LXPHERE Cloud Productivity Suite — premium workspace layer */
+:root{--suite-ink:#14233b;--suite-muted:#65758d;--suite-line:#e4eaf2;--suite-blue:#1769ff;--suite-soft:#f4f7fc}
+body{font-family:"DM Sans","Segoe UI",system-ui,sans-serif!important;background:#f3f6fb!important;color:var(--suite-ink)}
+.titlebar{height:58px!important;padding:0 22px!important;gap:14px!important;box-shadow:0 1px 0 #172b4608}
+.brand{font-family:"Manrope",sans-serif;font-size:15px!important;letter-spacing:-.4px}
+.filename{font-family:"DM Sans",sans-serif!important;font-size:14px!important;border:1px solid transparent!important;border-radius:8px!important;padding:9px 11px!important;transition:.2s}
+.filename:focus{border-color:#b9d0fa!important;background:#f7faff}
+.btn{border-radius:8px!important;padding:8px 13px!important;font-weight:650!important;transition:transform .16s,box-shadow .16s,background .16s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #183b6b12}
+.btn.primary{background:linear-gradient(135deg,#1769ff,#1255d7)!important}
+.tabs{height:42px!important;padding:0 20px!important;gap:8px!important;box-shadow:0 1px 0 #172b4608}
+.tabs button{font-weight:600!important;font-size:12px!important;border-radius:7px 7px 0 0!important}
+.ribbon{padding:12px 18px!important;gap:12px!important;box-shadow:0 4px 16px #132b4a08}
+.group{border-right:1px solid #e9edf3!important;padding-right:14px!important;margin-right:0!important}
+.group label{font-size:9px!important;font-weight:800!important;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+.ribbon button,.ribbon select{border-radius:7px!important;padding:0 9px!important}
+.workarea{padding:30px 26px 70px!important}
+.statusbar{height:29px!important;background:#102b59!important;padding:0 18px!important;font-weight:600}
+.modal{border-radius:16px!important;padding:24px!important}
+.fileitem{border-radius:10px!important;padding:14px!important}
+.fileitem:hover{transform:translateX(2px)}
+/* Docs */
+.docstage{padding:30px 0 70px!important}
+.page{border:1px solid #e5eaf1;box-shadow:0 12px 38px #162b4a10!important;border-radius:2px}
+.page:focus{box-shadow:0 14px 42px #162b4a16!important}
+/* Sheets */
+.sheetarea{border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 6px 22px #152b4808;scrollbar-gutter:stable}
+.grid td{height:30px!important;font-size:13px!important}
+.grid td:focus{background:#f5f9ff!important}
+.grid th{background:#f5f7fa!important;font-weight:700!important}
+.formula{gap:12px!important;border-radius:9px 9px 0 0}
+/* Slides */
+.slideworkspace{background:#eef2f7}
+.rail{background:#f8fafd!important}
+.thumb{border-radius:8px!important;box-shadow:0 2px 7px #102b5908}
+.canvaswrap{border-radius:4px;box-shadow:0 16px 48px #102b5920!important}
+.notes{border-radius:10px!important}
+/* Responsive */
+@media(max-width:700px){
+ .titlebar{padding:8px!important;gap:7px!important}
+ .workarea{padding:12px 6px 42px!important}
+ .ribbon{padding:9px!important}
+ .group{padding-right:8px!important}
+ .statusbar{font-size:10px!important;padding:0 8px!important}
+ .page{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){.btn,.fileitem{transition:none!important}}
+/* Workspace home */
+.workspace-home{max-width:1480px;margin:0 auto}
+.workspace-welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:4px 0 24px}
+.workspace-welcome h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.3px;margin:8px 0;color:#10213b}
+.workspace-welcome p{font-size:14px;color:#718096;line-height:1.65}
+.workspace-date{font-size:11px;color:#6d7d93;background:#fff;border:1px solid #e4eaf2;padding:10px 13px;border-radius:10px;white-space:nowrap}
+.workspace-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0 24px}
+.workspace-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:172px;padding:20px!important;border:1px solid #e5eaf2!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#fbfcff)!important;box-shadow:0 4px 16px #102b5908;text-align:left;overflow:hidden}
+.workspace-tool:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;top:-40px;background:var(--tool-glow,#edf3ff)}
+.workspace-tool:hover{transform:translateY(-3px)!important;border-color:#b9d0fa!important;box-shadow:0 14px 30px #102b5912!important}
+.workspace-tool .tool-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--tool-bg,#edf3ff);color:var(--tool-color,#1769ff);font-size:22px;margin-bottom:18px;z-index:1}
+.workspace-tool strong{font:750 16px "Manrope",sans-serif;color:#172943}
+.workspace-tool small{font-size:11px;color:#728197;line-height:1.5;margin-top:6px}
+.workspace-tool .tool-arrow{position:absolute;right:17px;bottom:18px;color:#8a9ab0;font-size:17px}
+.workspace-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.workspace-stat{background:#fff;border:1px solid #e6ebf2;border-radius:13px;padding:15px 17px;display:flex;align-items:center;gap:12px}
+.workspace-stat i{font-style:normal;width:36px;height:36px;border-radius:10px;background:#edf3ff;color:#1769ff;display:grid;place-items:center;font-size:16px}
+.workspace-stat b{display:block;font:750 19px "Manrope",sans-serif;color:#152844}
+.workspace-stat span{display:block;color:#7b899c;font-size:10px;margin-top:3px}
+.workspace-section{background:#fff;border:1px solid #e5eaf1;border-radius:16px;padding:21px;margin-bottom:18px;box-shadow:0 3px 12px #142b4a05}
+.workspace-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.workspace-section-head h2{font:750 16px "Manrope",sans-serif;color:#142640}
+.workspace-section-head p{font-size:11px;color:#7b899b;margin-top:4px}
+.workspace-section-head input{border:1px solid #e1e7ef;border-radius:9px;padding:10px 12px;width:min(280px,100%);font-size:12px}
+.workspace-quick{display:flex;gap:9px;flex-wrap:wrap}
+.workspace-quick a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e4eaf2;border-radius:9px;font-size:11px;font-weight:700;color:#35506f;background:#fbfcfe}
+.workspace-quick a:hover{background:#f1f6ff;border-color:#c9daf7;color:#1459d5}
+.workspace-empty{padding:36px 15px;text-align:center;color:#77869a;font-size:12px}
+.workspace-empty b{display:block;color:#2a3c56;font-size:14px;margin-bottom:6px}
+@media(max-width:1000px){.workspace-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.workspace-welcome{display:block}.workspace-date{display:inline-block;margin-top:12px}.workspace-tools{gap:10px}.workspace-tool{min-height:150px;padding:15px!important}.workspace-stats{gap:8px}.workspace-stat{padding:11px;gap:7px}.workspace-stat i{display:none}.workspace-stat b{font-size:17px}.workspace-section{padding:14px;border-radius:12px}}
