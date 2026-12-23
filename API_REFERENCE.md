@@ -1,31 +1,31 @@
 # LXPHERE Cloud API
 
-Base URL: `https://biidnhrdkyetgpdcohfd.supabase.co/functions/v1/lxphere-api`
+Base URL: https://biidnhrdkyetgpdcohfd.supabase.co/functions/v1/lxphere-api
 
 ## Authentication
 
-- Cloud dashboard management calls require a valid Supabase user session (Bearer access token).
-- External API consumers use the `x-lxphere-key: lx_live_...` header.
-- API secrets are generated with cryptographically secure random bytes. Only SHA-256 hashes are stored in `public.api_keys`.
-- The raw secret is displayed once when created. Store it in a server-side secret manager. Never place it in browser JavaScript or GitHub Pages.
+- Account management actions require a valid Supabase user session (Bearer access token).
+- API-key validation uses the x-lxphere-key header.
+- API keys are cryptographically generated. Only SHA-256 hashes are stored.
+- The raw secret is shown once. Store it in a trusted server-side secret manager, never in browser code or a public repository.
 
-## Management actions
+## Actions
 
-Send JSON POST requests with an authenticated user's Supabase session:
-- `list_projects`
-- `create_project` with `name` and optional `description`
-- `list_keys`
-- `create_key` with `name` and `project_id`
-- `revoke_key` with `key_id`
+POST JSON body actions:
+- health — public gateway health response.
+- list_projects / create_project — signed-in customer's API projects.
+- list_keys / create_key / revoke_key — signed-in customer's API credentials.
+- list_usage — signed-in customer's recent API validation events.
+- validate_key — validate the x-lxphere-key header for an issued key.
 
-## API key validation
+## API-key validation example
 
-Send a POST request to the base URL with:
-- Header: `x-lxphere-key: <your-issued-key>`
-- JSON body: `{"action":"validate_key"}`
+POST to the base URL with:
+- Header: x-lxphere-key: lx_live_<your-issued-secret>
+- JSON body: {"action":"validate_key"}
 
-A valid key returns `{"valid":true,"project_id":"..." }`; revoked, malformed, or unknown keys return HTTP 401.
+Valid keys return valid=true, project_id and the configured per-minute request limit. Invalid or revoked keys return HTTP 401. Requests over the configured per-key limit return HTTP 429. Usage events are written by the service role through an atomic database function.
 
-## Current scope
+## Scope
 
-This first live gateway supports account-owned API projects, key issuance, listing, revocation, and key validation. It is not yet a general proxy for Drive, databases, AI, or compute. Those service endpoints must be implemented individually with their own input validation, quotas, authorization, and audit logging before being advertised as production APIs.
+The current gateway provides project registration, key lifecycle management, key validation, per-key rate limiting and usage records. It is not a general proxy for storage, databases, AI, compute, hosting, or deployment. Each product API must be designed and authorized separately before it can be advertised as a live service.
