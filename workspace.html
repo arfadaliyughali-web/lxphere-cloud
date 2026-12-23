@@ -1,764 +1,935 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07152f">
 
-<title>Workspace | LXPHERE Cloud</title>
+<title>LX WORKSPACE | LXPHERE Cloud</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
-:root {
-    --blue: #1769ff;
-    --dark: #101827;
-    --text: #263449;
-    --muted: #718096;
-    --bg: #f5f8fc;
-    --border: #e8edf4;
-    --white: #ffffff;
+:root{
+--navy:#07152f;
+--blue:#1769ff;
+--cyan:#13c9e8;
+--bg:#f4f7fc;
+--white:#fff;
+--text:#17243b;
+--muted:#718096;
+--border:#e8edf5;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+width:255px;
+background:linear-gradient(180deg,#07152f,#102b59);
+padding:25px 16px;
+color:white;
+z-index:20;
+overflow-y:auto;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+padding:0 8px 25px;
+border-bottom:1px solid #ffffff20;
 }
 
-button {
-    cursor: pointer;
-    font-family: inherit;
+.brand img{
+width:43px;
+height:43px;
+object-fit:contain;
 }
 
-.layout {
-    display: flex;
-    min-height: 100vh;
+.brand strong{
+font-size:20px;
 }
 
-/* SIDEBAR */
+.brand strong span{color:var(--cyan)}
 
-.sidebar {
-    width: 245px;
-    background: white;
-    border-right: 1px solid var(--border);
-    padding: 25px 17px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    z-index: 100;
+.brand small{
+display:block;
+font-size:9px;
+letter-spacing:2px;
+color:#9bb5dc;
+margin-top:4px;
 }
 
-.logo {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--dark);
-    margin: 0 0 38px 8px;
-    display: block;
+.nav-title{
+font-size:10px;
+letter-spacing:1.5px;
+color:#8299bb;
+margin:27px 10px 12px;
 }
 
-.logo span {
-    color: var(--blue);
+.nav a{
+display:block;
+padding:12px;
+border-radius:9px;
+margin-bottom:5px;
+font-size:13px;
+font-weight:600;
+color:#c4d3e9;
 }
 
-.sidebar-label {
-    font-size: 10px;
-    font-weight: 800;
-    color: #9aa6b5;
-    letter-spacing: 1px;
-    margin: 25px 12px 12px;
+.nav a:hover,.nav a.active{
+background:#1769ff40;
+color:white;
 }
 
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 8px;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 4px;
+.main{
+margin-left:255px;
+min-height:100vh;
 }
 
-.nav-link:hover,
-.nav-link.active {
-    background: #edf3ff;
-    color: var(--blue);
+.topbar{
+height:72px;
+background:white;
+border-bottom:1px solid var(--border);
+padding:0 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-.nav-icon {
-    width: 22px;
-    font-size: 18px;
+.topbar h2{
+font-size:18px;
+color:var(--navy);
 }
 
-.sidebar-bottom {
-    position: absolute;
-    bottom: 25px;
-    left: 17px;
-    right: 17px;
+.user{
+font-size:12px;
+color:var(--muted);
 }
 
-.sidebar-bottom a {
-    display: block;
-    padding: 12px;
-    color: var(--muted);
-    font-size: 12px;
+.menu-btn{
+display:none;
+border:0;
+background:#edf3ff;
+padding:10px;
+border-radius:8px;
 }
 
-/* MAIN */
-
-.main {
-    margin-left: 245px;
-    width: calc(100% - 245px);
+.content{
+padding:30px;
+max-width:1450px;
+margin:auto;
 }
 
-.topbar {
-    height: 75px;
-    background: white;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 35px;
+.hero{
+margin-bottom:28px;
 }
 
-.topbar h2 {
-    font-size: 20px;
-    color: var(--dark);
+.eyebrow{
+color:var(--blue);
+font-size:10px;
+font-weight:800;
+letter-spacing:2px;
 }
 
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+.hero h1{
+font-size:30px;
+color:var(--navy);
+margin:10px 0;
 }
 
-.search {
-    width: 260px;
-    height: 40px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0 13px;
-    outline: none;
+.hero p{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
 }
 
-.avatar {
-    width: 37px;
-    height: 37px;
-    background: #eaf1ff;
-    color: var(--blue);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
+.create-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin-bottom:27px;
 }
 
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 23px;
+.create-card{
+background:white;
+border:1px solid var(--border);
+border-radius:14px;
+padding:20px;
+text-align:left;
+transition:.2s;
 }
 
-/* CONTENT */
-
-.content {
-    max-width: 1400px;
-    margin: auto;
-    padding: 38px;
+.create-card:hover{
+transform:translateY(-3px);
+border-color:#9fc1ff;
 }
 
-.hero {
-    margin-bottom: 35px;
+.create-icon{
+width:43px;
+height:43px;
+border-radius:12px;
+display:grid;
+place-items:center;
+font-size:21px;
+margin-bottom:14px;
 }
 
-.hero h1 {
-    color: var(--dark);
-    font-size: 31px;
-    letter-spacing: -1px;
+.blue{background:#edf3ff;color:#1769ff}
+.green{background:#eaf9f0;color:#16965c}
+.orange{background:#fff3e5;color:#ed8b22}
+.purple{background:#f3edff;color:#8752d9}
+
+.create-card h3{
+font-size:13px;
+margin-bottom:7px;
 }
 
-.hero p {
-    color: var(--muted);
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.6;
+.create-card p{
+font-size:10px;
+line-height:1.6;
+color:var(--muted);
 }
 
-/* QUICK CREATE */
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
+.panel{
+background:white;
+border:1px solid var(--border);
+border-radius:15px;
+padding:22px;
+margin-bottom:20px;
 }
 
-.section-heading h2 {
-    font-size: 17px;
-    color: var(--dark);
+.panel-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+flex-wrap:wrap;
 }
 
-.section-heading small {
-    color: var(--muted);
-    font-size: 11px;
+.panel-heading h2{
+font-size:15px;
+color:var(--navy);
 }
 
-.create-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 40px;
+.search{
+border:1px solid var(--border);
+padding:11px 13px;
+border-radius:8px;
+outline:none;
+width:230px;
 }
 
-.create-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    text-align: left;
-    transition: .2s;
+.search:focus{border-color:var(--blue)}
+
+.document-list{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
 }
 
-.create-card:hover {
-    border-color: #b7ceff;
-    transform: translateY(-3px);
+.document{
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px;
 }
 
-.create-icon {
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    font-size: 21px;
-    margin-bottom: 17px;
+.document-icon{
+font-size:25px;
+margin-bottom:12px;
 }
 
-.blue { background: #eaf1ff; }
-.green { background: #e8f8ef; }
-.orange { background: #fff2e4; }
-.purple { background: #f1eaff; }
-
-.create-card h3 {
-    font-size: 14px;
-    color: var(--dark);
-    margin-bottom: 7px;
+.document h3{
+font-size:12px;
+overflow-wrap:anywhere;
+margin-bottom:7px;
 }
 
-.create-card p {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.5;
+.document small{
+font-size:10px;
+color:var(--muted);
 }
 
-/* WORKSPACE GRID */
-
-.workspace-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 20px;
+.document-actions{
+display:flex;
+gap:7px;
+margin-top:15px;
 }
 
-.panel {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 23px;
+.btn{
+border:0;
+padding:9px 12px;
+border-radius:7px;
+font-size:10px;
+font-weight:700;
 }
 
-.panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 22px;
+.primary{
+background:var(--blue);
+color:white;
 }
 
-.panel-header h3 {
-    font-size: 15px;
-    color: var(--dark);
+.secondary{
+background:#edf3ff;
+color:var(--blue);
 }
 
-.panel-header a {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
+.danger{
+background:#fff0f0;
+color:#d22;
 }
 
-/* EMPTY ACTIVITY */
-
-.empty-state {
-    text-align: center;
-    padding: 35px 15px;
+.empty{
+text-align:center;
+padding:35px 10px;
+color:var(--muted);
+font-size:12px;
 }
 
-.empty-state div {
-    font-size: 38px;
-    margin-bottom: 12px;
+/* EDITOR */
+
+.editor{
+display:none;
 }
 
-.empty-state h4 {
-    color: var(--dark);
-    font-size: 14px;
-    margin-bottom: 7px;
+.editor.active{
+display:block;
 }
 
-.empty-state p {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.6;
+.editor-toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+margin-bottom:15px;
 }
 
-/* TOOLS */
-
-.tool-row {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 15px 0;
-    border-bottom: 1px solid #f0f2f6;
+.editor input{
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+border-radius:9px;
+font-size:17px;
+font-weight:bold;
+margin-bottom:12px;
+outline:none;
 }
 
-.tool-icon {
-    width: 39px;
-    height: 39px;
-    background: #edf3ff;
-    color: var(--blue);
-    display: grid;
-    place-items: center;
-    border-radius: 9px;
-    font-size: 18px;
+.editor textarea{
+width:100%;
+min-height:380px;
+padding:17px;
+border:1px solid var(--border);
+border-radius:10px;
+resize:vertical;
+outline:none;
+font-size:14px;
+line-height:1.8;
+color:var(--text);
 }
 
-.tool-row strong {
-    display: block;
-    font-size: 12px;
-    color: var(--dark);
+.editor textarea:focus,
+.editor input:focus{
+border-color:var(--blue);
 }
 
-.tool-row small {
-    color: var(--muted);
-    font-size: 10px;
+.editor-status{
+font-size:11px;
+color:var(--muted);
+margin-top:12px;
 }
 
-/* BOTTOM BANNER */
-
-.banner {
-    background: linear-gradient(120deg,#1769ff,#0647c5);
-    padding: 30px;
-    border-radius: 13px;
-    color: white;
-    margin-top: 25px;
+footer{
+padding:20px 30px;
+color:var(--muted);
+font-size:11px;
 }
 
-.banner h2 {
-    font-size: 21px;
-    margin-bottom: 9px;
+@media(max-width:1050px){
+.create-grid{grid-template-columns:repeat(2,1fr)}
+.document-list{grid-template-columns:repeat(2,1fr)}
 }
 
-.banner p {
-    font-size: 12px;
-    opacity: .85;
-    line-height: 1.6;
+@media(max-width:750px){
+
+.sidebar{
+transform:translateX(-100%);
+transition:.3s;
 }
 
-.banner a {
-    display: inline-block;
-    margin-top: 18px;
-    background: white;
-    color: var(--blue);
-    padding: 11px 17px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 700;
+.sidebar.open{transform:translateX(0)}
+
+.main{margin-left:0}
+
+.menu-btn{display:block}
+
+.topbar{padding:0 15px}
+
+.content{padding:22px 14px}
+
+.hero h1{font-size:24px}
+
+.document-list{grid-template-columns:1fr}
+
+.search{width:100%}
+
+.editor textarea{min-height:300px}
+
 }
-
-/* FOOTER */
-
-footer {
-    padding: 25px 38px;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-/* MOBILE */
-
-@media(max-width: 1000px) {
-    .create-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .workspace-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 750px) {
-
-    .sidebar {
-        transform: translateX(-100%);
-        transition: .3s;
-    }
-
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .main {
-        margin-left: 0;
-        width: 100%;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .topbar {
-        padding: 0 18px;
-    }
-
-    .search {
-        width: 145px;
-    }
-
-    .content {
-        padding: 25px 17px;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .create-grid {
-        gap: 10px;
-    }
-
-    .create-card {
-        padding: 15px;
-    }
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="layout">
-
-<!-- SIDEBAR -->
-
 <aside class="sidebar" id="sidebar">
 
-<a href="index.html" class="logo">
-LXPHERE<span>.</span>
-</a>
-
-<p class="sidebar-label">WORKSPACE</p>
-
-<a href="dashboard.html" class="nav-link">
-<span class="nav-icon">⌂</span>
-Overview
-</a>
-
-<a href="drive.html" class="nav-link">
-<span class="nav-icon">☁</span>
-My Drive
-</a>
-
-<a href="workspace.html" class="nav-link active">
-<span class="nav-icon">▤</span>
-Workspace
-</a>
-
-<a href="shared.html" class="nav-link">
-<span class="nav-icon">⇄</span>
-Shared Files
-</a>
-
-<p class="sidebar-label">DEVELOPER CLOUD</p>
-
-<a href="developers.html" class="nav-link">
-<span class="nav-icon">⌘</span>
-Developer Centre
-</a>
-
-<a href="projects.html" class="nav-link">
-<span class="nav-icon">▦</span>
-My Projects
-</a>
-
-<a href="databases.html" class="nav-link">
-<span class="nav-icon">◫</span>
-Databases
-</a>
-
-<p class="sidebar-label">ACCOUNT</p>
-
-<a href="settings.html" class="nav-link">
-<span class="nav-icon">⚙</span>
-Settings
-</a>
-
-<div class="sidebar-bottom">
-<a href="index.html">← Back to LXPHERE Cloud</a>
+<a href="index.html" class="brand">
+<img src="lxphere-logo.png" alt="LXPHERE Logo">
+<div>
+<strong>LX<span>PHERE.</span></strong>
+<small>CLOUD PLATFORM</small>
 </div>
+</a>
+
+<div class="nav-title">WORKSPACE</div>
+
+<nav class="nav">
+<a href="dashboard.html">⌂ Overview</a>
+<a href="drive.html">☁ My Drive</a>
+<a href="workspace.html" class="active">▤ Workspace</a>
+<a href="shared.html">⇄ Shared Files</a>
+
+<div class="nav-title">DEVELOPMENT</div>
+
+<a href="developers.html">⌘ Developer Centre</a>
+<a href="Projects.html">▦ My Projects</a>
+<a href="databases.html">◫ Databases</a>
+<a href="api.html">⌁ API Management</a>
+
+<div class="nav-title">ACCOUNT</div>
+
+<a href="Settings.html">⚙ Settings</a>
+<a href="security.html">◇ Security</a>
+<a href="monitoring.html">◷ Monitoring</a>
+<a href="billing.html">▣ Billing</a>
+<a href="support.html">? Support</a>
+</nav>
 
 </aside>
-
-
-<!-- MAIN -->
 
 <main class="main">
 
 <header class="topbar">
 
-<div style="display:flex;align-items:center;gap:14px;">
-
+<div style="display:flex;align-items:center;gap:12px">
 <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-<h2>Workspace</h2>
-
+<h2>LX WORKSPACE</h2>
 </div>
 
-<div class="top-actions">
-
-<input
-type="search"
-class="search"
-placeholder="Search workspace..."
->
-
-<div class="avatar">U</div>
-
-</div>
+<div class="user" id="userEmail">Connecting...</div>
 
 </header>
-
 
 <div class="content">
 
 <section class="hero">
-
+<div class="eyebrow">PRODUCTIVITY CLOUD</div>
 <h1>Your workspace. Your ideas.</h1>
-
-<p>
-Create, organise and manage your work in one connected
-digital environment powered by LXPHERE Cloud.
-</p>
-
+<p>Create, write, organise and save your work with LXPHERE Cloud.</p>
 </section>
-
 
 <!-- CREATE -->
 
-<div class="section-heading">
-
-<h2>Create something new</h2>
-
-<small>Productivity tools</small>
-
-</div>
-
-
 <section class="create-grid">
 
-<button class="create-card" onclick="comingSoon('LX Docs')">
-
+<button class="create-card" onclick="newDocument('document')">
 <div class="create-icon blue">▤</div>
-
 <h3>LX Docs</h3>
-
-<p>Create reports, letters and written documents.</p>
-
+<p>Create and edit text documents.</p>
 </button>
 
+<button class="create-card" onclick="newDocument('note')">
+<div class="create-icon green">✎</div>
+<h3>LX Notes</h3>
+<p>Write and save your personal notes.</p>
+</button>
 
-<button class="create-card" onclick="comingSoon('LX Sheets')">
-
-<div class="create-icon green">▦</div>
-
+<button class="create-card" onclick="newDocument('sheet')">
+<div class="create-icon orange">▦</div>
 <h3>LX Sheets</h3>
-
-<p>Organise information and perform calculations.</p>
-
+<p>Create CSV spreadsheet files.</p>
 </button>
 
-
-<button class="create-card" onclick="comingSoon('LX Slides')">
-
-<div class="create-icon orange">▣</div>
-
+<button class="create-card" onclick="newDocument('slides')">
+<div class="create-icon purple">▣</div>
 <h3>LX Slides</h3>
-
-<p>Prepare presentations and visual projects.</p>
-
-</button>
-
-
-<button class="create-card" onclick="comingSoon('LX Projects')">
-
-<div class="create-icon purple">◇</div>
-
-<h3>LX Projects</h3>
-
-<p>Plan activities and manage your projects.</p>
-
+<p>Prepare presentation outlines.</p>
 </button>
 
 </section>
 
+<!-- DOCUMENT EDITOR -->
 
-<!-- MAIN WORKSPACE -->
+<section class="panel editor" id="editor">
 
-<section class="workspace-grid">
+<div class="panel-heading">
+<h2 id="editorHeading">New Document</h2>
+<button class="btn secondary" onclick="closeEditor()">Close</button>
+</div>
 
+<div class="editor-toolbar">
 
-<div class="panel">
+<button class="btn secondary" onclick="saveDocument()">
+☁ Save to Cloud
+</button>
 
-<div class="panel-header">
-
-<h3>Recent activity</h3>
-
-<a href="drive.html">View Drive →</a>
+<button class="btn secondary" onclick="downloadDocument()">
+↓ Download
+</button>
 
 </div>
 
-<div class="empty-state">
+<input id="documentTitle" maxlength="100"
+placeholder="Enter document title">
 
-<div>▤</div>
+<textarea id="documentBody"
+placeholder="Start writing here..."></textarea>
 
-<h4>Your workspace is ready.</h4>
-
-<p>
-Your recent documents, projects and activities
-will appear here when you start creating.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="panel">
-
-<div class="panel-header">
-
-<h3>Workspace tools</h3>
-
-</div>
-
-
-<div class="tool-row">
-
-<div class="tool-icon">☁</div>
-
-<div>
-<strong>Cloud Storage</strong>
-<small>Manage your files and documents.</small>
-</div>
-
-</div>
-
-
-<div class="tool-row">
-
-<div class="tool-icon">⌘</div>
-
-<div>
-<strong>Developer Tools</strong>
-<small>Connect your digital projects.</small>
-</div>
-
-</div>
-
-
-<div class="tool-row">
-
-<div class="tool-icon">◇</div>
-
-<div>
-<strong>Cloud Security</strong>
-<small>Protect your workspace.</small>
-</div>
-
-</div>
-
-
-<div class="tool-row">
-
-<div class="tool-icon">⚙</div>
-
-<div>
-<strong>Account Settings</strong>
-<small>Manage your preferences.</small>
-</div>
-
-</div>
-
+<div class="editor-status" id="editorStatus">
+Your changes have not been saved.
 </div>
 
 </section>
 
+<!-- SAVED DOCUMENTS -->
 
-<!-- BANNER -->
+<section class="panel">
 
-<section class="banner">
+<div class="panel-heading">
+<h2>My Documents</h2>
+<input
+class="search"
+id="searchInput"
+type="search"
+placeholder="Search documents..."
+>
+</div>
 
-<h2>More possibilities with LXPHERE Cloud.</h2>
-
-<p>
-Explore cloud infrastructure, application development,
-databases and connected digital services.
-</p>
-
-<a href="developers.html">Explore Developer Cloud →</a>
+<div class="document-list" id="documentList">
+<div class="empty">Loading your documents...</div>
+</div>
 
 </section>
 
+<section class="panel">
+<h2 style="font-size:14px;margin-bottom:12px">
+Your LXPHERE Workspace
+</h2>
+
+<p style="font-size:12px;color:#718096;line-height:1.8">
+Your workspace uses LXPHERE Cloud storage to save documents
+under your own account. Documents are private according to
+your Supabase Storage access policies.
+</p>
+</section>
 
 </div>
-
 
 <footer>
-
 © 2026 LXPHERE Technology. All rights reserved.
-
 </footer>
 
 </main>
 
-</div>
-
-
 <script>
 
-function toggleMenu() {
+const SUPABASE_URL =
+"https://biidnhrdkyetgpdcohfd.supabase.co";
 
-    document.getElementById("sidebar")
-    .classList.toggle("open");
+const SUPABASE_KEY =
+"sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
+
+const BUCKET = "lxphere-user-files";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let currentUser = null;
+let currentType = "document";
+let currentFile = null;
+let documents = [];
+
+const $ = id => document.getElementById(id);
+
+/* MENU */
+
+function toggleMenu(){
+$("sidebar").classList.toggle("open");
+}
+
+/* AUTHENTICATION */
+
+async function start(){
+
+const {data,error} = await db.auth.getUser();
+
+if(error || !data.user){
+location.replace("login.html");
+return;
+}
+
+currentUser = data.user;
+
+$("userEmail").textContent =
+currentUser.email || "LXPHERE Customer";
+
+await loadDocuments();
 
 }
 
-function comingSoon(service) {
+/* CREATE DOCUMENT */
 
-    alert(
-        service +
-        " is part of the LXPHERE Workspace roadmap. " +
-        "Its functional editor will be developed in a later stage."
-    );
+function newDocument(type){
+
+currentType = type;
+currentFile = null;
+
+const titles = {
+document:"LX Docs",
+note:"LX Notes",
+sheet:"LX Sheets",
+slides:"LX Slides"
+};
+
+$("editorHeading").textContent = "New " + titles[type];
+
+$("documentTitle").value = "";
+$("documentBody").value = "";
+
+$("editorStatus").textContent =
+"New document. Save when ready.";
+
+$("editor").classList.add("active");
+
+$("editor").scrollIntoView({
+behavior:"smooth"
+});
 
 }
+
+/* CLOSE EDITOR */
+
+function closeEditor(){
+
+$("editor").classList.remove("active");
+
+currentFile = null;
+
+}
+
+/* CREATE FILE NAME */
+
+function safeName(name){
+
+return name
+.trim()
+.replace(/[^\w\- ]/g,"")
+.replace(/\s+/g,"_")
+.substring(0,70);
+
+}
+
+/* SAVE DOCUMENT */
+
+async function saveDocument(){
+
+if(!currentUser)return;
+
+const title = $("documentTitle").value.trim();
+
+const content = $("documentBody").value;
+
+if(!title){
+alert("Please enter a document title.");
+return;
+}
+
+const filename =
+safeName(title) + "." +
+(currentType === "sheet" ? "csv" : "txt");
+
+const path =
+currentUser.id + "/workspace/" + filename;
+
+$("editorStatus").textContent =
+"Saving to LXPHERE Cloud...";
+
+try{
+
+const file = new Blob(
+[content],
+{
+type:currentType === "sheet"
+?"text/csv;charset=utf-8"
+:"text/plain;charset=utf-8"
+}
+);
+
+const {error} = await db.storage
+.from(BUCKET)
+.upload(path,file,{
+upsert:true,
+contentType:file.type
+});
+
+if(error)throw error;
+
+currentFile = filename;
+
+$("editorStatus").textContent =
+"Successfully saved to LXPHERE Cloud.";
+
+await loadDocuments();
+
+}catch(error){
+
+console.error(error);
+
+$("editorStatus").textContent =
+"Save failed: " + error.message;
+
+alert("Unable to save document: "+error.message);
+
+}
+
+}
+
+/* LOAD DOCUMENTS */
+
+async function loadDocuments(){
+
+const {data,error} = await db.storage
+.from(BUCKET)
+.list(currentUser.id + "/workspace",{
+limit:500,
+sortBy:{
+column:"created_at",
+order:"desc"
+}
+});
+
+if(error){
+
+$("documentList").innerHTML =
+'<div class="empty">Unable to load documents. Check storage policies.</div>';
+
+console.error(error);
+
+return;
+
+}
+
+documents = (data || []).filter(file =>
+file.name && file.name !== ".keep"
+);
+
+renderDocuments();
+
+}
+
+/* RENDER DOCUMENTS */
+
+function renderDocuments(){
+
+const query =
+$("searchInput").value.toLowerCase();
+
+const filtered = documents.filter(file =>
+file.name.toLowerCase().includes(query)
+);
+
+if(!filtered.length){
+
+$("documentList").innerHTML =
+'<div class="empty">No documents found. Create your first document above.</div>';
+
+return;
+
+}
+
+$("documentList").replaceChildren();
+
+filtered.forEach(file=>{
+
+const card = document.createElement("div");
+
+card.className = "document";
+
+const icon = document.createElement("div");
+
+icon.className = "document-icon";
+icon.textContent =
+file.name.endsWith(".csv") ? "▦" : "▤";
+
+const title = document.createElement("h3");
+title.textContent = file.name;
+
+const info = document.createElement("small");
+
+info.textContent =
+(Number(file.metadata?.size || 0) / 1024).toFixed(1) + " KB";
+
+const actions = document.createElement("div");
+
+actions.className = "document-actions";
+
+const open = document.createElement("button");
+
+open.className = "btn secondary";
+open.textContent = "Open";
+
+open.onclick = () => openDocument(file.name);
+
+const del = document.createElement("button");
+
+del.className = "btn danger";
+del.textContent = "Delete";
+
+del.onclick = () => deleteDocument(file.name);
+
+actions.append(open,del);
+
+card.append(icon,title,info,actions);
+
+$("documentList").append(card);
+
+});
+
+}
+
+/* OPEN DOCUMENT */
+
+async function openDocument(filename){
+
+const path =
+currentUser.id + "/workspace/" + filename;
+
+const {data,error} = await db.storage
+.from(BUCKET)
+.download(path);
+
+if(error){
+
+alert("Unable to open document: "+error.message);
+return;
+
+}
+
+const content = await data.text();
+
+currentFile = filename;
+
+currentType =
+filename.endsWith(".csv") ? "sheet" : "document";
+
+$("editorHeading").textContent = "Edit Document";
+
+$("documentTitle").value =
+filename.replace(/\.(txt|csv)$/i,"").replace(/_/g," ");
+
+$("documentBody").value = content;
+
+$("editorStatus").textContent =
+"Opened from LXPHERE Cloud.";
+
+$("editor").classList.add("active");
+
+$("editor").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+/* DELETE DOCUMENT */
+
+async function deleteDocument(filename){
+
+if(!confirm("Delete "+filename+" permanently?")){
+return;
+}
+
+const path =
+currentUser.id + "/workspace/" + filename;
+
+const {error} = await db.storage
+.from(BUCKET)
+.remove([path]);
+
+if(error){
+
+alert("Delete failed: "+error.message);
+return;
+
+}
+
+await loadDocuments();
+
+}
+
+/* DOWNLOAD DOCUMENT */
+
+function downloadDocument(){
+
+const title =
+$("documentTitle").value.trim() || "LXPHERE_Document";
+
+const content =
+$("documentBody").value;
+
+const blob = new Blob(
+[content],
+{type:"text/plain;charset=utf-8"}
+);
+
+const url = URL.createObjectURL(blob);
+
+const link = document.createElement("a");
+
+link.href = url;
+link.download = safeName(title)+".txt";
+
+link.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+/* SEARCH */
+
+$("searchInput").addEventListener(
+"input",
+renderDocuments
+);
+
+/* START */
+
+start();
 
 </script>
 
