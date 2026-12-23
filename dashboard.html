@@ -9,6 +9,7 @@
 <title>Dashboard | LXPHERE Cloud</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
 <style>
 :root{
@@ -1016,18 +1017,8 @@ and explore your cloud services.
 
 /* LXPHERE CLOUD CONFIGURATION */
 
-const SUPABASE_URL =
-"https://biidnhrdkyetgpdcohfd.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
-
 const STORAGE_BUCKET = "lxphere-user-files";
-
-const client = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+const client = window.lxphereSupabase;
 
 let currentUser = null;
 let cloudFiles = [];
