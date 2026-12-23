@@ -1,45 +1,52 @@
 # LXPHERE Cloud
 
-LXPHERE Cloud is an early-stage LXPHERE Technology infrastructure and productivity prototype.
+LXPHERE Cloud is an early-stage cloud platform by LXPHERE Technology. The repository contains a static GitHub Pages frontend and a Supabase-backed account, storage and API-management backend.
 
-## Current repository
+## Live components
 
-- `index.html`: public product landing page.
-- `register.html` / `login.html`: Supabase email/password account flows.
-- `forgot-password.html` / `update-password.html`: password recovery flow.
-- `dashboard.html`: account dashboard and storage summary.
-- `drive.html`: file upload, listing, download and deletion interface.
-- `workspace.html`: text and CSV workspace stored in Supabase Storage.
-- `shared.html`, `projects.html.`, support, billing, settings and other pages: several are currently browser-side demonstrations, not fully backed multi-user services.
+- register.html / login.html: Supabase email/password registration and sign-in.
+- forgot-password.html / update-password.html: Supabase password recovery flow.
+- dashboard.html: signed-in customer dashboard and profile summary.
+- Settings.html.: customer profile editing and private profile-picture upload.
+- drive.html: private user-folder file upload, listing, download and deletion.
+- workspace.html: text and CSV workspace files stored in the private Storage bucket.
+- developers.html / projects.html.: real account-owned API project management.
+- api.html: API key creation, listing and revocation through the Edge Function.
+- integrations.html: live view of registered API projects and active credentials.
+- monitoring.html: recorded API-key validation activity.
+- databases.html: authenticated database connectivity check against the shared core database.
 
-## Configuration
+## Backend
 
-The shared browser client is configured in `supabase.js`. The public publishable/anon key is intended for browser use; never put a Supabase `service_role` or secret key in this repository.
+Supabase project: lxphere-cloud (region eu-west-1).
+Edge Function: lxphere-api.
 
-The Supabase project must have:
-1. Email/password authentication enabled.
-2. The GitHub Pages site URL and redirect URLs configured in Authentication URL settings, including `https://arfadaliyughali-web.github.io/lxphere-cloud/**`.
-3. A private Storage bucket named `lxphere-user-files`.
-4. Storage policies that restrict each signed-in user to objects whose first path segment is their own `auth.uid()`. Apply and test least-privilege policies for SELECT, INSERT, UPDATE and DELETE before storing real user files.
-5. Email delivery configured for signup confirmation and password recovery.
+Supported actions:
+- health
+- create_project, list_projects
+- create_key, list_keys, revoke_key
+- validate_key (API key supplied through x-lxphere-key)
+- list_usage
 
-## Important limitations
+API secrets are generated server-side. Only SHA-256 hashes are stored. The raw key is shown once. API-key validation events are logged and per-key rate limits are enforced by the gateway.
 
-GitHub Pages hosts static frontend files. It does not run server-side code, protect secrets, process background jobs, or provide a trusted API server. Features requiring trusted server logic, payment processing, team collaboration, API keys, compute instances, databases or administrative controls need a secure backend and appropriate provider infrastructure.
+## Important service boundaries
 
-Some interface pages are still prototypes and may use browser local storage. Browser-local demo records do not sync between devices. Billing does not process payments. No storage quota or uptime guarantee is currently defined.
+GitHub Pages is static hosting. It cannot run trusted server processes or protect server-side secrets. The current Developer Cloud supports API projects and API credentials; it does not yet provide customer database provisioning, virtual machines, container hosting, build/deploy pipelines, or a general-purpose application API proxy.
 
-## Security and launch checklist
+The Database page checks the shared LXPHERE core database. It does not provision a separate database for each customer. Integrations lists registered API projects; third-party OAuth connections and webhooks are not enabled. Billing is not connected to a payment processor. Do not represent these unimplemented services as active.
 
-- Keep the Storage bucket private.
-- Verify Storage policies with two separate test accounts: one account must never list, download, overwrite or delete another account's files.
-- Test signup, email confirmation, sign-in, sign-out and password reset using real test accounts.
-- Restrict allowed redirect URLs to the intended domains.
-- Enable appropriate email rate limits and abuse protection in Supabase.
-- Add a reviewed privacy notice, terms, retention policy and verified support contact.
-- Add server-side controls before enabling payments, privileged administration or public API features.
-- Keep independent backups of important data.
+## Configuration and security
+
+- Only the Supabase publishable key belongs in supabase.js. Never commit service-role or secret keys.
+- Keep the lxphere-user-files bucket private.
+- Storage policies must restrict user paths to the authenticated user's UUID.
+- Configure allowed authentication redirect URLs for the GitHub Pages domain.
+- Configure production email delivery and rate limits.
+- Enable leaked-password protection in Supabase Auth settings (dashboard-level setting; project owner action required).
+- Review Supabase Security and Performance Advisors after schema changes.
+- Configure backups, support contact, terms, privacy and retention policies before public launch.
 
 ## Deployment
 
-The site is published through GitHub Pages from the repository's `main` branch. Changes committed to `main` may take a short time to appear on the live site.
+GitHub Pages publishes from main. Supabase Edge Functions and database migrations are deployed separately from the static site. After a commit, allow GitHub Pages time to publish and test each workflow using separate customer accounts.
