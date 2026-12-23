@@ -128,3 +128,19 @@ grant execute on function public.revoke_api_key(uuid) to authenticated;
 drop policy if exists "Users can revoke own API keys" on public.api_keys;
 revoke insert,update on public.api_keys from anon,authenticated;
 grant select on public.api_keys to authenticated;
+
+-- Final API key privilege model: customers may only select keys and set revoked_at.
+drop function if exists public.revoke_api_key(uuid);
+drop policy if exists "Users can revoke own API keys" on public.api_keys;
+create policy "Users can revoke own API keys" on public.api_keys
+ for update to authenticated using ((select auth.uid())=user_id)
+ with check ((select auth.uid())=user_id);
+revoke all on public.api_keys from anon,authenticated;
+grant select on public.api_keys to authenticated;
+grant update(revoked_at) on public.api_keys to authenticated;
+revoke all on public.api_projects from anon;
+grant select,insert,update,delete on public.api_projects to authenticated;
+revoke all on public.api_usage_events from anon,authenticated;
+grant select on public.api_usage_events to authenticated;
+revoke all on public.support_tickets from anon,authenticated;
+grant select,insert on public.support_tickets to authenticated;
