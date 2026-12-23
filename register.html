@@ -298,8 +298,8 @@ pattern="[A-Za-z0-9_]+" required>
 <label for="password">Create password</label>
 <input type="password" id="password"
 placeholder="Create a strong password"
-minlength="8" required>
-<p class="password-note">Use at least 8 characters.</p>
+minlength="12" required>
+<p class="password-note">Use at least 12 characters, including uppercase and lowercase letters, a number and a symbol.</p>
 </div><div class="field">
 <label for="confirmPassword">Confirm password</label>
 <input type="password" id="confirmPassword"
@@ -349,7 +349,7 @@ form.addEventListener("submit",async event=>{
  const confirm=document.getElementById("confirmPassword").value;
  const accountType=document.querySelector('input[name="accountType"]:checked').value;
  if(password!==confirm){showMessage("Your passwords do not match.","error");return;}
- if(password.length<8){showMessage("Use a password with at least 8 characters.","error");return;}
+ if(password.length<12 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)){showMessage("Use at least 12 characters, including uppercase and lowercase letters, a number and a symbol.","error");return;}
  if(!/^[A-Za-z0-9_]{3,30}$/.test(username)){showMessage("Username must contain 3–30 letters, numbers or underscores.","error");return;}
  createBtn.disabled=true;createBtn.textContent="Creating account…";
  try{
