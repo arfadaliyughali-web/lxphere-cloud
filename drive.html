@@ -7,6 +7,7 @@
 <title>LX STORAGE | LXPHERE Cloud</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
 <style>
 * {
@@ -461,16 +462,8 @@ th {
 </main>
 
 <script>
-const SUPABASE_URL = "https://biidnhrdkyetgpdcohfd.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
-
 const BUCKET = "lxphere-user-files";
-
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const db = window.lxphereSupabase;
 
 let currentUser = null;
 let allFiles = [];
