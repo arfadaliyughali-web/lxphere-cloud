@@ -68,5 +68,12 @@ The productivity apps are original browser-based tools and are not yet replaceme
 ## Cloud resource control plane
 - `resources.html` provides an authenticated resource request and lifecycle dashboard.
 - The `cloud_resources` and `cloud_resource_events` tables store tenant-owned requests and append-only lifecycle events with Row Level Security.
-- API gateway v11 supports `create_resource_request`, `list_resources` and `cancel_resource_request`.
+- API gateway v13 supports `create_resource_request`, `list_resources` and `cancel_resource_request`.
 - Requests are recorded as `requested`; there is no provider adapter or infrastructure provisioning yet. No request is represented as an active VM, database, container or network.
+
+
+## Operations review console
+- `admin-resources.html` is a restricted operations queue for resource requests.
+- The Edge Function checks the trusted Supabase Auth `app_metadata.lxphere_role` claim for the exact value `cloud_admin`. User-editable profile metadata is not used for authorization.
+- Administrators can move a new request to `awaiting_provider` or close it. This review action does not provision infrastructure and cannot mark a resource active.
+- No administrator is automatically assigned by this code. The project owner must explicitly assign the trusted app-metadata role to the intended operator account in Supabase Auth before the console can be used.
