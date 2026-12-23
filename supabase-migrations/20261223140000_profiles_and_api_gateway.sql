@@ -43,3 +43,28 @@ create policy "Users can revoke own API keys" on public.api_keys for update to a
 
 grant select, insert, update, delete on public.api_projects to authenticated;
 grant select, insert, update on public.api_keys to authenticated;
+
+-- API usage tracking, per-key rate limits, and lookup indexes
+create index if not exists api_projects_user_created_idx on public.api_projects(user_id, created_at desc);
+create index if not exists api_keys_user_created_idx on public.api_keys(user_id, created_at desc);
+create index if not exists api_keys_project_idx on public.api_keys(project_id);
+alter table public.api_keys add column if not exists rate_limit_per_minute integer not null default 120 check (rate_limit_per_minute between 1 and 10000);
+
+create table if not exists public.api_usage_events (
+ id uuid primary key default gen_random_uuid(),
+ api_key_id uuid references public.api_keys(id) on delete set null,
+ project_id uuid references public.api_projects(id) on delete set null,
+ user_id uuid references auth.users(id) on delete set null,
+ action text not null,
+ status_code integer not null,
+ created_at timestamptz not null default now()
+);
+create index if not exists api_usage_events_user_created_idx on public.api_usage_events(user_id, created_at desc);
+create index if not exists api_usage_events_project_created_idx on public.api_usage_events(project_id, created_at desc);
+create index if not exists api_usage_events_key_created_idx on public.api_usage_events(api_key_id, created_at desc);
+alter table public.api_usage_events enable row level security;
+drop policy if exists "Users can view own API usage" on public.api_usage_events;
+create policy "Users can view own API usage" on public.api_usage_events
+ for select to authenticated using ((select auth.uid()) = user_id);
+revoke all on public.api_usage_events from anon, authenticated;
+grant select on public.api_usage_events to authenticated;
