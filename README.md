@@ -63,3 +63,10 @@ The authenticated Workspace home links to four separate browser-based productivi
 Saved workspace files use the private user's UUID folder in the lxphere-user-files bucket. The Workspace recent-files list routes each native file type back to its matching editor. Ctrl/Cmd+S saves from the productivity editors.
 
 The productivity apps are original browser-based tools and are not yet replacements for the complete Microsoft Office feature set. Native DOCX/XLSX/PPTX round-trip compatibility, advanced formula coverage, multi-sheet workbooks, collaborative editing, and native desktop applications remain future engineering work.
+
+
+## Cloud resource control plane
+- `resources.html` provides an authenticated resource request and lifecycle dashboard.
+- The `cloud_resources` and `cloud_resource_events` tables store tenant-owned requests and append-only lifecycle events with Row Level Security.
+- API gateway v11 supports `create_resource_request`, `list_resources` and `cancel_resource_request`.
+- Requests are recorded as `requested`; there is no provider adapter or infrastructure provisioning yet. No request is represented as an active VM, database, container or network.
