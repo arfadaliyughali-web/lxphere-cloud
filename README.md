@@ -84,3 +84,16 @@ The productivity apps are original browser-based tools and are not yet replaceme
 - The action checks whether the server-side Edge Function secret `DIGITALOCEAN_API_TOKEN` is configured and reports only a boolean. The token is never returned to the browser.
 - No provider credential was available during this setup, so the DigitalOcean account is not authenticated yet.
 - No paid infrastructure is created by this readiness check. Provisioning must remain disabled until the owner configures credentials, sets spending/quota limits and explicitly authorises a resource creation workflow.
+
+
+## DigitalOcean catalogue and provisioning readiness
+The provider catalogue was checked through the connected DigitalOcean account on 2026-12-23. Available Basic Droplet examples included:
+- `s-1vcpu-1gb`: USD $6/month, 1 vCPU, 1 GiB RAM, 25 GiB disk, 1 TiB transfer.
+- `s-1vcpu-2gb`: USD $12/month, 1 vCPU, 2 GiB RAM, 50 GiB disk, 2 TiB transfer.
+- `s-2vcpu-2gb`: USD $18/month, 2 vCPU, 2 GiB RAM, 60 GiB disk, 3 TiB transfer.
+These are provider catalogue rates and can change; taxes and add-ons may apply. No Droplet was created. The account has no active Droplets and no payment method/balance was available in the prior account check.
+
+Candidate regions to benchmark from Nigeria are Singapore (`sgp1`), Bengaluru (`blr1`) and Frankfurt (`fra1`); do not select a default without latency tests. DigitalOcean API access to the volume-list endpoint returned HTTP 403, so block storage permissions/capability must be resolved before offering customer volumes. No VPCs or firewalls were returned in the read-only inventory check.
+
+### Provisioning gate
+The connected DigitalOcean account is available through ChatGPT's DigitalOcean connector, but this does not automatically place a DigitalOcean API token inside Supabase Edge Function secrets. The production LXPHERE API must use its own least-privilege server-side credential. Until that credential is configured and tested, provider operations remain catalogue/read-only. No customer-facing create-server action is enabled. Before enabling provisioning, implement owner approval, per-customer quotas, budget caps, idempotency keys, resource ownership mapping, reconciliation, safe deletion, audit events and abuse controls.
