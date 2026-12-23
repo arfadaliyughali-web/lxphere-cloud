@@ -391,7 +391,47 @@ transition:.3s;
 .editor textarea{min-height:300px}
 
 }
- .rich-editor{width:100%;min-height:440px;padding:30px 38px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none;font-size:15px;line-height:1.75}.rich-editor:focus{border-color:var(--blue)}.rich-editor table{border-collapse:collapse;width:100%}.rich-editor td{border:1px solid #ccd5e2;padding:8px}.sheet-grid{border-collapse:collapse;min-width:650px;width:100%;background:#fff}.sheet-grid th,.sheet-grid td{border:1px solid #e2e8f0;height:34px}.sheet-grid th{background:#f1f4f9;color:#64748b;font-size:10px;width:38px}.sheet-grid td{padding:5px 8px;min-width:90px;font-size:12px;outline:none}.sheet-grid td:focus{box-shadow:inset 0 0 0 2px var(--blue)}.slide-card{aspect-ratio:16/9;width:min(100%,820px);margin:auto;background:#fff;padding:7%;display:flex;flex-direction:column;justify-content:center;box-shadow:0 5px 20px #102b5915}.slide-card h2{font-size:clamp(22px,3vw,40px);color:var(--navy);outline:0}.slide-card p{font-size:clamp(13px,1.5vw,19px);white-space:pre-wrap;outline:0}@media(max-width:750px){.rich-editor{padding:18px;min-height:360px}} @media print{.sidebar,.topbar,.hero,.create-grid,.panel-heading,.editor-toolbar,footer{display:none!important}.main{margin:0}.rich-editor{border:0}}\n</style>
+ .rich-editor{width:100%;min-height:440px;padding:30px 38px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none;font-size:15px;line-height:1.75}.rich-editor:focus{border-color:var(--blue)}.rich-editor table{border-collapse:collapse;width:100%}.rich-editor td{border:1px solid #ccd5e2;padding:8px}.sheet-grid{border-collapse:collapse;min-width:650px;width:100%;background:#fff}.sheet-grid th,.sheet-grid td{border:1px solid #e2e8f0;height:34px}.sheet-grid th{background:#f1f4f9;color:#64748b;font-size:10px;width:38px}.sheet-grid td{padding:5px 8px;min-width:90px;font-size:12px;outline:none}.sheet-grid td:focus{box-shadow:inset 0 0 0 2px var(--blue)}.slide-card{aspect-ratio:16/9;width:min(100%,820px);margin:auto;background:#fff;padding:7%;display:flex;flex-direction:column;justify-content:center;box-shadow:0 5px 20px #102b5915}.slide-card h2{font-size:clamp(22px,3vw,40px);color:var(--navy);outline:0}.slide-card p{font-size:clamp(13px,1.5vw,19px);white-space:pre-wrap;outline:0}@media(max-width:750px){.rich-editor{padding:18px;min-height:360px}} @media print{.sidebar,.topbar,.hero,.create-grid,.panel-heading,.editor-toolbar,footer{display:none!important}.main{margin:0}.rich-editor{border:0}}\n
+/* LX WORKSPACE PROFESSIONAL EDITOR LAYER */
+.create-card{min-height:142px;position:relative;overflow:hidden}.create-card h3{font-size:15px}.create-card p{font-size:11px}
+.editor.active{display:block}.editor{overflow:hidden}
+#documentBody.rich-editor{font-family:Arial,sans-serif;font-size:16px;line-height:1.85;color:#27364b;max-width:900px;margin:12px auto 0;padding:64px 76px;min-height:680px;box-shadow:0 3px 18px #142d4d0b}
+#documentBody h1{font-size:32px;color:#10254a;margin:0 0 20px}#documentBody h2{font-size:25px;color:#18345e;margin:24px 0 12px}#documentBody h3{font-size:20px;color:#18345e;margin:20px 0 8px}#documentBody p{margin:0 0 14px}#documentBody blockquote{border-left:4px solid #1769ff;background:#f3f7ff;padding:14px 18px;margin:18px 0;color:#536782}#documentBody ul,#documentBody ol{padding-left:28px;margin:12px 0}#documentBody table{border-collapse:collapse;width:100%;margin:20px 0}#documentBody td{border:1px solid #d9e1ed;padding:10px}
+#docToolbar,.editor-toolbar{align-items:center;padding:10px;background:#f7f9fc;border:1px solid #e7edf5;border-radius:10px}
+#docToolbar button,#docToolbar select,.editor-toolbar button{min-height:34px}
+#sheetArea{background:#fff;border:1px solid #e1e8f2;border-radius:10px;padding:10px}
+#sheetArea .sheet-grid td{min-width:120px;height:38px;font-size:13px}
+#slidesArea{padding:0!important;background:#e9edf4!important;border:1px solid #dce3ed;border-radius:12px;overflow:hidden}
+.lx-slide-workbench{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:520px}
+.lx-slide-rail{background:#f8fafd;border-right:1px solid #dce3ed;padding:14px;overflow:auto}
+.lx-slide-rail-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#35445b;margin-bottom:12px}
+.lx-thumb{display:block;width:100%;border:2px solid transparent;border-radius:8px;padding:5px;background:transparent;margin:0 0 9px;text-align:left}
+.lx-thumb.active{border-color:#1769ff;background:#eaf1ff}
+.lx-thumb-canvas{aspect-ratio:16/9;background:#fff;border-radius:4px;padding:10px;box-shadow:0 1px 4px #102b591a;overflow:hidden}
+.lx-thumb-canvas b{font-size:9px;display:block;color:#14264a;line-height:1.25}.lx-thumb-canvas span{font-size:6px;display:block;color:#65748a;margin-top:5px;white-space:pre-wrap}
+.lx-thumb-label{display:block;text-align:center;font-size:9px;color:#617086;margin-top:5px}
+.lx-slide-main{padding:20px;min-width:0}
+.lx-slide-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.lx-slide-top strong{font-size:11px;color:#52627a}
+.lx-slide-canvas{aspect-ratio:16/9;width:min(100%,900px);margin:auto;background:white;position:relative;overflow:hidden;box-shadow:0 12px 36px #182c4c22;display:flex;flex-direction:column;justify-content:center;padding:8% 9%;color:#14264a}
+.lx-slide-canvas[data-theme="midnight"]{background:linear-gradient(135deg,#081a3b,#123c78);color:#fff}
+.lx-slide-canvas[data-theme="blue"]{background:linear-gradient(135deg,#0757d9,#13a5dc);color:#fff}
+.lx-slide-canvas[data-theme="minimal"]{background:#fff;color:#14264a}
+.lx-slide-canvas:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#1769ff}
+.lx-slide-canvas[data-theme="blue"]:before{background:#a9f0ff}.lx-slide-canvas[data-theme="midnight"]:before{background:#36c8ef}
+.lx-slide-canvas h2{font-size:clamp(25px,4vw,52px);font-weight:750;letter-spacing:-1.5px;line-height:1.12;margin:0 0 22px;outline:0;max-width:850px}
+.lx-slide-canvas p{font-size:clamp(14px,1.65vw,22px);line-height:1.55;white-space:pre-wrap;outline:0;max-width:850px}
+.lx-slide-canvas [contenteditable]:focus{outline:2px dashed #77aaff;outline-offset:5px}
+.lx-slide-meta{display:flex;justify-content:space-between;align-items:center;margin:11px auto 0;width:min(100%,900px);font-size:10px;color:#738198}
+.lx-slide-notes{width:min(100%,900px);margin:14px auto 0}.lx-slide-notes label{font-size:10px;font-weight:700;color:#617086;display:block;margin-bottom:5px}.lx-slide-notes textarea{width:100%;min-height:60px;border:1px solid #dce3ed;border-radius:8px;padding:10px;resize:vertical;font-size:12px}
+.lx-slide-theme{border:1px solid #dce3ed;background:#fff;padding:7px 9px;border-radius:7px;font-size:10px;color:#34445c}
+.lx-present{position:fixed;inset:0;background:#050d20;z-index:99999;display:flex;align-items:center;justify-content:center;padding:3vw}
+.lx-present .lx-slide-canvas{width:min(94vw,1500px);max-height:90vh}
+.lx-present-close{position:fixed;right:18px;top:15px;background:#ffffff22;color:#fff;border:0;padding:9px 13px;border-radius:8px;z-index:100000}
+@media(max-width:700px){#documentBody.rich-editor{padding:25px 20px;min-height:470px}.lx-slide-workbench{grid-template-columns:78px minmax(0,1fr)}.lx-slide-rail{padding:7px}.lx-slide-main{padding:9px}.lx-slide-canvas{padding:8%}.lx-thumb-canvas{padding:4px}.lx-thumb-canvas b{font-size:6px}.lx-thumb-canvas span{font-size:4px}.lx-slide-canvas h2{font-size:clamp(18px,5vw,32px)}.lx-slide-canvas p{font-size:clamp(11px,3vw,16px)}}
+@media print{.lx-slide-rail,.lx-slide-top,.lx-slide-meta,.lx-slide-notes{display:none!important}.lx-slide-canvas{box-shadow:none!important;page-break-after:always}}
+
+</style>
 </head>
 
 <body>
@@ -962,5 +1002,34 @@ const lxOriginalSave=saveDocument;
 saveDocument=async function(){if(!currentUser)return;let title=document.getElementById("documentTitle").value.trim()||"Untitled",body,mime,ext;if(currentType==="sheet"){body=lxSheetRows.map(r=>r.map(lxCsvQuote).join(",")).join("\\r\\n");mime="text/csv";ext="csv"}else if(currentType==="slides"){body=JSON.stringify({slides:lxSlides},null,2);mime="application/json";ext="lxslides"}else{body="<!doctype html><meta charset=utf-8>"+document.getElementById("documentBody").innerHTML;mime="text/html";ext=currentType==="note"?"lxnote":"html"}let filename=safeName(title)+"."+ext,path=currentUser.id+"/workspace/"+filename;document.getElementById("editorStatus").textContent="Saving to LXPHERE Cloud…";let {error}=await db.storage.from(BUCKET).upload(path,new Blob([body],{type:mime}),{upsert:true,contentType:mime});if(error){document.getElementById("editorStatus").textContent="Save failed: "+error.message;return}currentFile=filename;document.getElementById("editorStatus").textContent="Saved securely to your workspace.";await loadDocuments()};
 openDocument=async function(filename){const path=currentUser.id+"/workspace/"+filename;const {data,error}=await db.storage.from(BUCKET).download(path);if(error)return alert(error.message);const raw=await data.text();currentFile=filename;document.getElementById("documentTitle").value=filename.replace(/\.(html|txt|csv|lxslides|lxnote)$/i,"").replace(/_/g," ");const isSheet=filename.endsWith(".csv"),isSlides=filename.endsWith(".lxslides"),isNote=filename.endsWith(".lxnote"),isDoc=!isSheet&&!isSlides;currentType=isSheet?"sheet":isSlides?"slides":isNote||filename.endsWith(".txt")?"note":"document";document.getElementById("editorHeading").textContent="Edit "+currentType;document.getElementById("documentBody").style.display=isDoc?"block":"none";document.getElementById("docToolbar").style.display=isDoc?"flex":"none";document.getElementById("sheetTools").style.display=isSheet?"flex":"none";document.getElementById("sheetArea").style.display=isSheet?"block":"none";document.getElementById("slidesTools").style.display=isSlides?"flex":"none";document.getElementById("slidesArea").style.display=isSlides?"block":"none";document.getElementById("slidesNav").style.display=isSlides?"flex":"none";if(isSheet){lxSheetRows=lxCsvParse(raw);lxSheetRender()}else if(isSlides){lxSlides=JSON.parse(raw).slides||[];lxSlideIndex=0;lxSlideRender()}else if(filename.endsWith(".html")){document.getElementById("documentBody").innerHTML=new DOMParser().parseFromString(raw,"text/html").body.innerHTML}else{document.getElementById("documentBody").innerHTML="<p>"+lxEsc(raw).replace(/\\n/g,"<br>")+"</p>"}document.getElementById("editorStatus").textContent="Opened from your private workspace.";document.getElementById("editor").classList.add("active");document.getElementById("editor").scrollIntoView({behavior:"smooth"})};
 downloadDocument=function(){const title=safeName(document.getElementById("documentTitle").value||"LXPHERE_File");if(currentType==="sheet")return sheetExport();if(currentType==="slides")return lxDownload(JSON.stringify({slides:lxSlides},null,2),"application/json",title+".lxslides");lxDownload("<!doctype html><meta charset=utf-8>"+document.getElementById("documentBody").innerHTML,"text/html",title+".html")};
+</script>
+<script>
+/* LX Slides — professional slide editor */
+(function(){
+let theme="minimal",presentIndex=0;
+function esc(s){return String(s??"").replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]))}
+function current(){return lxSlides[lxSlideIndex]||(lxSlides[lxSlideIndex]={title:"New slide",body:"Add your content here.",notes:"",theme:"minimal"})}
+function canvasHTML(s,editable=true){return '<article class="lx-slide-canvas" data-theme="'+esc(s.theme||theme)+'"><h2 '+(editable?'contenteditable="true" id="lxSlideTitle"':'')+'>'+esc(s.title)+'</h2><p '+(editable?'contenteditable="true" id="lxSlideBody"':'')+'>'+esc(s.body).replace(/\n/g,"<br>")+'</p></article>'}
+function render(){
+const s=current();theme=s.theme||"minimal";
+$("slidesArea").innerHTML='<div class="lx-slide-workbench"><aside class="lx-slide-rail"><div class="lx-slide-rail-head"><span>SLIDES</span><span>'+lxSlides.length+'</span></div><div id="lxThumbs"></div><button class="btn secondary" style="width:100%" onclick="slideAdd()">＋ Add slide</button></aside><section class="lx-slide-main"><div class="lx-slide-top"><strong>SLIDE '+(lxSlideIndex+1)+' OF '+lxSlides.length+'</strong><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select class="lx-slide-theme" id="lxTheme"><option value="minimal">Clean white</option><option value="blue">LX blue</option><option value="midnight">Midnight</option></select><button class="btn secondary" onclick="slidePrev()">←</button><button class="btn secondary" onclick="slideNext()">→</button><button class="btn primary" onclick="slidePresent()">▶ Present</button></div></div><div id="lxCanvas">'+canvasHTML(s)+'</div><div class="lx-slide-meta"><span>Click text to edit directly</span><span>16:9 widescreen</span></div><div class="lx-slide-notes"><label for="lxNotes">SPEAKER NOTES</label><textarea id="lxNotes" placeholder="Add notes for this slide…"></textarea></div></section></div>';
+$("lxTheme").value=theme;$("lxTheme").onchange=e=>{s.theme=e.target.value;render()};
+$("lxSlideTitle").oninput=e=>{s.title=e.target.innerText;thumbs()};
+$("lxSlideBody").oninput=e=>{s.body=e.target.innerText;thumbs()};
+$("lxNotes").value=s.notes||"";$("lxNotes").oninput=e=>s.notes=e.target.value;
+thumbs();
+}
+function thumbs(){$("lxThumbs").innerHTML=lxSlides.map((s,i)=>'<button class="lx-thumb '+(i===lxSlideIndex?'active':'')+'" data-i="'+i+'"><div class="lx-thumb-canvas"><b>'+esc(s.title||"Untitled slide")+'</b><span>'+esc((s.body||"").slice(0,95))+'</span></div><span class="lx-thumb-label">'+(i+1)+' · '+esc(s.title||"Untitled")+'</span></button>').join("");$("lxThumbs").querySelectorAll("button").forEach(b=>b.onclick=()=>{lxSlideIndex=+b.dataset.i;render()})}
+lxSlideRender=render;
+slideAdd=function(){lxSlides.splice(lxSlideIndex+1,0,{title:"New slide",body:"Add your message here.",notes:"",theme:current().theme||"minimal"});lxSlideIndex++;render()};
+slideRemove=function(){if(lxSlides.length<2)return alert("A presentation needs at least one slide.");if(!confirm("Delete this slide?"))return;lxSlides.splice(lxSlideIndex,1);lxSlideIndex=Math.min(lxSlideIndex,lxSlides.length-1);render()};
+slidePrev=function(){if(lxSlideIndex>0){lxSlideIndex--;render()}};
+slideNext=function(){if(lxSlideIndex<lxSlides.length-1){lxSlideIndex++;render()}};
+slidePresent=function(){presentIndex=lxSlideIndex;let overlay=document.createElement("div");overlay.className="lx-present";overlay.id="lxPresent";overlay.innerHTML='<button class="lx-present-close" onclick="document.getElementById(\'lxPresent\').remove()">✕ Exit</button><div id="lxPresentCanvas"></div>';document.body.append(overlay);function draw(){let p=lxSlides[presentIndex];$("lxPresentCanvas").innerHTML=canvasHTML(p,false)+'<div style="color:#fff;text-align:center;margin-top:10px;font:12px Arial">'+(presentIndex+1)+' / '+lxSlides.length+' · use ← → keys</div>'}draw();overlay.onkeydown=e=>{if(e.key==="ArrowRight"&&presentIndex<lxSlides.length-1){presentIndex++;draw()}if(e.key==="ArrowLeft"&&presentIndex>0){presentIndex--;draw()}if(e.key==="Escape")overlay.remove()};overlay.tabIndex=0;overlay.focus();overlay.addEventListener("click",e=>{if(e.target===overlay){if(presentIndex<lxSlides.length-1){presentIndex++;draw()}}})};
+const oldCreate=newDocument;
+newDocument=function(type){oldCreate(type);if(type==="slides"){lxSlides=[{title:"Your presentation title",body:"Add a clear message that introduces your presentation.",notes:"",theme:"minimal"}];lxSlideIndex=0;render()}};
+const oldOpen=openDocument;
+openDocument=async function(filename){await oldOpen(filename);if(filename.endsWith(".lxslides"))render()};
+})();
 </script></body>
 </html>
