@@ -514,12 +514,12 @@ const API_FN = "lxphere-api";
 let projects = [], keys = [];
 const $ = id => document.getElementById(id);
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function callApi(action, data={}) {
+async function callApi(action, payload={}) {
   const client=window.lxphereSupabase;
   if(!client) throw new Error("Supabase client did not load.");
   const {data:{session}}=await client.auth.getSession();
   if(!session) { location.href="login.html?next=api.html"; throw new Error("Please sign in first."); }
-  const {data,error}=await client.functions.invoke(API_FN,{body:{action,...data}});
+  const {data,error}=await client.functions.invoke(API_FN,{body:{action,...payload}});
   if(error) throw new Error(error.message||"API request failed.");
   if(data?.error) throw new Error(data.error);
   return data;
