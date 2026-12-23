@@ -200,3 +200,7 @@ revoke all on function public.notify_new_support_ticket() from public,anon,authe
 drop trigger if exists support_ticket_notification on public.support_tickets;
 create trigger support_ticket_notification after insert on public.support_tickets
 for each row execute function public.notify_new_support_ticket();
+
+-- Ensure the support trigger function is not callable through the public RPC API.
+revoke all on function public.notify_new_support_ticket() from public,anon,authenticated;
+drop policy if exists "Users can create own API keys" on public.api_keys;
