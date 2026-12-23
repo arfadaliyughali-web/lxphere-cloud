@@ -35,4 +35,6 @@ async function saveFile(){if(!uid)return;let f=new Blob([JSON.stringify({html:pa
 async function openFiles(){document.getElementById("fileModal").classList.add("show");let r=await db.storage.from(bucket).list(uid+"/workspace",{limit:100,sortBy:{column:"name",order:"asc"}});let el=document.getElementById("fileList");if(r.error){el.textContent=r.error.message;return}let files=(r.data||[]).filter(x=>x.name.endsWith(".lxdoc"));el.innerHTML=files.length?files.map(x=>'<button class="fileitem" onclick="loadFile(\''+x.name.replace(/'/g,"\\'")+'\')">'+x.name+'<span>Open →</span></button>').join(""):"No saved LX Docs files yet."}
 async function loadFile(n){let r=await db.storage.from(bucket).download(uid+"/workspace/"+n);if(r.error)return alert(r.error.message);let d=JSON.parse(await r.data.text());page.innerHTML=d.html||"";setPaper(d.paper||"a4");document.getElementById("fname").value=n.replace(/\.lxdoc$/,"").replace(/_/g," ");closeFiles();countWords();dirty=false}
 function closeFiles(){document.getElementById("fileModal").classList.remove("show")}
+
+window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){event.preventDefault();saveFile();}});
 </script></body></html>
