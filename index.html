@@ -53,11 +53,17 @@ header {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 23px;
     font-weight: 800;
-    color: var(--dark);
+    text-decoration: none;
+    color: #101827;
     letter-spacing: -1px;
 }
+.logo img { width: 38px; height: 38px; display: block; object-fit: contain; }
+.logo .logo-dot { color: #1769ff; }
 
 .logo span {
     color: var(--blue);
@@ -367,8 +373,8 @@ footer p {
 
 <header>
 
-<a href="index.html" class="logo">
-LXPHERE<span>.</span>
+<a href="index.html" class="logo" aria-label="LXPHERE Cloud home">
+<img src="lxphere-logo.svg" alt="" width="38" height="38"><span class="logo-text">LXPHERE<span class="logo-dot">.</span></span>
 </a>
 
 <button class="menu" id="menuBtn">☰</button>
