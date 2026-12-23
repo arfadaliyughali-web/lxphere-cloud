@@ -204,3 +204,14 @@ for each row execute function public.notify_new_support_ticket();
 -- Ensure the support trigger function is not callable through the public RPC API.
 revoke all on function public.notify_new_support_ticket() from public,anon,authenticated;
 drop policy if exists "Users can create own API keys" on public.api_keys;
+
+
+-- Profile and API function hardening (applied to the connected project)
+alter table public.profiles add column if not exists company_logo_url text;
+create unique index if not exists profiles_username_lower_unique on public.profiles (lower(username)) where username is not null and length(trim(username)) > 0;
+update storage.buckets set file_size_limit=52428800 where id='lxphere-user-files';
+revoke all on function public.consume_api_request(uuid) from public,anon,authenticated;
+grant execute on function public.consume_api_request(uuid) to service_role;
+revoke all on function public.handle_new_user_profile() from public,anon,authenticated;
+revoke all on function public.notify_new_support_ticket() from public,anon,authenticated;
+revoke all on function public.set_profile_updated_at() from public,anon,authenticated;
