@@ -7,7 +7,7 @@ LXPHERE Cloud is an early-stage cloud platform by LXPHERE Technology. The reposi
 - register.html / login.html: Supabase email/password registration and sign-in.
 - forgot-password.html / update-password.html: Supabase password recovery flow.
 - dashboard.html: signed-in customer dashboard and profile summary.
-- Settings.html.: customer profile editing and private profile-picture upload.
+- settings.html: customer profile editing and private profile-picture upload.
 - drive.html: private user-folder file upload, listing, download and deletion.
 - workspace.html: text and CSV workspace files stored in the private Storage bucket.
 - developers.html / projects.html.: real account-owned API project management.
