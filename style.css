@@ -1,1 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
+/* LXPHERE Cloud — shared design system */
+:root{
+  color-scheme:light;
+  --lx-blue:#1769ff;
+  --lx-blue-dark:#0d4ed8;
+  --lx-ink:#101b2d;
+  --lx-text:#263449;
+  --lx-muted:#687991;
+  --lx-line:#e5ebf3;
+  --lx-surface:#ffffff;
+  --lx-canvas:#f4f7fc;
+  --lx-radius:14px;
+  --lx-shadow:0 12px 32px rgba(15,35,70,.07);
+  --lx-focus:0 0 0 3px rgba(23,105,255,.18);
+}
+html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{font-family:"DM Sans","Segoe UI",system-ui,-apple-system,sans-serif!important;color:var(--lx-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,h6{font-family:"Manrope","DM Sans","Segoe UI",sans-serif;letter-spacing:-.025em}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea,[tabindex]:not([tabindex="-1"]){-webkit-tap-highlight-color:transparent}
+a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+button{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--lx-focus)}
+input,select,textarea{border-radius:9px}
+input::placeholder,textarea::placeholder{color:#91a0b5}
+button:disabled{opacity:.58;cursor:not-allowed}
+img{max-width:100%}
+::selection{background:rgba(23,105,255,.18);color:var(--lx-ink)}
+.card,.panel,.feature-card,.service-card,.pricing-card,.stat-card,.settings-card{border-radius:var(--lx-radius)}
+.card,.panel{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.card:hover,.panel:hover{border-color:#d5e2f6}
+.btn,.primary-btn,.header-btn,.button,.action-btn{border-radius:10px;font-weight:700;letter-spacing:.005em}
+.btn:not(:disabled):hover,.primary-btn:hover,.header-btn:hover,.button:hover,.action-btn:hover{filter:brightness(.97);box-shadow:0 7px 18px rgba(23,105,255,.16);transform:translateY(-1px)}
+.secondary-btn{border-radius:10px}
+table{border-collapse:separate;border-spacing:0}
+th{font-weight:700}
+hr{border:0;border-top:1px solid var(--lx-line)}
+@media(max-width:760px){
+  html{scroll-behavior:auto}
+  body{overflow-x:hidden}
+  button,.btn,.primary-btn,.secondary-btn,.header-btn{min-height:40px}
+  input,select,textarea{max-width:100%;min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
