@@ -12,6 +12,7 @@
 @media print{.titlebar,.tabs,.ribbon,.statusbar{display:none!important}.workarea{height:auto;padding:0;overflow:visible}.docstage{display:block;padding:0}.page{box-shadow:none;margin:0;page-break-after:always}}
 </style>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace-suite.css">
 </head><body>
 <header class="titlebar"><a class="brand" href="workspace.html">LX<em>PHERE</em></a><input id="fname" class="filename" value="Untitled document"><span class="grow"></span><span id="saveStatus" class="status">Saved locally only until you save</span><button class="btn" onclick="openFiles()">Open</button><button class="btn primary" onclick="saveFile()">☁ Save</button></header>
 <nav class="tabs"><button class="active">File</button><button class="active">Home</button><button onclick="document.getElementById('insertTools').scrollIntoView()">Insert</button><button onclick="window.print()">Layout / Print</button><button onclick="window.print()">Review</button><button onclick="window.print()">View</button></nav>
@@ -20,7 +21,7 @@
 <div class="statusbar"><span>Page 1 of 1 · English (Nigeria)</span><span id="wordCount">0 words</span><span>Print layout · A4</span></div><div id="fileModal" class="modalback" onclick="if(event.target===this)closeFiles()"><div class="modal"><div style="display:flex;align-items:center;justify-content:space-between"><h2>Open from LXPHERE Cloud</h2><button class="btn" onclick="closeFiles()">Close</button></div><div id="fileList">Loading your files…</div></div></div>
 <script>
 const db=window.lxphereSupabase,bucket="lxphere-user-files";let uid=null,dirty=false;
-(async()=>{let r=await db.auth.getUser();if(r.error||!r.data.user){location.href="login.html";return}uid=r.data.user.id;countWords()})();
+(async()=>{let r=await db.auth.getUser();if(r.error||!r.data.user){location.href="login.html";return}uid=r.data.user.id;countWords();const pending=sessionStorage.getItem("lxphere_open_file");if(pending&&pending.endsWith(".lxdoc")){sessionStorage.removeItem("lxphere_open_file");loadFile(pending)}})();
 const page=document.getElementById("page");function cmd(c,v){page.focus();document.execCommand(c,false,v);dirty=true;countWords()}
 page.addEventListener("input",()=>{dirty=true;countWords();document.getElementById("saveStatus").textContent="Unsaved changes"});
 function countWords(){let n=(page.innerText.trim().match(/\S+/g)||[]).length;document.getElementById("wordCount").textContent=n+" words"}
