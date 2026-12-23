@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<meta name="description" content="Explore the LXPHERE Compute roadmap and request early access.">
+<title>LX Compute | LXPHERE Cloud</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#07152f;--blue:#1769ff;--ink:#1d2b43;--muted:#6b7b92;--line:#e5ebf4}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--ink);font:15px/1.65 Arial,sans-serif}
+a{text-decoration:none;color:inherit}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:var(--navy)}.brand img{width:38px;height:38px;object-fit:contain}
+nav{display:flex;gap:20px;align-items:center;font-size:13px;font-weight:700}.btn{border:0;background:var(--blue);color:#fff;padding:12px 17px;border-radius:10px;font-weight:700;cursor:pointer}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}.hero{padding:76px 0 44px;background:radial-gradient(ellipse at 50% 0,#dceaff,transparent 65%)}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--blue)}h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-2px;color:var(--navy);max-width:760px;margin:15px 0}
+.lead{max-width:720px;color:var(--muted);font-size:17px}.notice{margin:25px 0;padding:16px 18px;background:#fff8e8;border:1px solid #efd99f;border-radius:12px;color:#674b0b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}.card h2{font-size:17px;color:var(--navy);margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0}
+.panel{margin:30px 0 65px}.panel h2{margin-top:0;color:var(--navy)}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dbe3ef;border-radius:9px;font:inherit}.field textarea{min-height:115px}
+.status{min-height:22px;color:var(--muted);font-size:13px}.btn:disabled{opacity:.6;cursor:wait}
+footer{padding:24px 6%;background:white;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){.top{padding:0 16px}nav a:not(.btn){display:none}.grid{grid-template-columns:1fr}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="lxphere-logo.png" alt="LXPHERE logo">LXPHERE Cloud</a><nav><a href="services.html">All services</a><a href="developers.html">Developers</a><a class="btn" href="dashboard.html">Dashboard</a></nav></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">COMPUTE · ROADMAP AND EARLY ACCESS</div><h1>Build and run applications on LX Compute.</h1><p class="lead">LX Compute is the planned compute and application-hosting service within LXPHERE Cloud. The control-plane experience is being designed before we connect real infrastructure partners.</p>
+<div class="notice"><strong>Honest availability:</strong> Virtual machines, containers, application deployments and serverless execution are not available yet. This page does not create a server, deploy code or charge you. Your form below only sends an early-access request to LXPHERE Support.</div></div></section>
+<div class="wrap">
+<section class="grid">
+<article class="card"><h2>Application hosting</h2><p>Planned managed hosting for websites and backend applications, with deployment history and rollback.</p></article>
+<article class="card"><h2>Containers</h2><p>Planned isolated container workloads, resource limits, environment variables and service health checks.</p></article>
+<article class="card"><h2>Virtual machines</h2><p>Future virtual servers with region selection, images, networking, monitoring and lifecycle controls.</p></article>
+</section>
+<section class="panel" id="request"><h2>Request LX Compute early access</h2><p class="muted">Sign in first. Tell us what you want to build so the team can understand demand. Submission is not a promise of availability.</p>
+<form id="requestForm"><div class="field"><label for="email">Account email</label><input id="email" type="email" readonly required></div>
+<div class="field"><label for="usecase">What do you need?</label><select id="usecase" required><option value="">Choose a workload</option><option>Host a website</option><option>Host an API or backend</option><option>Run a container</option><option>Virtual machine</option><option>Development or test environment</option><option>Other compute workload</option></select></div>
+<div class="field"><label for="region">Preferred region (optional)</label><input id="region" maxlength="100" placeholder="e.g. Africa / Europe / no preference"></div>
+<div class="field"><label for="details">Tell us about your project</label><textarea id="details" minlength="10" maxlength="3000" required placeholder="What are you planning to run? Include approximate resource needs if you know them."></textarea></div>
+<button class="btn" id="submit" type="submit">Send early-access request</button><p class="status" id="status" role="status" aria-live="polite"></p></form>
+</section></div></main>
+<footer>© 2026 LXPHERE Technology. LX Compute is in development.</footer>
+<script>
+(function(){
+ const sb=window.lxphereSupabase, form=document.getElementById("requestForm"), status=document.getElementById("status"), submit=document.getElementById("submit");
+ function say(message,bad){status.textContent=message;status.style.color=bad?"#b42318":"#187747";}
+ async function init(){if(!sb){say("Account service did not load. Refresh and try again.",true);return;}const {data:{user},error}=await sb.auth.getUser();if(error||!user){say("Please sign in to request early access. Redirecting…",true);setTimeout(()=>location.href="login.html?redirect=compute.html",900);return;}document.getElementById("email").value=user.email||"";}
+ form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;say("Sending request…");try{const {data:{user},error:authError}=await sb.auth.getUser();if(authError||!user)throw new Error("Your session has expired. Please sign in again.");const workload=document.getElementById("usecase").value;const region=document.getElementById("region").value.trim();const details=document.getElementById("details").value.trim();const message="Workload: "+workload+"\nPreferred region: "+(region||"No preference")+"\nProject details: "+details+"\n\nThis is an early-access enquiry only; no compute resource was provisioned.";const {error}=await sb.from("support_tickets").insert({user_id:user.id,email:user.email,category:"Compute Early Access",subject:"LX Compute early-access request",message});if(error)throw error;form.reset();document.getElementById("email").value=user.email||"";say("Request submitted. It is recorded in your LXPHERE Support Centre. No server has been created.");}catch(err){say(err.message||"Unable to submit the request.",true);}finally{submit.disabled=false;}});
+ init();
+})();
+</script>
+</body></html>
