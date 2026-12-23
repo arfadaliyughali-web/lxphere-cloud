@@ -68,3 +68,23 @@ create policy "Users can view own API usage" on public.api_usage_events
  for select to authenticated using ((select auth.uid()) = user_id);
 revoke all on public.api_usage_events from anon, authenticated;
 grant select on public.api_usage_events to authenticated;
+
+-- Customer support requests with per-account isolation
+create table if not exists public.support_tickets (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ email text not null,
+ category text not null check (char_length(category) between 2 and 60),
+ subject text not null check (char_length(subject) between 3 and 120),
+ message text not null check (char_length(message) between 10 and 4000),
+ status text not null default 'open' check (status in ('open','in_progress','resolved','closed')),
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now()
+);
+create index if not exists support_tickets_user_created_idx on public.support_tickets(user_id,created_at desc);
+alter table public.support_tickets enable row level security;
+drop policy if exists "Customers can view their own support tickets" on public.support_tickets;
+create policy "Customers can view their own support tickets" on public.support_tickets for select to authenticated using ((select auth.uid())=user_id);
+drop policy if exists "Customers can create their own support tickets" on public.support_tickets;
+create policy "Customers can create their own support tickets" on public.support_tickets for insert to authenticated with check ((select auth.uid())=user_id);
+grant select,insert on public.support_tickets to authenticated;
