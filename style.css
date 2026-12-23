@@ -1,47 +1,172 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
-/* LXPHERE Cloud — shared design system */
+/* LXPHERE CLOUD — GLOBAL DESIGN SYSTEM V2 */
 :root{
   color-scheme:light;
   --lx-blue:#1769ff;
-  --lx-blue-dark:#0d4ed8;
-  --lx-ink:#101b2d;
+  --lx-blue-dark:#0847c5;
+  --lx-ink:#08172f;
   --lx-text:#263449;
   --lx-muted:#687991;
   --lx-line:#e5ebf3;
-  --lx-surface:#ffffff;
+  --lx-surface:#fff;
   --lx-canvas:#f4f7fc;
-  --lx-radius:14px;
-  --lx-shadow:0 12px 32px rgba(15,35,70,.07);
-  --lx-focus:0 0 0 3px rgba(23,105,255,.18);
+  --lx-radius:18px;
+  --lx-shadow:0 20px 60px rgba(15,35,70,.09);
+  --lx-focus:0 0 0 4px rgba(23,105,255,.16);
 }
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 body{font-family:"DM Sans","Segoe UI",system-ui,-apple-system,sans-serif!important;color:var(--lx-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,h4,h5,h6{font-family:"Manrope","DM Sans","Segoe UI",sans-serif;letter-spacing:-.025em}
+h1,h2,h3,h4,h5,h6{font-family:"Manrope","DM Sans","Segoe UI",sans-serif;letter-spacing:-.035em}
 button,input,select,textarea{font:inherit}
 button,a,input,select,textarea,[tabindex]:not([tabindex="-1"]){-webkit-tap-highlight-color:transparent}
-a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
-button{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--lx-focus)}
-input,select,textarea{border-radius:9px}
+a{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease}
+button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--lx-focus)}
+input,select,textarea{border-radius:11px}
 input::placeholder,textarea::placeholder{color:#91a0b5}
 button:disabled{opacity:.58;cursor:not-allowed}
 img{max-width:100%}
 ::selection{background:rgba(23,105,255,.18);color:var(--lx-ink)}
-.card,.panel,.feature-card,.service-card,.pricing-card,.stat-card,.settings-card{border-radius:var(--lx-radius)}
-.card,.panel{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-.card:hover,.panel:hover{border-color:#d5e2f6}
-.btn,.primary-btn,.header-btn,.button,.action-btn{border-radius:10px;font-weight:700;letter-spacing:.005em}
-.btn:not(:disabled):hover,.primary-btn:hover,.header-btn:hover,.button:hover,.action-btn:hover{filter:brightness(.97);box-shadow:0 7px 18px rgba(23,105,255,.16);transform:translateY(-1px)}
-.secondary-btn{border-radius:10px}
-table{border-collapse:separate;border-spacing:0}
-th{font-weight:700}
-hr{border:0;border-top:1px solid var(--lx-line)}
-@media(max-width:760px){
-  html{scroll-behavior:auto}
-  body{overflow-x:hidden}
-  button,.btn,.primary-btn,.secondary-btn,.header-btn{min-height:40px}
-  input,select,textarea{max-width:100%;min-height:42px}
+
+/* Landing page */
+body>header{
+  height:78px!important;padding:0 clamp(20px,6vw,100px)!important;
+  background:rgba(255,255,255,.9)!important;backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(222,231,244,.8)!important;
+  box-shadow:0 5px 24px rgba(18,42,82,.035);
+}
+.logo{gap:11px!important;font-family:"Manrope",sans-serif!important;font-weight:800!important;letter-spacing:-1.2px!important}
+.logo img{width:40px!important;height:40px!important}
+nav{gap:clamp(14px,2vw,28px)!important}
+nav a{font-size:13px!important;font-weight:700!important}
+nav a:not(.header-btn):hover{color:var(--lx-blue)!important}
+.header-btn,.primary-btn,.signin-btn,.create-btn{
+  background:linear-gradient(135deg,#2878ff,#0752dc)!important;
+  color:#fff!important;border:0!important;border-radius:11px!important;
+  box-shadow:0 9px 22px rgba(23,105,255,.19);
+}
+.header-btn{padding:12px 20px!important}
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 25px!important;border-radius:12px!important}
+.primary-btn:hover,.header-btn:hover,.signin-btn:hover,.create-btn:hover{transform:translateY(-2px);box-shadow:0 13px 27px rgba(23,105,255,.25)!important}
+.secondary-btn{background:rgba(255,255,255,.82)!important;border:1px solid #dbe5f3!important}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(90px,11vw,150px) 8% clamp(95px,10vw,135px)!important;
+  background:radial-gradient(ellipse at 50% 4%,rgba(69,137,255,.19),transparent 48%),linear-gradient(180deg,#f7faff 0%,#fff 84%)!important;
+}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(23,105,255,.09);border-radius:50%;pointer-events:none}
+.hero:before{width:560px;height:560px;left:-390px;top:10px}
+.hero:after{width:700px;height:700px;right:-510px;top:-180px}
+.badge{padding:9px 17px!important;border:1px solid #dce8ff;background:#fff!important;box-shadow:0 5px 18px rgba(29,83,160,.06);letter-spacing:.08em}
+.hero h1{max-width:1000px!important;font-size:clamp(42px,7.2vw,86px)!important;line-height:1.08!important;letter-spacing:-.065em!important}
+.hero h1 span{background:linear-gradient(100deg,#1769ff 5%,#4c8dff 55%,#0b4bc7);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hero p{font-size:clamp(16px,1.5vw,19px)!important;line-height:1.8!important;max-width:690px!important}
+.section{padding:clamp(68px,8vw,105px) 8%!important}
+.section-heading{margin-bottom:48px!important}
+.section-heading h2,.ecosystem h2,.cta h2{font-size:clamp(29px,4vw,43px)!important;letter-spacing:-.05em!important}
+.services{background:linear-gradient(180deg,#f5f8ff,#f8faff)!important}
+.grid{gap:22px!important}
+.card{border:1px solid #e5ebf4!important;border-radius:18px!important;padding:30px!important;box-shadow:0 8px 28px rgba(17,43,84,.035);background:rgba(255,255,255,.94)!important}
+.card:hover{transform:translateY(-6px)!important;border-color:#b8d0ff!important;box-shadow:0 18px 42px rgba(25,70,140,.09)!important}
+.icon{width:52px!important;height:52px!important;border-radius:15px!important;background:linear-gradient(145deg,#edf4ff,#e4edff)!important;font-size:24px!important}
+.card h3{font-size:19px!important;letter-spacing:-.025em}
+.card p{line-height:1.75!important}
+.service-state{font-size:10px!important;letter-spacing:.06em!important;border:1px solid #d6f1e1}
+.service-state.planned{border-color:#f4e3bd}
+.ecosystem{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -20%,#234a85 0%,#0b1b36 60%)!important;padding:90px 8%!important}
+.ecosystem h2{color:#fff!important}
+.products span{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.17)!important;border-radius:11px!important;padding:13px 21px!important}
+.cta{background:radial-gradient(ellipse at 50% 0%,#dceaff,#f2f6ff 75%)!important;padding:90px 8%!important}
+footer{padding:32px 8%!important;background:#fff!important}
+footer .logo{font-size:21px!important}
+
+/* Login and registration — visual-only treatment; form behaviour is untouched */
+body:has(#loginForm),body:has(#registerForm){
+  min-height:100vh;background:
+  radial-gradient(ellipse at 8% 15%,rgba(55,124,255,.13),transparent 32%),
+  radial-gradient(ellipse at 92% 85%,rgba(64,145,255,.12),transparent 30%),
+  linear-gradient(135deg,#f4f8ff,#eef4ff 55%,#f8fbff)!important;
+}
+body:has(#loginForm)>header,body:has(#registerForm)>header{
+  height:78px!important;padding:0 clamp(20px,7vw,110px)!important;
+  background:rgba(255,255,255,.88)!important;backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(220,230,245,.85)!important;
+}
+body:has(#loginForm) main,body:has(#registerForm) main{
+  position:relative;flex:1;align-items:center!important;padding:clamp(35px,6vw,75px) 20px!important;
+}
+body:has(#loginForm) .login-container{max-width:470px!important}
+body:has(#registerForm) .container{max-width:560px!important}
+body:has(#loginForm) .login-card,body:has(#registerForm) .card{
+  position:relative;overflow:hidden;background:rgba(255,255,255,.97)!important;
+  border:1px solid rgba(218,228,243,.95)!important;border-radius:24px!important;
+  padding:clamp(27px,4vw,43px)!important;
+  box-shadow:0 25px 75px rgba(20,53,105,.11)!important;
+}
+body:has(#loginForm) .login-card:before,body:has(#registerForm) .card:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#1769ff,#72a7ff,#1769ff);
+}
+body:has(#loginForm) .cloud-icon,body:has(#registerForm) .icon{
+  width:58px!important;height:58px!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#eaf2ff,#dce9ff)!important;
+  box-shadow:inset 0 0 0 1px rgba(23,105,255,.06);
+}
+body:has(#loginForm) h1,body:has(#registerForm) h1{font-size:clamp(27px,4vw,34px)!important;letter-spacing:-.055em!important}
+body:has(#loginForm) .subtitle,body:has(#registerForm) .subtitle{line-height:1.75!important;font-size:14px!important}
+body:has(#loginForm) label,body:has(#registerForm) label{color:#263449;font-size:13px!important}
+body:has(#loginForm) input:not([type=checkbox]),body:has(#registerForm) input:not([type=checkbox]):not([type=radio]){
+  height:52px!important;border:1px solid #dce5f1!important;border-radius:11px!important;
+  background:#fbfdff!important;padding:0 15px!important;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+body:has(#loginForm) input:focus,body:has(#registerForm) input:focus{
+  border-color:#6b9fff!important;background:#fff!important;box-shadow:0 0 0 4px rgba(23,105,255,.11)!important;
+}
+body:has(#loginForm) .input-group,body:has(#registerForm) .field{margin-bottom:20px!important}
+body:has(#loginForm) .signin-btn,body:has(#registerForm) .create-btn{
+  height:53px!important;border-radius:11px!important;font-size:14px!important;margin-top:8px;
+}
+body:has(#registerForm) .account-types{gap:11px!important}
+body:has(#registerForm) .account-option{
+  border:1px solid #dce5f1!important;border-radius:13px!important;background:#fbfdff!important;
+  padding:16px 8px!important;transition:all .2s ease!important;
+}
+body:has(#registerForm) .account-option.selected{
+  border:1.5px solid #1769ff!important;background:#f0f5ff!important;
+  box-shadow:0 0 0 3px rgba(23,105,255,.07);
+}
+body:has(#registerForm) .account-option .symbol{color:#1769ff}
+body:has(#registerForm) .terms{align-items:flex-start!important}
+body:has(#registerForm) .terms input{width:17px!important;height:17px!important;min-height:17px!important}
+body:has(#loginForm) .register,body:has(#registerForm) .signin{font-size:13px!important;margin-top:23px!important}
+body:has(#loginForm) .divider{border-color:#edf1f7!important}
+body:has(#loginForm) .security{font-size:12px!important}
+body:has(#loginForm) footer,body:has(#registerForm) footer{
+  background:transparent!important;border:0!important;padding:22px!important;
+}
+.message{border-radius:11px!important;padding:13px 15px!important}
+.forgot,.register a,.signin a{font-weight:700!important}
+
+/* Accessibility, small screens and reduced-motion preferences */
+@media(max-width:850px){
+  body>header{padding:0 22px!important}
+  nav{top:78px!important;left:0!important;width:100%!important;padding:22px!important;
+    background:rgba(255,255,255,.98)!important;box-shadow:0 18px 28px rgba(20,40,80,.08)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr!important}
+  .hero{padding:82px 22px 90px!important}
+  .hero h1{letter-spacing:-.055em!important}
+  .section{padding:68px 22px!important}
+  .card{padding:25px!important}
+  body:has(#loginForm) .login-card,body:has(#registerForm) .card{padding:28px 21px!important}
+  body:has(#registerForm) .account-types{gap:6px!important}
+  body:has(#registerForm) .account-option{padding:13px 4px!important}
+  body:has(#registerForm) .account-option strong{font-size:11px!important}
+  .footer-content{align-items:flex-start!important;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
