@@ -353,7 +353,7 @@ footer {
         <a href="notifications.html">Notifications</a>
         <a href="billing.html">Billing</a>
         <a href="support.html">Support</a>
-        <a href="settings.html">Settings</a>
+        <a href="Settings.html">Settings</a>
     </nav>
 
 </aside>
@@ -480,38 +480,14 @@ footer {
 <div class="panel">
 
     <p style="font-size:13px;color:#64748b;margin-bottom:10px">
-        API management and key validation are served by the authenticated LXPHERE Edge Function. Product-specific REST routes will be added as each cloud service is released.
+        Live API gateway: <code>https://biidnhrdkyetgpdcohfd.supabase.co/functions/v1/lxphere-api</code>.
+        Management actions require a signed-in LXPHERE Cloud user. External API calls use the issued key.
     </p>
-
-    <div class="endpoint">
-        <span class="method">GET</span>
-        <code>/api/v1/projects</code>
-        <span style="font-size:12px;color:#64748b">List projects</span>
-    </div>
-
-    <div class="endpoint">
-        <span class="method">GET</span>
-        <code>/api/v1/users</code>
-        <span style="font-size:12px;color:#64748b">User information</span>
-    </div>
-
-    <div class="endpoint">
-        <span class="method post">POST</span>
-        <code>/api/v1/auth/login</code>
-        <span style="font-size:12px;color:#64748b">Authentication</span>
-    </div>
-
-    <div class="endpoint">
-        <span class="method">GET</span>
-        <code>/api/v1/storage</code>
-        <span style="font-size:12px;color:#64748b">Cloud storage</span>
-    </div>
-
-    <div class="endpoint">
-        <span class="method post">POST</span>
-        <code>/api/v1/ai</code>
-        <span style="font-size:12px;color:#64748b">AI services</span>
-    </div>
+    <div class="endpoint"><span class="method post">POST</span><code>/functions/v1/lxphere-api · create_project</code><span style="font-size:12px;color:#64748b">Create a customer-owned API project</span></div>
+    <div class="endpoint"><span class="method post">POST</span><code>/functions/v1/lxphere-api · create_key</code><span style="font-size:12px;color:#64748b">Issue a one-time secret API key</span></div>
+    <div class="endpoint"><span class="method post">POST</span><code>/functions/v1/lxphere-api · list_projects / list_keys</code><span style="font-size:12px;color:#64748b">List your own projects and keys</span></div>
+    <div class="endpoint"><span class="method post">POST</span><code>/functions/v1/lxphere-api · revoke_key</code><span style="font-size:12px;color:#64748b">Revoke an active key</span></div>
+    <div class="endpoint"><span class="method post">POST</span><code>/functions/v1/lxphere-api · validate_key</code><span style="font-size:12px;color:#64748b">Validate x-lxphere-key header</span></div>
 
 </div>
 
