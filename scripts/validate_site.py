@@ -43,11 +43,11 @@ for page in ROOT.rglob("*.html"):
     try:
         source = page.read_text(encoding="utf-8")
         checker.feed(source)
-        if not re.search(r"<title\\b[^>]*>.*?</title>", source, re.I | re.S):
+        if not re.search(r"<title\b[^>]*>.*?</title>", source, re.I | re.S):
             errors.append(f"{page.relative_to(ROOT)}: missing document title")
-        if not re.search(r'<meta\\s+name=["\\']viewport["\\']', source, re.I):
+        if not re.search(r'<meta\s+name=["\']viewport["\']', source, re.I):
             errors.append(f"{page.relative_to(ROOT)}: missing responsive viewport metadata")
-        if not re.search(r'<link[^>]+href=["\\']style\\.css["\\']', source, re.I):
+        if not re.search(r'<link[^>]+href=["\']style\.css["\']', source, re.I):
             errors.append(f"{page.relative_to(ROOT)}: shared design system stylesheet is not linked")
     except Exception as exc:
         errors.append(f"{page.relative_to(ROOT)}: HTML parse/read error: {exc}")
