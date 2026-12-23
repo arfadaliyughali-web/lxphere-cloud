@@ -567,17 +567,7 @@ placeholder="Search documents..."
 
 </section>
 
-<section class="panel">
-<h2 style="font-size:14px;margin-bottom:12px">
-Your LXPHERE Workspace
-</h2>
 
-<p style="font-size:12px;color:#718096;line-height:1.8">
-Your workspace uses LXPHERE Cloud storage to save documents
-under your own account. Documents are private according to
-your Supabase Storage access policies.
-</p>
-</section>
 
 </div>
 
@@ -782,9 +772,10 @@ function renderDocuments(){
 const query =
 $("searchInput").value.toLowerCase();
 
-const filtered = documents.filter(file =>
+const matching = documents.filter(file =>
 file.name.toLowerCase().includes(query)
 );
+const filtered = query ? matching : matching.slice(0,6);
 
 if(!filtered.length){
 
