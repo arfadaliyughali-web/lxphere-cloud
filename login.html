@@ -228,87 +228,40 @@ Don't have an account?
 <a href="register.html">Create an account</a>
 </div></div></main><footer>
 © 2026 LXPHERE Technology. All rights reserved.
-</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-
-const SUPABASE_URL = "https://biidnhrdkyetgpdcohfd.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_8DAGnSzknXfx3fzL-no5Ew_kr8uBwHx";
-
-const client = supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-function showMessage(text, type) {
-    const box = document.getElementById("message");
-    box.textContent = text;
-    box.className = "message " + type;
-}
-
-// Check whether the user already has a session.
-
-async function checkSession() {
-    const { data, error } = await client.auth.getSession();
-
-    if (!error && data.session) {
-        window.location.replace("dashboard.html");
-    }
-}
-
-checkSession();
-
-// LOGIN
-
-document.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const button = document.getElementById("loginBtn");
-
-    const email = document.getElementById("email").value.trim();
-
-    const password = document.getElementById("password").value;
-
-    button.disabled = true;
-    button.textContent = "Signing in...";
-
-    try {
-
-        const { data, error } =
-        await client.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) throw error;
-
-        if (!data.session) {
-            throw new Error("Unable to create your login session.");
-        }
-
-        showMessage(
-            "Welcome to LXPHERE Cloud! Redirecting...",
-            "success"
-        );
-
-        setTimeout(() => {
-            window.location.replace("dashboard.html");
-        }, 1200);
-
-    } catch(error) {
-
-        showMessage(
-            error.message || "Login failed. Please try again.",
-            "error"
-        );
-
-        button.disabled = false;
-        button.textContent = "Sign In";
-
-    }
-
+</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+"use strict";
+const client=window.lxphereSupabase;
+const form=document.getElementById("loginForm");
+const button=document.getElementById("loginBtn");
+const message=document.getElementById("message");
+function showMessage(text,type){message.textContent=text;message.className="message "+type;}
+if(!client){showMessage("The sign-in service could not load. Refresh the page and try again.","error");button.disabled=true;}
+else{
+(async()=>{
+ const {data,error}=await client.auth.getSession();
+ if(error){console.error(error);return;}
+ if(data.session) location.replace("dashboard.html");
+})();
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ button.disabled=true;button.textContent="Signing in…";
+ try{
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(!data.session)throw new Error("A login session was not created. Check whether email confirmation is required.");
+  showMessage("Signed in successfully. Opening your cloud…","success");
+  location.replace("dashboard.html");
+ }catch(error){
+  console.error("LXPHERE sign-in:",error);
+  showMessage(error.message||"Sign-in failed. Please try again.","error");
+  button.disabled=false;button.textContent="Sign In";
+ }
 });
-
-</script></body>
-</html>
+}
+const params=new URLSearchParams(location.search);
+if(params.has("verified"))showMessage("Email confirmation link processed. You can now sign in.","success");
+</script></body></html>
