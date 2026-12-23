@@ -16,6 +16,8 @@ POST JSON body actions:
 - list_projects / create_project — signed-in customer's API projects.
 - list_keys / create_key / revoke_key — signed-in customer's API credentials.
 - list_usage — signed-in customer's recent API validation events.
+- create_share, list_shares, revoke_share — owner-controlled expiring file-sharing links.
+- resolve_share — public bearer-link resolution that returns a five-minute signed file URL.
 - validate_key — validate the x-lxphere-key header for an issued key.
 
 ## API-key validation example
