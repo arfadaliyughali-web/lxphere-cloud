@@ -1,7 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-import subprocess, tempfile, sys
+import subprocess, tempfile, sys, re
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -41,7 +41,14 @@ for page in ROOT.rglob("*.html"):
         continue
     checker = Checker(page)
     try:
-        checker.feed(page.read_text(encoding="utf-8"))
+        source = page.read_text(encoding="utf-8")
+        checker.feed(source)
+        if not re.search(r"<title\\b[^>]*>.*?</title>", source, re.I | re.S):
+            errors.append(f"{page.relative_to(ROOT)}: missing document title")
+        if not re.search(r'<meta\\s+name=["\\']viewport["\\']', source, re.I):
+            errors.append(f"{page.relative_to(ROOT)}: missing responsive viewport metadata")
+        if not re.search(r'<link[^>]+href=["\\']style\\.css["\\']', source, re.I):
+            errors.append(f"{page.relative_to(ROOT)}: shared design system stylesheet is not linked")
     except Exception as exc:
         errors.append(f"{page.relative_to(ROOT)}: HTML parse/read error: {exc}")
         continue
@@ -52,6 +59,9 @@ for page in ROOT.rglob("*.html"):
             result = subprocess.run(["node", "--check", temp.name], capture_output=True, text=True)
         if result.returncode:
             errors.append(f"{page.relative_to(ROOT)} inline script {index}: {result.stderr.strip()}")
+
+if not (ROOT / "style.css").is_file() or (ROOT / "style.css").stat().st_size < 100:
+    errors.append("style.css: shared design system is missing or unexpectedly empty")
 
 if errors:
     print("\n".join(errors))
