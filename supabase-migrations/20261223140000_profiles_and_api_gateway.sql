@@ -144,3 +144,59 @@ revoke all on public.api_usage_events from anon,authenticated;
 grant select on public.api_usage_events to authenticated;
 revoke all on public.support_tickets from anon,authenticated;
 grant select,insert on public.support_tickets to authenticated;
+
+-- Secure expiring file-sharing links
+create table if not exists public.shared_links (
+ id uuid primary key default gen_random_uuid(),
+ owner_id uuid not null references auth.users(id) on delete cascade,
+ file_path text not null,
+ recipient_email text,
+ permission text not null default 'download' check (permission in ('view','download')),
+ token_hash text not null unique,
+ expires_at timestamptz not null default (now()+interval '7 days'),
+ revoked_at timestamptz,
+ created_at timestamptz not null default now()
+);
+create index if not exists shared_links_owner_created_idx on public.shared_links(owner_id,created_at desc);
+create index if not exists shared_links_token_hash_idx on public.shared_links(token_hash);
+alter table public.shared_links enable row level security;
+drop policy if exists "Users can view own shared links" on public.shared_links;
+create policy "Users can view own shared links" on public.shared_links for select to authenticated using ((select auth.uid())=owner_id);
+drop policy if exists "Users can revoke own shared links" on public.shared_links;
+create policy "Users can revoke own shared links" on public.shared_links for update to authenticated using ((select auth.uid())=owner_id) with check ((select auth.uid())=owner_id);
+revoke all on public.shared_links from anon,authenticated;
+grant select on public.shared_links to authenticated;
+grant update(revoked_at) on public.shared_links to authenticated;
+
+-- Account notifications and support-ticket event notifications
+create table if not exists public.user_notifications (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ title text not null,
+ body text not null,
+ category text not null default 'account' check (category in ('account','security','developer','support','system')),
+ read_at timestamptz,
+ created_at timestamptz not null default now()
+);
+create index if not exists user_notifications_user_created_idx on public.user_notifications(user_id,created_at desc);
+alter table public.user_notifications enable row level security;
+drop policy if exists "Users can read own notifications" on public.user_notifications;
+create policy "Users can read own notifications" on public.user_notifications for select to authenticated using ((select auth.uid())=user_id);
+drop policy if exists "Users can mark own notifications read" on public.user_notifications;
+create policy "Users can mark own notifications read" on public.user_notifications for update to authenticated using ((select auth.uid())=user_id) with check ((select auth.uid())=user_id);
+revoke all on public.user_notifications from anon,authenticated;
+grant select on public.user_notifications to authenticated;
+grant update(read_at) on public.user_notifications to authenticated;
+
+create or replace function public.notify_new_support_ticket()
+returns trigger language plpgsql security definer set search_path=public
+as $$
+begin
+ insert into public.user_notifications(user_id,title,body,category)
+ values(new.user_id,'Support request received','Your support request "'||new.subject||'" was submitted successfully.','support');
+ return new;
+end; $$;
+revoke all on function public.notify_new_support_ticket() from public,anon,authenticated;
+drop trigger if exists support_ticket_notification on public.support_tickets;
+create trigger support_ticket_notification after insert on public.support_tickets
+for each row execute function public.notify_new_support_ticket();
