@@ -50,3 +50,16 @@ The Database page checks the shared LXPHERE core database. It does not provision
 ## Deployment
 
 GitHub Pages publishes from main. Supabase Edge Functions and database migrations are deployed separately from the static site. After a commit, allow GitHub Pages time to publish and test each workflow using separate customer accounts.
+
+## Productivity workspace
+
+The authenticated Workspace home links to four separate browser-based productivity tools:
+
+- LX Docs: rich-text editing, page-size presets, tables, links, page breaks, cloud save/open, print and PDF through the browser.
+- LX Sheets: editable grid, formula bar, basic arithmetic, SUM/AVERAGE/COUNT/MIN/MAX, cell references, CSV import/export, formatting, cloud save/open, and keyboard cell navigation.
+- LX Slides: widescreen slide canvas, slide thumbnails, layouts, themes, speaker notes, slide ordering, presentation mode, and cloud save/open.
+- LX Notes: rich-text notes, page settings, word count, tables, links, print and cloud save/open.
+
+Saved workspace files use the private user's UUID folder in the lxphere-user-files bucket. The Workspace recent-files list routes each native file type back to its matching editor. Ctrl/Cmd+S saves from the productivity editors.
+
+The productivity apps are original browser-based tools and are not yet replacements for the complete Microsoft Office feature set. Native DOCX/XLSX/PPTX round-trip compatibility, advanced formula coverage, multi-sheet workbooks, collaborative editing, and native desktop applications remain future engineering work.
