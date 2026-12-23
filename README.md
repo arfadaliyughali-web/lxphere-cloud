@@ -77,3 +77,10 @@ The productivity apps are original browser-based tools and are not yet replaceme
 - The Edge Function checks the trusted Supabase Auth `app_metadata.lxphere_role` claim for the exact value `cloud_admin`. User-editable profile metadata is not used for authorization.
 - Administrators can move a new request to `awaiting_provider` or close it. This review action does not provision infrastructure and cannot mark a resource active.
 - No administrator is automatically assigned by this code. The project owner must explicitly assign the trusted app-metadata role to the intended operator account in Supabase Auth before the console can be used.
+
+
+## DigitalOcean provider connection (prepared)
+- API gateway v14 includes the administrator-only `admin_provider_status` action.
+- The action checks whether the server-side Edge Function secret `DIGITALOCEAN_API_TOKEN` is configured and reports only a boolean. The token is never returned to the browser.
+- No provider credential was available during this setup, so the DigitalOcean account is not authenticated yet.
+- No paid infrastructure is created by this readiness check. Provisioning must remain disabled until the owner configures credentials, sets spending/quota limits and explicitly authorises a resource creation workflow.
