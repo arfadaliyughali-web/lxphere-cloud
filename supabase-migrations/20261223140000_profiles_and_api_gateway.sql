@@ -88,3 +88,28 @@ create policy "Customers can view their own support tickets" on public.support_t
 drop policy if exists "Customers can create their own support tickets" on public.support_tickets;
 create policy "Customers can create their own support tickets" on public.support_tickets for insert to authenticated with check ((select auth.uid())=user_id);
 grant select,insert on public.support_tickets to authenticated;
+
+-- Atomic API-key rate limiting; called only by the Edge Function service role.
+create or replace function public.consume_api_request(p_api_key_id uuid)
+returns table(allowed boolean, used integer, rate_limit integer)
+language plpgsql security definer set search_path = public
+as $$
+declare v_limit integer; v_project uuid; v_user uuid; v_used integer;
+begin
+ select k.rate_limit_per_minute,k.project_id,k.user_id into v_limit,v_project,v_user
+ from public.api_keys k where k.id=p_api_key_id and k.revoked_at is null for update;
+ if not found then return query select false,0,0; return; end if;
+ select count(*)::integer into v_used from public.api_usage_events e
+ where e.api_key_id=p_api_key_id and e.created_at>=now()-interval '1 minute';
+ if v_used>=v_limit then
+  insert into public.api_usage_events(api_key_id,project_id,user_id,action,status_code)
+  values(p_api_key_id,v_project,v_user,'validate_key',429);
+  return query select false,v_used,v_limit; return;
+ end if;
+ insert into public.api_usage_events(api_key_id,project_id,user_id,action,status_code)
+ values(p_api_key_id,v_project,v_user,'validate_key',200);
+ update public.api_keys set last_used_at=now() where id=p_api_key_id;
+ return query select true,v_used+1,v_limit;
+end; $$;
+revoke all on function public.consume_api_request(uuid) from public,anon,authenticated;
+grant execute on function public.consume_api_request(uuid) to service_role;
