@@ -2,786 +2,168 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#081426">
+<meta name="description" content="Secure personal cloud storage from LXPHERE Cloud.">
 <title>LX STORAGE | LXPHERE Cloud</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f3f6fb;
-    color: #17243a;
-}
-
-.sidebar {
-    width: 245px;
-    height: 100vh;
-    background: #081426;
-    color: white;
-    position: fixed;
-    left: 0;
-    top: 0;
-    padding: 25px 17px;
-    overflow-y: auto;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 40px;
-    font-size: 21px;
-    font-weight: bold;
-}
-
-.brand img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-}
-
-.brand span {
-    color: #35a5ff;
-}
-
-.menu-title {
-    color: #8291a8;
-    font-size: 11px;
-    margin: 25px 10px 12px;
-    letter-spacing: 1px;
-}
-
-.nav-link {
-    display: block;
-    padding: 13px;
-    color: #c5d0df;
-    text-decoration: none;
-    border-radius: 8px;
-    margin-bottom: 5px;
-    font-size: 14px;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    background: #17375e;
-    color: white;
-}
-
-.main {
-    margin-left: 245px;
-    padding: 30px;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 35px;
-}
-
-.topbar h1 {
-    font-size: 25px;
-}
-
-.user-info {
-    color: #64748b;
-    font-size: 13px;
-}
-
-.welcome {
-    margin-bottom: 25px;
-}
-
-.welcome p {
-    color: #64748b;
-    margin-top: 8px;
-    font-size: 14px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.stat-card {
-    background: white;
-    padding: 22px;
-    border-radius: 13px;
-    border: 1px solid #e4eaf2;
-}
-
-.stat-card small {
-    color: #718096;
-}
-
-.stat-card h2 {
-    margin-top: 12px;
-    font-size: 25px;
-}
-
-.panel {
-    background: white;
-    padding: 24px;
-    border-radius: 13px;
-    border: 1px solid #e4eaf2;
-    margin-bottom: 22px;
-}
-
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-button {
-    border: none;
-    cursor: pointer;
-    border-radius: 8px;
-    padding: 12px 17px;
-    font-weight: bold;
-}
-
-.primary {
-    background: #1769ff;
-    color: white;
-}
-
-.primary:hover {
-    background: #0647c5;
-}
-
-.secondary {
-    background: #edf3fc;
-    color: #24446b;
-}
-
-.danger {
-    background: #fff0f0;
-    color: #d12c2c;
-}
-
-.upload-area {
-    border: 2px dashed #b8c9df;
-    padding: 35px 15px;
-    text-align: center;
-    border-radius: 12px;
-    background: #f8fbff;
-}
-
-.upload-area h3 {
-    margin-bottom: 10px;
-}
-
-.upload-area p {
-    color: #718096;
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-#fileInput {
-    display: none;
-}
-
-.controls {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-.controls input,
-.controls select {
-    padding: 12px;
-    border: 1px solid #dce4ee;
-    border-radius: 8px;
-    background: white;
-    outline: none;
-}
-
-.controls input {
-    flex: 1;
-    min-width: 180px;
-}
-
-.controls select {
-    min-width: 140px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-}
-
-th, td {
-    padding: 15px 10px;
-    text-align: left;
-    border-bottom: 1px solid #edf0f5;
-    font-size: 13px;
-}
-
-th {
-    color: #718096;
-    font-size: 12px;
-}
-
-.file-name {
-    font-weight: bold;
-    color: #20334e;
-}
-
-.file-type {
-    color: #8291a8;
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.actions {
-    display: flex;
-    gap: 7px;
-}
-
-.actions button {
-    padding: 8px 10px;
-    font-size: 11px;
-}
-
-.empty {
-    text-align: center;
-    padding: 35px;
-    color: #8291a8;
-}
-
-.status {
-    margin-top: 15px;
-    color: #1769ff;
-    font-size: 13px;
-}
-
-.progress {
-    width: 100%;
-    height: 7px;
-    background: #e5edf7;
-    border-radius: 10px;
-    margin-top: 12px;
-    overflow: hidden;
-    display: none;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #1769ff;
-}
-
-.mobile-menu {
-    display: none;
-    background: #eaf1fc;
-    color: #17375e;
-}
-
-@media(max-width: 850px) {
-    .sidebar {
-        transform: translateX(-100%);
-        z-index: 10;
-        transition: .3s;
-    }
-
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 20px 14px;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar h1 {
-        font-size: 20px;
-    }
-}
-</style>
-
 <link rel="stylesheet" href="style.css">
+<style>
+:root{--lx-navy:#081426;--lx-blue:#1769ff;--lx-bg:#f3f6fb;--lx-text:#17243a;--lx-muted:#718096;--lx-line:#e5ebf3}
+*{box-sizing:border-box}body{margin:0;background:var(--lx-bg);color:var(--lx-text);font-family:Arial,sans-serif}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--lx-navy);color:#fff;padding:24px 17px;overflow:auto;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 38px;font-size:20px;font-weight:800}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:#35a5ff}
+.menu-title{color:#8291a8;font-size:10px;font-weight:700;margin:24px 10px 10px;letter-spacing:1.2px}
+.nav-link{display:block;padding:12px;color:#c5d0df;text-decoration:none;border-radius:8px;margin:4px 0;font-size:13px}.nav-link:hover,.nav-link.active{background:#17375e;color:white}
+.main{margin-left:245px;padding:28px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.topbar h1{font-size:24px;margin:0}.user-info{font-size:13px;color:var(--lx-muted);overflow-wrap:anywhere}
+.welcome{margin-bottom:22px}.welcome h2{margin:0 0 7px;font-size:22px}.welcome p{margin:0;color:var(--lx-muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat-card,.panel{background:#fff;border:1px solid var(--lx-line);border-radius:13px}.stat-card{padding:19px}.stat-card small{color:var(--lx-muted)}.stat-card h2{font-size:24px;margin:10px 0 0}.panel{padding:22px;margin-bottom:18px}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}.panel-header h3{margin:0;font-size:16px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--lx-blue);color:#fff}.primary:hover{background:#0647c5}.secondary{background:#edf3fc;color:#24446b}.danger{background:#fff0f0;color:#c62828}.quiet{background:transparent;color:#1769ff;padding:7px}
+.upload-area{border:2px dashed #b8c9df;padding:30px 15px;text-align:center;border-radius:12px;background:#f8fbff;transition:.15s}.upload-area.dragover{border-color:var(--lx-blue);background:#eef5ff}.upload-area h3{margin:0 0 8px}.upload-area p{color:var(--lx-muted);font-size:13px;margin:0 0 16px}#fileInput{display:none}
+.progress{height:7px;background:#e5edf7;border-radius:10px;margin:16px auto 0;max-width:520px;overflow:hidden;display:none}.progress-bar{height:100%;width:0;background:var(--lx-blue);transition:width .15s}.status{margin-top:12px;color:#1769ff;font-size:13px;overflow-wrap:anywhere}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.controls input,.controls select{padding:11px;border:1px solid #dce4ee;border-radius:8px;background:#fff;min-height:42px}.controls input{flex:1;min-width:170px}
+.breadcrumbs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 15px;font-size:13px;color:var(--lx-muted)}.crumb{color:#1769ff;background:none;padding:3px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:13px 9px;text-align:left;border-bottom:1px solid #edf0f5;font-size:13px}th{color:var(--lx-muted);font-size:11px;letter-spacing:.4px}.file-name{font-weight:700;color:#20334e;overflow-wrap:anywhere}.file-type{color:#8291a8;font-size:10px;margin-top:4px}.actions{display:flex;gap:6px}.actions button{padding:8px 10px;font-size:11px}.empty{text-align:center;padding:30px;color:#8291a8}.mobile-menu{display:none;background:#eaf1fc;color:#17375e}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:#8291a8;font-size:12px;padding:18px}
+@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:18px 13px}.mobile-menu{display:block}.stats{grid-template-columns:1fr}.topbar h1{font-size:20px}.panel{padding:16px}}
+</style>
 </head>
-
 <body>
-
 <aside class="sidebar" id="sidebar">
-    <div class="brand">
-        <img src="lxphere-logo.png" alt="LXPHERE Logo">
-        LX<span>PHERE</span>
-    </div>
-
-    <div class="menu-title">CLOUD PLATFORM</div>
-
-    <a class="nav-link" href="dashboard.html">▦ Dashboard</a>
-    <a class="nav-link active" href="drive.html">▤ LX Storage</a>
-    <a class="nav-link" href="workspace.html">▣ Workspace</a>
-    <a class="nav-link" href="shared.html">⇄ Shared Files</a>
-
-    <div class="menu-title">DEVELOPMENT</div>
-
-    <a class="nav-link" href="developers.html">⌘ Developers</a>
-    <a class="nav-link" href="projects.html">▧ Projects</a>
-    <a class="nav-link" href="databases.html">▤ Databases</a>
-    <a class="nav-link" href="api.html">⌁ API</a>
-
-    <div class="menu-title">MANAGEMENT</div>
-
-    <a class="nav-link" href="settings.html">⚙ Settings</a>
-    <a class="nav-link" href="security.html">♙ Security</a>
-    <a class="nav-link" href="monitoring.html">◷ Monitoring</a>
-    <a class="nav-link" href="billing.html">₦ Billing</a>
-    <a class="nav-link" href="support.html">? Support</a>
+ <div class="brand"><img src="lxphere-logo.png" alt="LXPHERE"><div>LX<span>PHERE</span><small style="display:block;color:#91a6c4;font-size:9px;letter-spacing:2px;margin-top:3px">CLOUD</small></div></div>
+ <div class="menu-title">CLOUD PLATFORM</div>
+ <a class="nav-link" href="dashboard.html">▦ Dashboard</a><a class="nav-link active" href="drive.html">▤ LX Storage</a><a class="nav-link" href="workspace.html">▣ Workspace</a><a class="nav-link" href="shared.html">⇄ Shared Files</a>
+ <div class="menu-title">DEVELOPMENT</div><a class="nav-link" href="developers.html">⌘ Developers</a><a class="nav-link" href="projects.html">▧ Projects</a><a class="nav-link" href="databases.html">▤ Databases</a><a class="nav-link" href="api.html">⌁ API</a>
+ <div class="menu-title">MANAGEMENT</div><a class="nav-link" href="settings.html">⚙ Settings</a><a class="nav-link" href="security.html">♙ Security</a><a class="nav-link" href="monitoring.html">◷ Monitoring</a><a class="nav-link" href="billing.html">₦ Billing</a><a class="nav-link" href="support.html">? Support</a>
 </aside>
-
 <main class="main">
-
-    <div class="topbar">
-        <div style="display:flex;align-items:center;gap:12px;">
-            <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-            <h1>LX STORAGE</h1>
-        </div>
-
-        <div class="user-info" id="userEmail">Connecting...</div>
-    </div>
-
-    <section class="welcome">
-        <h2>Your Cloud Files</h2>
-        <p>Upload, manage and access your files securely with LXPHERE Cloud.</p>
-    </section>
-
-    <section class="stats">
-        <div class="stat-card">
-            <small>Total Files</small>
-            <h2 id="totalFiles">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <small>Storage Used</small>
-            <h2 id="storageUsed">0 MB</h2>
-        </div>
-
-        <div class="stat-card">
-            <small>Account Status</small>
-            <h2 style="color:#16a36a;font-size:19px;">Connected</h2>
-        </div>
-    </section>
-
-    <section class="panel">
-        <div class="panel-header">
-            <h3>Upload Files</h3>
-        </div>
-
-        <div class="upload-area" id="uploadArea">
-            <h3>☁ Upload to LX STORAGE</h3>
-            <p>Select files from your device or drop them here.</p>
-
-            <button class="primary" onclick="document.getElementById('fileInput').click()">
-                Select Files
-            </button>
-
-            <input type="file" id="fileInput" multiple>
-            <div class="progress" id="progress">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
-            <div class="status" id="uploadStatus"></div>
-        </div>
-    </section>
-
-    <section class="panel">
-        <div class="panel-header">
-            <h3>My Files</h3>
-            <button class="secondary" onclick="loadFiles()">↻ Refresh</button>
-        </div>
-
-        <div class="controls">
-            <input type="search" id="searchInput" placeholder="Search your files...">
-
-            <select id="typeFilter">
-                <option value="all">All Files</option>
-                <option value="image">Images</option>
-                <option value="video">Videos</option>
-                <option value="audio">Audio</option>
-                <option value="document">Documents</option>
-                <option value="other">Other Files</option>
-            </select>
-        </div>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>FILE</th>
-                        <th>SIZE</th>
-                        <th>DATE</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody id="fileList">
-                    <tr>
-                        <td colspan="4" class="empty">Loading your files...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="status" id="pageStatus"></div>
-    </section>
-
-    <p style="text-align:center;color:#8291a8;font-size:12px;padding:15px;">
-        © 2026 LXPHERE Technology. LX STORAGE.
-    </p>
-
+ <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button><h1>LX STORAGE</h1></div><div class="toolbar-actions"><span class="user-info" id="userEmail">Checking account…</span><button class="secondary" id="signOutBtn">Sign out</button></div></div>
+ <section class="welcome"><h2>Your Cloud Files</h2><p>Store, organize and access your files securely across your devices.</p></section>
+ <section class="stats">
+  <div class="stat-card"><small>Files in this folder</small><h2 id="totalFiles">—</h2></div>
+  <div class="stat-card"><small>Storage used (this folder)</small><h2 id="storageUsed">—</h2></div>
+  <div class="stat-card"><small>Storage status</small><h2 style="color:#15945a;font-size:18px">Private &amp; secure</h2></div>
+ </section>
+ <section class="panel">
+  <div class="panel-header"><h3>Upload to LX STORAGE</h3><span style="font-size:12px;color:#718096">Maximum 50 MB per file</span></div>
+  <div class="upload-area" id="uploadArea"><h3>☁ Drop files here</h3><p>Or select files from your device. Files remain private to your account.</p><button class="primary" id="selectFilesBtn">Select files</button><input type="file" id="fileInput" multiple><div class="progress" id="progress"><div class="progress-bar" id="progressBar"></div></div><div class="status" id="uploadStatus" role="status" aria-live="polite"></div></div>
+ </section>
+ <section class="panel">
+  <div class="panel-header"><h3>My files</h3><div class="toolbar-actions"><button class="secondary" id="newFolderBtn">＋ New folder</button><button class="secondary" id="refreshBtn">↻ Refresh</button></div></div>
+  <div class="breadcrumbs" id="breadcrumbs"></div>
+  <div class="controls"><input type="search" id="searchInput" placeholder="Search this folder…"><select id="typeFilter"><option value="all">All items</option><option value="folder">Folders</option><option value="image">Images</option><option value="video">Videos</option><option value="audio">Audio</option><option value="document">Documents</option><option value="other">Other files</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>NAME</th><th>SIZE</th><th>MODIFIED</th><th>ACTIONS</th></tr></thead><tbody id="fileList"><tr><td colspan="4" class="empty">Connecting to your secure storage…</td></tr></tbody></table></div>
+  <div class="status" id="pageStatus" role="status" aria-live="polite"></div>
+ </section>
+ <footer>© 2026 LXPHERE Technology · LX STORAGE</footer>
 </main>
-
 <script>
-const BUCKET = "lxphere-user-files";
-const db = window.lxphereSupabase;
-
-let currentUser = null;
-let allFiles = [];
-
-function toggleMenu() {
-    document.getElementById("sidebar").classList.toggle("open");
+"use strict";
+const BUCKET="lxphere-user-files", db=window.lxphereSupabase, MAX_FILE_SIZE=50*1024*1024;
+let currentUser=null, items=[], currentFolder="";
+const el=id=>document.getElementById(id);
+function formatSize(bytes){if(!bytes)return "0 KB";if(bytes<1048576)return (bytes/1024).toFixed(1)+" KB";if(bytes<1073741824)return (bytes/1048576).toFixed(2)+" MB";return (bytes/1073741824).toFixed(2)+" GB";}
+function fileType(name){const ext=(name.split(".").pop()||"").toLowerCase();if(["jpg","jpeg","png","gif","webp","svg","bmp","heic"].includes(ext))return "image";if(["mp4","mov","avi","mkv","webm"].includes(ext))return "video";if(["mp3","wav","aac","ogg","m4a"].includes(ext))return "audio";if(["pdf","doc","docx","txt","xls","xlsx","ppt","pptx","csv","rtf"].includes(ext))return "document";return "other";}
+function icon(type){return ({folder:"📁",image:"🖼️",video:"🎬",audio:"🎵",document:"📄",other:"📦"})[type]||"📦";}
+function fullPath(name){return [currentUser.id,currentFolder,name].filter(Boolean).join("/");}
+function setStatus(message,isError=false){el("pageStatus").textContent=message;el("pageStatus").style.color=isError?"#c62828":"#1769ff";}
+function safeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function init(){
+ if(!db){el("fileList").innerHTML='<tr><td colspan="4" class="empty">Storage service could not load. Refresh the page.</td></tr>';setStatus("Supabase client is unavailable.",true);return;}
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user){location.replace("login.html");return;}
+ currentUser=data.user;el("userEmail").textContent=currentUser.email||"LXPHERE account";
+ await loadFiles();
 }
-
-function formatSize(bytes) {
-    if (!bytes) return "0 KB";
-
-    if (bytes < 1024 * 1024) {
-        return (bytes / 1024).toFixed(1) + " KB";
-    }
-
-    if (bytes < 1024 * 1024 * 1024) {
-        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-    }
-
-    return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+async function loadFiles(){
+ if(!currentUser)return;
+ el("fileList").innerHTML='<tr><td colspan="4" class="empty">Loading your files…</td></tr>';
+ const {data,error}=await db.storage.from(BUCKET).list(fullPath(""),{limit:1000,sortBy:{column:"name",order:"asc"}});
+ if(error){items=[];render();setStatus("Could not load storage: "+error.message,true);return;}
+ items=(data||[]).filter(x=>x.name&&x.name!==".keep");
+ el("totalFiles").textContent=items.filter(x=>!!x.id).length;
+ const bytes=items.reduce((sum,x)=>sum+Number(x.metadata?.size||0),0);
+ el("storageUsed").textContent=formatSize(bytes);
+ render();setStatus(items.length+" item(s) loaded.");
 }
-
-function getFileType(name) {
-    const ext = name.split(".").pop().toLowerCase();
-
-    if (["jpg","jpeg","png","gif","webp","svg","bmp"].includes(ext)) {
-        return "image";
-    }
-
-    if (["mp4","mov","avi","mkv","webm"].includes(ext)) {
-        return "video";
-    }
-
-    if (["mp3","wav","aac","ogg","m4a"].includes(ext)) {
-        return "audio";
-    }
-
-    if (["pdf","doc","docx","txt","xls","xlsx","ppt","pptx","csv"].includes(ext)) {
-        return "document";
-    }
-
-    return "other";
+function renderBreadcrumbs(){
+ const parts=currentFolder?currentFolder.split("/").filter(Boolean):[];
+ let html='<button class="crumb" data-depth="0">My Storage</button>',path="";
+ parts.forEach((part,i)=>{path=path?path+"/"+part:part;html+='<span>›</span><button class="crumb" data-depth="'+(i+1)+'">'+safeText(part)+'</button>';});
+ el("breadcrumbs").innerHTML=html;
+ el("breadcrumbs").querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{const depth=Number(btn.dataset.depth);currentFolder=parts.slice(0,depth).join("/");loadFiles();}));
 }
-
-function getIcon(type) {
-    const icons = {
-        image: "🖼️",
-        video: "🎬",
-        audio: "🎵",
-        document: "📄",
-        other: "📦"
-    };
-
-    return icons[type] || "📁";
+function render(){
+ renderBreadcrumbs();
+ const q=el("searchInput").value.trim().toLowerCase(),filter=el("typeFilter").value;
+ const entries=items.map(item=>({...item,isFolder:!item.id,type:!item.id?"folder":fileType(item.name)})).filter(item=>(!q||item.name.toLowerCase().includes(q))&&(filter==="all"||item.type===filter));
+ if(!entries.length){el("fileList").innerHTML='<tr><td colspan="4" class="empty">No items here yet. Upload a file or create a folder.</td></tr>';return;}
+ el("fileList").innerHTML=entries.map((item,i)=>{
+  const date=item.updated_at||item.created_at||item.last_accessed_at;
+  const size=item.isFolder?"Folder":formatSize(Number(item.metadata?.size||0));
+  const actions=item.isFolder?'<button class="secondary" data-action="open" data-name="'+safeText(item.name)+'">Open</button>':'<button class="primary" data-action="download" data-name="'+safeText(item.name)+'">Download</button><button class="danger" data-action="delete" data-name="'+safeText(item.name)+'">Delete</button>';
+  return '<tr><td><div class="file-name">'+icon(item.type)+' '+safeText(item.name)+'</div><div class="file-type">'+item.type.toUpperCase()+'</div></td><td>'+size+'</td><td>'+(date?new Date(date).toLocaleDateString():"—")+'</td><td><div class="actions">'+actions+'</div></td></tr>';
+ }).join("");
+ el("fileList").querySelectorAll("button[data-action]").forEach(btn=>btn.addEventListener("click",()=>handleAction(btn.dataset.action,btn.dataset.name)));
 }
-
-async function checkUser() {
-    const { data, error } = await db.auth.getUser();
-
-    if (error || !data.user) {
-        window.location.href = "login.html";
-        return;
-    }
-
-    currentUser = data.user;
-
-    document.getElementById("userEmail").textContent =
-        currentUser.email || "LXPHERE User";
-
-    await loadFiles();
+async function handleAction(action,name){
+ if(action==="open"){currentFolder=[currentFolder,name].filter(Boolean).join("/");el("searchInput").value="";loadFiles();return;}
+ const path=fullPath(name);
+ if(action==="download"){
+  const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,60);
+  if(error){setStatus("Download failed: "+error.message,true);return;}
+  const a=document.createElement("a");a.href=data.signedUrl;a.download=name;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setStatus("Secure download link created (valid for 60 seconds).");
+ }else if(action==="delete"){
+  if(!confirm('Permanently delete "'+name+'"?'))return;
+  const {error}=await db.storage.from(BUCKET).remove([path]);
+  if(error){setStatus("Delete failed: "+error.message,true);return;}
+  setStatus("File deleted.");await loadFiles();
+ }
 }
-
-async function loadFiles() {
-    if (!currentUser) return;
-
-    const list = document.getElementById("fileList");
-
-    list.innerHTML = `
-        <tr><td colspan="4" class="empty">Loading files...</td></tr>
-    `;
-
-    const { data, error } = await db.storage
-        .from(BUCKET)
-        .list(currentUser.id, {
-            limit: 1000,
-            sortBy: {
-                column: "created_at",
-                order: "desc"
-            }
-        });
-
-    if (error) {
-        list.innerHTML = `
-            <tr><td colspan="4" class="empty">
-                Unable to load files. Check your storage permissions.
-            </td></tr>
-        `;
-
-        document.getElementById("pageStatus").textContent = error.message;
-        return;
-    }
-
-    allFiles = (data || []).filter(file =>
-        file.name && file.name !== ".keep"
-    );
-
-    document.getElementById("totalFiles").textContent = allFiles.length;
-
-    const totalBytes = allFiles.reduce((sum, file) => {
-        return sum + Number(file.metadata?.size || 0);
-    }, 0);
-
-    document.getElementById("storageUsed").textContent =
-        formatSize(totalBytes);
-
-    renderFiles();
+async function uploadFiles(fileList){
+ const files=Array.from(fileList||[]);if(!currentUser||!files.length)return;
+ const valid=[],rejected=[];
+ files.forEach(file=>{if(file.size>MAX_FILE_SIZE)rejected.push(file.name+" (over 50 MB)");else valid.push(file);});
+ if(rejected.length)setStatus("Skipped: "+rejected.join(", "),true);
+ if(!valid.length)return;
+ el("progress").style.display="block";el("progressBar").style.width="0%";
+ let done=0,failed=[];
+ for(const file of valid){
+  el("uploadStatus").textContent="Uploading "+file.name+"…";
+  const clean=file.name.normalize("NFKC").replace(/[^\w.() -]/g,"_").slice(0,160)||"file";
+  const unique=Date.now()+"_"+cryptoRandom()+"_"+clean;
+  const path=fullPath(unique);
+  const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream",cacheControl:"3600"});
+  if(error)failed.push(file.name+": "+error.message);
+  done++;el("progressBar").style.width=(done/valid.length*100)+"%";
+ }
+ el("uploadStatus").textContent=(done-failed.length)+" uploaded · "+failed.length+" failed.";
+ if(failed.length)setStatus(failed.join(" | "),true);else setStatus("Upload complete.");
+ await loadFiles();el("progress").style.display="none";
 }
-
-function renderFiles() {
-    const list = document.getElementById("fileList");
-
-    const search = document.getElementById("searchInput")
-        .value.toLowerCase();
-
-    const filter = document.getElementById("typeFilter").value;
-
-    const filtered = allFiles.filter(file => {
-        const type = getFileType(file.name);
-
-        return file.name.toLowerCase().includes(search) &&
-            (filter === "all" || type === filter);
-    });
-
-    if (!filtered.length) {
-        list.innerHTML = `
-            <tr><td colspan="4" class="empty">
-                No matching files found.
-            </td></tr>
-        `;
-        return;
-    }
-
-    list.innerHTML = filtered.map(file => {
-        const type = getFileType(file.name);
-        const size = Number(file.metadata?.size || 0);
-
-        const date = file.created_at
-            ? new Date(file.created_at).toLocaleDateString()
-            : "—";
-
-        return `
-            <tr>
-                <td>
-                    <div class="file-name">
-                        ${getIcon(type)} ${escapeHTML(file.name)}
-                    </div>
-                    <div class="file-type">${type.toUpperCase()}</div>
-                </td>
-
-                <td>${formatSize(size)}</td>
-
-                <td>${date}</td>
-
-                <td>
-                    <div class="actions">
-                        <button class="primary"
-                            onclick="downloadFile('${encodeURIComponent(file.name)}')">
-                            Download
-                        </button>
-
-                        <button class="danger"
-                            onclick="deleteFile('${encodeURIComponent(file.name)}')">
-                            Delete
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `;
-    }).join("");
+function cryptoRandom(){return Math.random().toString(36).slice(2,8);}
+async function createFolder(){
+ const name=prompt("Enter a folder name:");
+ if(name===null)return;
+ const clean=name.trim().replace(/[\\/]/g,"").replace(/[^\w .()-]/g,"_").slice(0,80);
+ if(!clean||clean==="."||clean===".."){setStatus("Enter a valid folder name.",true);return;}
+ const path=fullPath(clean+"/.keep");
+ const {error}=await db.storage.from(BUCKET).upload(path,new Blob(["LXPHERE folder placeholder"],{type:"text/plain"}),{upsert:false,contentType:"text/plain"});
+ if(error){setStatus("Could not create folder: "+error.message,true);return;}
+ setStatus("Folder created.");await loadFiles();
 }
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
-
-async function uploadFiles(files) {
-    if (!currentUser || !files.length) return;
-
-    const status = document.getElementById("uploadStatus");
-    const progress = document.getElementById("progress");
-    const bar = document.getElementById("progressBar");
-
-    progress.style.display = "block";
-
-    let completed = 0;
-    let failed = 0;
-
-    for (const file of files) {
-        status.textContent = "Uploading " + file.name + "...";
-
-        const safeName = file.name
-            .replace(/[^\w.\-() ]/g, "_");
-
-        const uniqueName =
-            Date.now() + "_" +
-            Math.random().toString(36).slice(2, 8) +
-            "_" + safeName;
-
-        const path = currentUser.id + "/" + uniqueName;
-
-        const { error } = await db.storage
-            .from(BUCKET)
-            .upload(path, file, {
-                upsert: false,
-                contentType: file.type || "application/octet-stream"
-            });
-
-        if (error) {
-            failed++;
-            console.error("Upload error:", error);
-        } else {
-            completed++;
-        }
-
-        bar.style.width =
-            ((completed + failed) / files.length * 100) + "%";
-    }
-
-    status.textContent =
-        completed + " uploaded successfully. " +
-        failed + " failed.";
-
-    await loadFiles();
-
-    setTimeout(() => {
-        progress.style.display = "none";
-        bar.style.width = "0%";
-    }, 1500);
-}
-
-async function downloadFile(encodedName) {
-    const name = decodeURIComponent(encodedName);
-
-    const path = currentUser.id + "/" + name;
-
-    const { data, error } = await db.storage
-        .from(BUCKET)
-        .createSignedUrl(path, 60);
-
-    if (error) {
-        alert("Download failed: " + error.message);
-        return;
-    }
-
-    window.open(data.signedUrl, "_blank");
-}
-
-async function deleteFile(encodedName) {
-    const name = decodeURIComponent(encodedName);
-
-    if (!confirm("Are you sure you want to delete " + name + "?")) {
-        return;
-    }
-
-    const path = currentUser.id + "/" + name;
-
-    const { error } = await db.storage
-        .from(BUCKET)
-        .remove([path]);
-
-    if (error) {
-        alert("Delete failed: " + error.message);
-        return;
-    }
-
-    document.getElementById("pageStatus").textContent =
-        "File deleted successfully.";
-
-    await loadFiles();
-}
-
-document.getElementById("fileInput").addEventListener("change", event => {
-    uploadFiles(Array.from(event.target.files));
-    event.target.value = "";
-});
-
-document.getElementById("searchInput").addEventListener("input", renderFiles);
-
-document.getElementById("typeFilter").addEventListener("change", renderFiles);
-
-const uploadArea = document.getElementById("uploadArea");
-
-uploadArea.addEventListener("dragover", event => {
-    event.preventDefault();
-    uploadArea.style.borderColor = "#1769ff";
-});
-
-uploadArea.addEventListener("dragleave", () => {
-    uploadArea.style.borderColor = "#b8c9df";
-});
-
-uploadArea.addEventListener("drop", event => {
-    event.preventDefault();
-    uploadArea.style.borderColor = "#b8c9df";
-
-    uploadFiles(Array.from(event.dataTransfer.files));
-});
-
-checkUser();
+el("selectFilesBtn").addEventListener("click",()=>el("fileInput").click());
+el("fileInput").addEventListener("change",e=>{uploadFiles(e.target.files);e.target.value="";});
+el("newFolderBtn").addEventListener("click",createFolder);
+el("refreshBtn").addEventListener("click",loadFiles);
+el("searchInput").addEventListener("input",render);
+el("typeFilter").addEventListener("change",render);
+el("menuBtn").addEventListener("click",()=>el("sidebar").classList.toggle("open"));
+el("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){setStatus(error.message,true);return;}location.replace("login.html");});
+const zone=el("uploadArea");
+zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("dragover");});
+zone.addEventListener("dragleave",()=>zone.classList.remove("dragover"));
+zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("dragover");uploadFiles(e.dataTransfer.files);});
+init();
 </script>
-
 </body>
 </html>
