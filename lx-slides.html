@@ -47,15 +47,14 @@ window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&eve
  function queue(){if(!uid)return;pending=true;clearTimeout(timer);document.getElementById("saveStatus").textContent="Changes pending cloud save…";timer=setTimeout(async()=>{if(saving||!pending)return;saving=true;try{await saveFile();pending=false}finally{saving=false}},1800)}
  ["heading","body","notes","fname"].forEach(id=>document.getElementById(id).addEventListener("input",queue));
  window.addEventListener("beforeunload",e=>{if(pending){e.preventDefault();e.returnValue=""}});
-})();
-
  document.addEventListener("click",event=>{
   const button=event.target.closest("button");
-  if(!button||/saveFile\\s*\\(/.test(button.getAttribute("onclick")||""))return;
+  if(!button||/saveFile\s*\(/.test(button.getAttribute("onclick")||""))return;
   setTimeout(queue,350);
  });
  document.addEventListener("change",event=>{
   if(event.target.matches("select"))setTimeout(queue,350);
  });
+})();
 </script>
 </body></html>
