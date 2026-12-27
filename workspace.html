@@ -822,7 +822,7 @@ $("documentList").append(card);
 /* OPEN DOCUMENT */
 
 async function openDocument(filename){
-const appRoutes = {".lxdoc":"lx-docs.html",".lxnote":"lx-notes.html",".lxsheet":"lx-sheets.html",".lxslides":"lx-slides.html"};
+const appRoutes = {".lxdoc":"lx-docs.html",".html":"lx-docs.html",".lxnote":"lx-notes.html",".lxsheet":"lx-sheets.html",".csv":"lx-sheets.html",".lxslides":"lx-slides.html"};
 const extension = Object.keys(appRoutes).find(ext => filename.toLowerCase().endsWith(ext));
 if(extension){
 sessionStorage.setItem("lxphere_open_file", filename);
