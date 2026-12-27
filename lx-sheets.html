@@ -45,4 +45,15 @@ function closeFiles(){document.getElementById("fileModal").classList.remove("sho
 
 window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){event.preventDefault();saveFile();}});
 document.getElementById("grid").addEventListener("keydown",event=>{const td=event.target.closest("td[data-r][data-c]");if(!td)return;let r=+td.dataset.r,c=+td.dataset.c;if(event.key==="Enter"||event.key==="ArrowDown"||event.key==="ArrowUp"||event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();if(event.key==="Enter"||event.key==="ArrowDown")r++;if(event.key==="ArrowUp")r--;if(event.key==="ArrowLeft")c--;if(event.key==="ArrowRight")c++;r=Math.max(0,Math.min(R-1,r));c=Math.max(0,Math.min(C-1,c));const next=document.querySelector('#grid td[data-r="'+r+'"][data-c="'+c+'"]');if(next)next.focus();}});
-</script></body></html>
+</script><script>
+/* LX Cloud autosave for workbook cell edits and workbook title. */
+(function(){
+ let timer=null,saving=false,pending=false;
+ function queue(){if(!uid)return;pending=true;clearTimeout(timer);document.getElementById("saveStatus").textContent="Changes pending cloud save…";timer=setTimeout(async()=>{if(saving||!pending)return;saving=true;try{await saveFile();pending=false}finally{saving=false}},1800)}
+ document.getElementById("grid").addEventListener("input",queue);
+ document.getElementById("fname").addEventListener("input",queue);
+ document.getElementById("formula").addEventListener("change",queue);
+ window.addEventListener("beforeunload",e=>{if(pending){e.preventDefault();e.returnValue=""}});
+})();
+</script>
+</body></html>
