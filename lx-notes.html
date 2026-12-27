@@ -45,5 +45,14 @@ window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&eve
  page.addEventListener("input",queue);name.addEventListener("input",queue);
  window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 })();
+
+ document.addEventListener("click",event=>{
+  const button=event.target.closest("button");
+  if(!button||/saveFile\\s*\\(/.test(button.getAttribute("onclick")||""))return;
+  setTimeout(queue,350);
+ });
+ document.addEventListener("change",event=>{
+  if(event.target.matches("select"))setTimeout(queue,350);
+ });
 </script>
 </body></html>
